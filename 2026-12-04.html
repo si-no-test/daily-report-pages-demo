@@ -5,12 +5,16 @@
 *{box-sizing:border-box}body{margin:0;font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;color:#1A1F26;background:#fff}
 a{color:#1F4F8A}
 .nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #E3E7EC;
- display:flex;align-items:stretch;gap:28px;padding:0 40px}
-.brand{display:flex;flex-direction:column;justify-content:center;padding:10px 0;flex-shrink:0}
-.brand b{font-size:20px;color:#2B3A4A;letter-spacing:1px}
-.brand span{font-size:12px;color:#5A6472}
-/* 日期排在副標左邊：.brand b 的 20px 不能套到它身上，這條要比 .brand b 更specific */
-.brand span b{font-size:12px;color:#2B3A4A;letter-spacing:0;font-weight:700}
+ display:flex;align-items:stretch;gap:40px;padding:0 40px}
+/* 頁首左側（使用者 2026-12-05 回饋「真的很擠」後重排）：
+   擠的原因是第二行塞了日期和副標兩個東西，而副標「每日金融科技與 AI 趨勢深度分析」
+   是一句泛用標語，讀者看第二天就不需要了。拿掉它，第二行只剩日期，
+   行距與上下留白才有空間放大。副標保留在 EDM 頁首——那裡是整封信的封面、
+   有整個版面的寬度，不會擠。 */
+.brand{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:13px 0;
+ flex-shrink:0}
+.brand b{font-size:21px;color:#2B3A4A;letter-spacing:1.5px;line-height:1.15}
+.brand span{font-size:13px;color:#5A6472;font-weight:700;letter-spacing:.3px;line-height:1}
 .tabs{display:flex;align-items:stretch;flex:1;min-width:0}
 .tab{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
  margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
@@ -149,12 +153,23 @@ a{color:#1F4F8A}
 .disc .c1{font-size:11.5px;color:#5d6d7e}
 .disc .c2{font-size:12px;font-weight:700;color:#34495e;margin:3px 0 10px}
 .disc .demo{margin-top:6px;color:#8A7A52}
-@media(max-width:720px){.nav{padding:0 16px;gap:12px;overflow-x:auto}.pane{padding:20px 16px 140px}
+/* 手機版（2026-12-05 修）：原本整列 nav 橫向捲動，但 .tabs 的內容會溢出自己的
+   格子，結果「日報知識庫」按鈕直接疊在分頁標籤上面。改成上下兩段——
+   標題與日期一段、分頁標籤自己一段（可橫捲），知識庫鈕絕對定位到右上角。 */
+@media(max-width:720px){
+ .nav{padding:0 16px;gap:0;flex-direction:column;align-items:stretch;overflow:visible}
+ .brand{padding:12px 0 8px}.brand b{font-size:19px;letter-spacing:1px}.brand span{font-size:12px}
+ .tabs{flex:none;overflow-x:auto;border-top:1px solid #E3E7EC}
+ .tab,.ddbtn{height:46px;padding:0 12px;font-size:14px}
+ .sep{margin:12px 6px}
+ .kb{position:absolute;top:12px;right:16px}
+ .kb a{padding:6px 10px;font-size:12px}
+ .pane{padding:20px 16px 140px}
  .mgrid{grid-template-columns:minmax(110px,1fr) repeat(3,minmax(0,1fr))}.mhead{font-size:11px}
  .mrow{font-size:12px;padding-left:8px}.ptitle{font-size:24px}.card{padding:18px}}
 </style></head><body>
 <div class="nav"><div class="brand"><b>金融趨勢洞察日報</b>
-<span><b>2026 年 12 月 4 日（五）</b>　每日金融科技與 AI 趨勢深度分析</span></div>
+<span>2026 年 12 月 4 日（五）</span></div>
 <div class="tabs"><button class="tab" data-v="home" data-c="#2F6FB0" onclick="show(&#39;home&#39;)" style="border-bottom-color:#2F6FB0;color:#2F6FB0">總覽</button><button class="tab" data-v="C" data-c="#127A72" onclick="show(&#39;C&#39;)">法人金融</button><button class="tab" data-v="R" data-c="#172B4D" onclick="show(&#39;R&#39;)">個人金融</button><button class="tab" data-v="G" data-c="#6E4300" onclick="show(&#39;G&#39;)">法遵、資訊與風險</button><div class="sep"></div><div class="dd" id="dd"><button class="ddbtn" id="ddbtn" data-namenew="新型金融業務創新" data-tonenew="#4E4A7A" data-nameai="AI 與生成式 AI" data-toneai="#7A3F55" data-namechain="區塊鏈、穩定幣與代幣化" data-tonechain="#3F5E4E" onclick="return ddtoggle()" aria-haspopup="true"><span class="ddlabel">依科技創新</span><span class="cv">▼</span></button><div class="ddmenu"><a href="#" onclick="return gotech(&#39;new&#39;)">新型金融業務創新<i>4 則</i></a><a href="#" onclick="return gotech(&#39;ai&#39;)">AI 與生成式 AI<i>2 則</i></a><a href="#" onclick="return gotech(&#39;chain&#39;)">區塊鏈、穩定幣與代幣化<i>5 則</i></a></div></div></div>
 <div class="kb"><a href="./glossary.html">日報知識庫 ›</a></div></div>
 <div class="pane"><div class="view on" id="v-home"><div class="ohead"><span class="oh1">今日趨勢概要</span><span class="oh2">今天 11 則新聞，★ 為今日重點</span></div><ul class="blist"><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-quantum" onclick="mark('n-1204-quantum');return goc('G','G4','c-n-1204-quantum-G4')">紐約金融廳要求受監理機構盤點加密用在哪裡，並檢視第三方供應商的後量子準備</a></span></li><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-stripe" onclick="mark('n-1204-stripe');return goc('R','R4','c-n-1204-stripe-R4')">Stripe 代管基礎設施，業者數週可發行綁穩定幣餘額的品牌卡，交換費 100% 歸業者</a></span></li><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#172B4D" title="個人貸款與消費金融">貸</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-crossriver" onclick="mark('n-1204-crossriver');return goc('R','R2','c-n-1204-crossriver-R2')">Cross River 開辦比特幣質押貸款，額度 1 萬至 25 萬美元，成數分三級</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="跨境清算與通匯">跨</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-ecb" onclick="mark('n-1204-ecb');return goc('C','C4','c-n-1204-ecb-C4')">數位歐元將於 2027 下半年進行實場 beta 測試，36 家支付業者與商家參與</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-alpaca" onclick="mark('n-1204-alpaca');return goc('C','C5','c-n-1204-alpaca-C5')">Alpaca 取得 FINRA 核准，代幣化股票與其原股可放在同一個受監理券商架構內</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-yapi" onclick="mark('n-1204-yapi');return goc('C','C5','c-n-1204-yapi-C5')">Yapi Kredi 發行土耳其首檔 1 億美元數位綠色債券，由 IFC 全額買入並當日交割</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-paypal" onclick="mark('n-1204-paypal');return goc('R','R4','c-n-1204-paypal-R4')">PayPal 轉向協助商家升級技術與改善消費體驗，與前一任調漲手續費的路線相反</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#172B4D" title="個人數位通路與開放銀行">數</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-mbank" onclick="mark('n-1204-mbank');return goc('R','R6','c-n-1204-mbank-R6')">mBank 新版 App 向 10 萬名用戶試辦，含財務羅盤與 AI 助理 mAssistant</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="法遵與監理">遵</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-warren" onclick="mark('n-1204-warren');return goc('G','G1','c-n-1204-warren-G1')">華倫要求 OCC、FDIC、聯準會說明銀行倒閉，並質疑監理機關兩年來的減員</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="防詐與洗錢防制">詐</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-fbi" onclick="mark('n-1204-fbi');return goc('G','G2','c-n-1204-fbi-G2')">FBI 警告假創投詐騙：歷經數月談判後，要求新創證明持有加密資產</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="資訊科技與基礎設施">科</span><span class="btext"><a href="#" class="blink" data-nid="n-1204-keybank" onclick="mark('n-1204-keybank');return goc('G','G5','c-n-1204-keybank-G5')">KeyBank 以大型語言模型改造客服中心與後台，主張 AI 的真正 KPI 是前後成本差</a></span></li></ul><div class="ohead"><span class="oh1">今日趨勢主題落點</span><span class="oh2">查看您關心主題今日相關消息</span></div><div class="legend"><span class="lnote">同一則可能跨多類，則數會重複</span><span><i style="border:1px solid #E3E7EC"></i>無</span><span><i style="background:#BCCDEA"></i>1 則</span><span><i style="background:#6F8DC4"></i>2 則</span><span><i style="background:#172B4D"></i>3 則以上</span></div><section class="mblock">
