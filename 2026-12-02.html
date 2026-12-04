@@ -9,6 +9,8 @@ a{color:#1F4F8A}
 .brand{display:flex;flex-direction:column;justify-content:center;padding:10px 0;flex-shrink:0}
 .brand b{font-size:20px;color:#2B3A4A;letter-spacing:1px}
 .brand span{font-size:12px;color:#5A6472}
+/* 日期排在副標左邊：.brand b 的 20px 不能套到它身上，這條要比 .brand b 更specific */
+.brand span b{font-size:12px;color:#2B3A4A;letter-spacing:0;font-weight:700}
 .tabs{display:flex;align-items:stretch;flex:1;min-width:0}
 .tab{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
  margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
@@ -54,6 +56,7 @@ a{color:#1F4F8A}
 .legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#5A6472;
  padding:2px 0 12px}
 .legend b{font-size:14px;color:#1A1F26;font-weight:700}
+.lnote{color:#1A1F26;background:#F2F5F8;border:1px solid #E3E7EC;padding:2px 8px;margin-right:2px}
 .legend i{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:5px;font-style:normal}
 .mblock{margin-bottom:16px;border:1px solid #E3E7EC;background:#fff}
 .mbar{color:#fff;padding:8px 14px 8px 16px;display:flex;justify-content:space-between;align-items:center}
@@ -143,8 +146,6 @@ a{color:#1F4F8A}
  display:none;z-index:40}
 .disc{margin-top:40px;border-top:1px solid #ddd;padding-top:14px;font-size:12px;color:#5A6472;
  line-height:1.7;text-align:center}
-.disc .cta{font-size:14px;color:#555;padding-bottom:14px}
-.disc .cta a{color:#1a5276;font-weight:700;text-decoration:underline}
 .disc .c1{font-size:11.5px;color:#5d6d7e}
 .disc .c2{font-size:12px;font-weight:700;color:#34495e;margin:3px 0 10px}
 .disc .demo{margin-top:6px;color:#8A7A52}
@@ -153,10 +154,10 @@ a{color:#1F4F8A}
  .mrow{font-size:12px;padding-left:8px}.ptitle{font-size:24px}.card{padding:18px}}
 </style></head><body>
 <div class="nav"><div class="brand"><b>金融趨勢洞察日報</b>
-<span>每日金融科技與 AI 趨勢深度分析　·　2026 年 12 月 2 日（三）</span></div>
+<span><b>2026 年 12 月 2 日（三）</b>　每日金融科技與 AI 趨勢深度分析</span></div>
 <div class="tabs"><button class="tab" data-v="home" data-c="#2F6FB0" onclick="show(&#39;home&#39;)" style="border-bottom-color:#2F6FB0;color:#2F6FB0">總覽</button><button class="tab" data-v="C" data-c="#127A72" onclick="show(&#39;C&#39;)">法人金融</button><button class="tab" data-v="R" data-c="#172B4D" onclick="show(&#39;R&#39;)">個人金融</button><button class="tab" data-v="G" data-c="#6E4300" onclick="show(&#39;G&#39;)">法遵、資訊與風險</button><div class="sep"></div><div class="dd" id="dd"><button class="ddbtn" id="ddbtn" data-namenew="新型金融業務創新" data-tonenew="#4E4A7A" data-nameai="AI 與生成式 AI" data-toneai="#7A3F55" data-namechain="區塊鏈、穩定幣與代幣化" data-tonechain="#3F5E4E" onclick="return ddtoggle()" aria-haspopup="true"><span class="ddlabel">依科技創新</span><span class="cv">▼</span></button><div class="ddmenu"><a href="#" onclick="return gotech(&#39;new&#39;)">新型金融業務創新<i>5 則</i></a><a href="#" onclick="return gotech(&#39;ai&#39;)">AI 與生成式 AI<i>2 則</i></a><a href="#" onclick="return gotech(&#39;chain&#39;)">區塊鏈、穩定幣與代幣化<i>4 則</i></a></div></div></div>
 <div class="kb"><a href="./glossary.html">日報知識庫 ›</a></div></div>
-<div class="pane"><div class="view on" id="v-home"><div class="ohead"><span class="oh1">今日概要</span><span class="oh2">今天 11 則新聞，★ 為今日重點</span></div><ul class="blist"><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#127A72" title="跨境清算與通匯">跨</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-fednow" onclick="mark('n-1202-fednow');return goc('C','C4','c-n-1202-fednow-C4')">聯準會定案新規，FedNow 參與者可透過代理行處理跨境支付的國際段，刊憲 30 天後生效</a></span></li><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#127A72" title="現金管理與法人支付">現</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-tokdep" onclick="mark('n-1202-tokdep');return goc('C','C3','c-n-1202-tokdep-C3')">中小銀行可不換核心系統就開辦代幣化存款，由廠商打包帳本軟體與介接，但對帳責任不變</a></span></li><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-agfraud" onclick="mark('n-1202-agfraud');return goc('R','R4','c-n-1202-agfraud-R4')">代理式購物詐騙進入旺季，多數代理以模擬人工操作下單，Visa 完成收購防詐業者 BioCatch</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="企業授信與中小企融資">授</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-ncino" onclick="mark('n-1202-ncino');return goc('C','C1','c-n-1202-ncino-C1')">nCino 放款客戶購買 AI 功能者一年由 113 家增至 268 家</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="跨境清算與通匯">跨</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-euro" onclick="mark('n-1202-euro');return goc('C','C4','c-n-1202-euro-C4')">歐洲央行官員 Cipollone 說明數位歐元潛在用途，已有 130 家機構表達興趣</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-uphold" onclick="mark('n-1202-uphold');return goc('C','C5','c-n-1202-uphold-C5')">收購後 Uphold 的歐洲業務可服務想提供代幣化證券的銀行、券商與金融科技業者</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-walmart" onclick="mark('n-1202-walmart');return goc('R','R4','c-n-1202-walmart-R4')">沃爾瑪在 2026 年 8 月開通 Apple Pay 後，近日突然停止受理該感應支付</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#172B4D" title="個人數位通路與開放銀行">數</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-saltedge" onclick="mark('n-1202-saltedge');return goc('R','R6','c-n-1202-saltedge-R6')">開放銀行資料將供金融 AI 代理與放款機構在承作前取得更完整的客戶樣貌</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="法遵與監理">遵</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-bowman" onclick="mark('n-1202-bowman');return goc('G','G1','c-n-1202-bowman-G1')">聯準會的穩定幣規則可能趕不上 1 月 18 日生效日，另外三家美國監理機關進度正常</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-quantum" onclick="mark('n-1202-quantum');return goc('G','G4','c-n-1202-quantum-G4')">BMO 上月以 IBM 量子電腦在機器學習應用達成量子實用性，主張硬體未到不是觀望的理由</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="資訊科技與基礎設施">科</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-bbva" onclick="mark('n-1202-bbva');return goc('G','G5','c-n-1202-bbva-G5')">BBVA 企金將以 Finastra 的 Essence 分階段汰換 13 國據點的核心系統</a></span></li></ul><div class="legend"><b>今天的消息落在哪裡</b><span><i style="border:1px solid #E3E7EC"></i>無</span><span><i style="background:#BCCDEA"></i>1 則</span><span><i style="background:#6F8DC4"></i>2 則</span><span><i style="background:#172B4D"></i>3 則以上</span></div><section class="mblock">
+<div class="pane"><div class="view on" id="v-home"><div class="ohead"><span class="oh1">今日趨勢概要</span><span class="oh2">今天 11 則新聞，★ 為今日重點</span></div><ul class="blist"><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#127A72" title="跨境清算與通匯">跨</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-fednow" onclick="mark('n-1202-fednow');return goc('C','C4','c-n-1202-fednow-C4')">聯準會定案新規，FedNow 參與者可透過代理行處理跨境支付的國際段，刊憲 30 天後生效</a></span></li><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#127A72" title="現金管理與法人支付">現</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-tokdep" onclick="mark('n-1202-tokdep');return goc('C','C3','c-n-1202-tokdep-C3')">中小銀行可不換核心系統就開辦代幣化存款，由廠商打包帳本軟體與介接，但對帳責任不變</a></span></li><li class="brow bs"><span class="bstar">★</span><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-agfraud" onclick="mark('n-1202-agfraud');return goc('R','R4','c-n-1202-agfraud-R4')">代理式購物詐騙進入旺季，多數代理以模擬人工操作下單，Visa 完成收購防詐業者 BioCatch</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="企業授信與中小企融資">授</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-ncino" onclick="mark('n-1202-ncino');return goc('C','C1','c-n-1202-ncino-C1')">nCino 放款客戶購買 AI 功能者一年由 113 家增至 268 家</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="跨境清算與通匯">跨</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-euro" onclick="mark('n-1202-euro');return goc('C','C4','c-n-1202-euro-C4')">歐洲央行官員 Cipollone 說明數位歐元潛在用途，已有 130 家機構表達興趣</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-uphold" onclick="mark('n-1202-uphold');return goc('C','C5','c-n-1202-uphold-C5')">收購後 Uphold 的歐洲業務可服務想提供代幣化證券的銀行、券商與金融科技業者</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-walmart" onclick="mark('n-1202-walmart');return goc('R','R4','c-n-1202-walmart-R4')">沃爾瑪在 2026 年 8 月開通 Apple Pay 後，近日突然停止受理該感應支付</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#172B4D" title="個人數位通路與開放銀行">數</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-saltedge" onclick="mark('n-1202-saltedge');return goc('R','R6','c-n-1202-saltedge-R6')">開放銀行資料將供金融 AI 代理與放款機構在承作前取得更完整的客戶樣貌</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="法遵與監理">遵</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-bowman" onclick="mark('n-1202-bowman');return goc('G','G1','c-n-1202-bowman-G1')">聯準會的穩定幣規則可能趕不上 1 月 18 日生效日，另外三家美國監理機關進度正常</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-quantum" onclick="mark('n-1202-quantum');return goc('G','G4','c-n-1202-quantum-G4')">BMO 上月以 IBM 量子電腦在機器學習應用達成量子實用性，主張硬體未到不是觀望的理由</a></span></li><li class="brow"><span class="bdot">·</span><span class="bbadge" style="background:#6E4300" title="資訊科技與基礎設施">科</span><span class="btext"><a href="#" class="blink" data-nid="n-1202-bbva" onclick="mark('n-1202-bbva');return goc('G','G5','c-n-1202-bbva-G5')">BBVA 企金將以 Finastra 的 Essence 分階段汰換 13 國據點的核心系統</a></span></li></ul><div class="ohead"><span class="oh1">今日趨勢主題落點</span><span class="oh2">查看您關心主題今日相關消息</span></div><div class="legend"><span class="lnote">同一則可能跨多類，則數會重複</span><span><i style="border:1px solid #E3E7EC"></i>無</span><span><i style="background:#BCCDEA"></i>1 則</span><span><i style="background:#6F8DC4"></i>2 則</span><span><i style="background:#172B4D"></i>3 則以上</span></div><section class="mblock">
 <div class="mbar" style="background:#127A72"><span>法人金融</span>
 <a href="#" onclick="return go('C','')">看全部 5 則 ›</a></div>
 <div class="mgrid">
@@ -171,15 +172,14 @@ a{color:#1F4F8A}
 <a href="#" onclick="return go('G','')">看全部 5 則 ›</a></div>
 <div class="mgrid">
 <div class="mcorner" style="background:#F8F1E7;border-bottom-color:#6E4300"></div>
-<div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#4E4A7A;border-bottom-color:#6E4300">新型金融業務創新</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#7A3F55;border-bottom-color:#6E4300">AI 與生成式 AI</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#3F5E4E;border-bottom-color:#6E4300">區塊鏈、穩定幣與代幣化</div><div class="mrow"><span class="mbadge" style="background:#6E4300">遵</span>法遵與監理</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G1')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">詐</span>防詐與洗錢防制</div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G2')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">治</span>風險與模型治理</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">安</span>資通安全與韌性</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G4')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">科</span>資訊科技與基礎設施</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G5')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">同</span>同業與科技業動向</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section><div class="note">同一則新聞可能同時屬於幾個子業務，所以三個領域的則數加起來會多於總則數。</div></div><div class="view" id="v-C"><div class="phead"><span class="ptitle" style="color:#127A72">法人金融</span><span class="plead">今天 5 則新聞，分布在 4 個子業務</span></div><div class="folds"><details class="fold" id="f-C1" data-c="C1"
+<div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#4E4A7A;border-bottom-color:#6E4300">新型金融業務創新</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#7A3F55;border-bottom-color:#6E4300">AI 與生成式 AI</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#3F5E4E;border-bottom-color:#6E4300">區塊鏈、穩定幣與代幣化</div><div class="mrow"><span class="mbadge" style="background:#6E4300">遵</span>法遵與監理</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G1')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">詐</span>防詐與洗錢防制</div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G2')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">治</span>風險與模型治理</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">安</span>資通安全與韌性</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G4')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">科</span>資訊科技與基礎設施</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G5')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">同</span>同業與科技業動向</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section></div><div class="view" id="v-C"><div class="phead"><span class="ptitle" style="color:#127A72">法人金融</span><span class="plead">今天 5 則新聞，分布在 4 個子業務</span></div><div class="folds"><details class="fold" id="f-C1" data-c="C1"
  data-seen="C1" style="--dm:#127A72;--dt:#E9F5F3"><summary>
 <span class="fbadge" style="background:#127A72">授</span>
 <span class="fname">企業授信與中小企融資</span><span class="fbs"><span class="fb" style="color:#7A3F55">AI</span></span>
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-ncino-C1">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-ncino"
- onclick="return mark(&#39;n-1202-ncino&#39;)" title="點擊標記為已讀">nCino 揭露銀行採用 AI 比例一年翻倍，集中在授信作業</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://www.pymnts.com/earnings/2026/ncino-reports-surging-bank-demand-for-ai-tools-as-adoption-more-than-doubles/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-ncino" onclick="mark(&#39;n-1202-ncino&#39;)" title="開啟原文（PYMNTS）">nCino 揭露銀行採用 AI 比例一年翻倍，集中在授信作業</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>nCino 執行長 Sean Desmond 於 12 月 1 日法說會表示，截至 10 月 31 日當季，金融機構客戶導入 AI 的速度明顯加快。在使用該公司<a href="#" class="term" data-t="放款起案" data-g="Loan origination，從受理申請、蒐集文件、徵審到核貸撥款的整段流程。" onclick="return pop(this,event)">放款起案</a>方案的 550 家客戶中，268 家已購買 AI 功能，一年前為 113 家；使用其生成式 AI 產品 Banking Advisor 的客戶達 102 家，一年前為 28 家。Desmond 表示，這個採用速度「遠超過我們在保守、審慎、風險趨避的客群身上歷來看到的新技術採用模式」。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">重點不在模型，而在把分散的資料收攏到同一個畫面。Banking Advisor 讓行員不必在多個系統與資料集之間切換查核客戶紀錄、過往覆審、近期行為、財務指標與近期申貸資料，開啟客戶關係紀錄時就看到一份涵蓋全部面向的結構化摘要。為什麼是現在：放款循環時間與效率比的壓力上升，而這類整合不需要動到核心系統。需要註明的是，採用數字出自供應商法說會，不是獨立查核結果。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -193,8 +193,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">2 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-fednow-C3">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-fednow"
- onclick="return mark(&#39;n-1202-fednow&#39;)" title="點擊標記為已讀">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／2 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/news/cross-border-payments/2026/federal-reserve-unlocks-fednow-for-instant-cross-border-payments/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-fednow" onclick="mark(&#39;n-1202-fednow&#39;)" title="開啟原文（PYMNTS）">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>美國聯準會理事會 12 月 1 日宣布，已於 11 月 30 日以全體一致表決定案新規，允許美國銀行與信用合作社透過中介機構，經由聯準會的即時支付基礎設施 <a href="#" class="term" data-t="FedNow" data-g="美國聯準會 2023 年 7 月推出的即時支付服務，讓參與的銀行與信用合作社可以全年無休即時清算資金。" onclick="return pop(this,event)">FedNow</a> 移轉資金。新規與今年 4 月提出的草案一致，將於聯邦公報<b>刊登 30 天後生效</b>。在此之前，透過 FedNow 送出的資金移轉只能發生在兩家美國銀行之間。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">改變的是清算軌道能連到哪裡，不是技術本身。FedNow 2023 年 7 月上線時刻意限定境內，以確保如期推出，聯準會當時即表明日後會考慮加入跨境能力。為什麼是現在：參與者持續表達以 FedNow 發起或接收跨境即時支付的需求。與既有做法不同的是，過去跨境支付的美國段與國際段分屬不同系統，現在可由代理行在同一條即時軌道上銜接。聯準會金融服務 9 月已預告早期採用者將先測試新的訊息格式，可能用途包括跨國薪資、企業支付、保險理賠與全球資金管理。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -202,8 +201,7 @@ a{color:#1F4F8A}
 <p>企業財資的作業節奏會跟著變。跨國薪資、海外子公司撥補這類款項，原本要抓好幾天在路上，如果美國這一段能即時完成，資金就可以更晚才調度，閒置的錢因此變少。但有個陷阱要先跟企業客戶講清楚：這條軌道目前只處理美國段，整筆錢何時到帳仍看對方國家的清算機制。服務承諾不能直接比照境內即時，不然會把做不到的時效寫進合約。</p></div>
 <div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C4')">跨境清算與通匯</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">新型金融業務創新</a><span class="src">PYMNTS・2026-12-02</span></div>
 </article><article class="card" id="c-n-1202-tokdep-C3">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-tokdep"
- onclick="return mark(&#39;n-1202-tokdep&#39;)" title="點擊標記為已讀">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 2／2 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/blockchain/2026/tokenized-deposits-give-fintechs-a-new-opening-in-core-banking/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-tokdep" onclick="mark(&#39;n-1202-tokdep&#39;)" title="開啟原文（PYMNTS）">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 2／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>PYMNTS 報導指出，中小型銀行現在可以不替換核心系統就提供<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以區塊鏈上的代幣表示，代幣本身仍是銀行對客戶的負債，與穩定幣的發行人結構不同。" onclick="return pop(this,event)">代幣化存款</a>，由專業廠商同時供應帳本軟體與核心系統的介接。需求端由企業財資人員帶動——<a href="#" class="term" data-t="清算所" data-g="The Clearing House，美國由大型銀行共同持有的民營清算機構，營運 RTP 等支付系統。" onclick="return pop(this,event)">清算所</a>執行長 David Watson 表示，部分跨國企業的資金分散在數十家銀行，當每家銀行各自運行自己的代幣化存款系統，資金在銀行之間移動就得離開一條區塊鏈再進入另一條。Coinbase 與 Stablecore 則是直接沿用既有的銀行平台提供穩定幣支付、交易與託管。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的變化在於「不必換核心」：過去要開辦代幣化存款，中小銀行得自建或分別採購帳本軟體與核心介接兩塊，現在由單一廠商打包供應。為什麼是現在：企業財資的跨行資金調度需求已經具體，而中小銀行的核心系統替換成本又負擔不起。但代幣化存款本質上是銀行對客戶的負債，獨立的區塊鏈帳本必須與維護存款餘額的系統保持同步，行員要知道轉帳何時入帳、差異怎麼對，非營業時間的轉帳還牽涉到誰監看、誰處理例外。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -217,8 +215,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">2 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-fednow-C4">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-fednow"
- onclick="return mark(&#39;n-1202-fednow&#39;)" title="點擊標記為已讀">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／2 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/news/cross-border-payments/2026/federal-reserve-unlocks-fednow-for-instant-cross-border-payments/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-fednow" onclick="mark(&#39;n-1202-fednow&#39;)" title="開啟原文（PYMNTS）">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>美國聯準會理事會 12 月 1 日宣布，已於 11 月 30 日以全體一致表決定案新規，允許美國銀行與信用合作社透過中介機構，經由聯準會的即時支付基礎設施 <a href="#" class="term" data-t="FedNow" data-g="美國聯準會 2023 年 7 月推出的即時支付服務，讓參與的銀行與信用合作社可以全年無休即時清算資金。" onclick="return pop(this,event)">FedNow</a> 移轉資金。新規與今年 4 月提出的草案一致，將於聯邦公報<b>刊登 30 天後生效</b>。在此之前，透過 FedNow 送出的資金移轉只能發生在兩家美國銀行之間。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">改變的是清算軌道能連到哪裡，不是技術本身。FedNow 2023 年 7 月上線時刻意限定境內，以確保如期推出，聯準會當時即表明日後會考慮加入跨境能力。為什麼是現在：參與者持續表達以 FedNow 發起或接收跨境即時支付的需求。與既有做法不同的是，過去跨境支付的美國段與國際段分屬不同系統，現在可由代理行在同一條即時軌道上銜接。聯準會金融服務 9 月已預告早期採用者將先測試新的訊息格式，可能用途包括跨國薪資、企業支付、保險理賠與全球資金管理。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -226,8 +223,7 @@ a{color:#1F4F8A}
 <p>通匯業務的收入有一部分，賺的正是「幫你接上不同系統」這件事；當這一段被收進同一條軌道，這部分價差會被壓縮，但能接上去的銀行也多一條可承接的業務。對台灣的銀行短期不直接適用，壓力會先從比較來：美元清算的對手行若陸續轉上去，我們的報價和到帳時間就會被客戶拿去對照。要盯的是早期採用者正在測的訊息格式能不能跟境外系統對得上——對不上的話，這條軌道就只是美國境內的延伸。</p></div>
 <div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">新型金融業務創新</a><span class="src">PYMNTS・2026-12-02</span></div>
 </article><article class="card" id="c-n-1202-euro-C4">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-euro"
- onclick="return mark(&#39;n-1202-euro&#39;)" title="點擊標記為已讀">數位歐元吸引 130 家機構表達參與意願</a><span class="pos">第 2／2 則</span></div>
+<div class="chead"><a href="https://cointelegraph.com/news/ecbs-digital-euro-initiative-130-banks-fintechs-cipollone" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-euro" onclick="mark(&#39;n-1202-euro&#39;)" title="開啟原文（Cointelegraph）">數位歐元吸引 130 家機構表達參與意願</a><span class="pos">第 2／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Cointelegraph 報導，歐洲央行官員 Piero Cipollone 說明<a href="#" class="term" data-t="數位歐元" data-g="歐洲央行規劃中的零售型央行數位貨幣。" onclick="return pop(this,event)">數位歐元</a>的潛在用途，表示已有 130 家機構表達參與意願，舉例包括以 AI 協助處理列車誤點的旅客補償請求。本則因來源頁面無法取得全文，僅依公開摘要撰寫，機構名單、參與形式與時程均未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">值得注意的是舉例的方向：把數位歐元定位成可程式化的給付工具，而不只是現金的數位版本——列車誤點自動補償這類場景，需要的是條件成立即自動給付的能力。為什麼是現在（依公開資訊推論）：數位歐元進入要爭取金融機構實際參與的階段，用途示範比技術規格更能帶動表態。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -241,8 +237,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-uphold-C5">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-uphold"
- onclick="return mark(&#39;n-1202-uphold&#39;)" title="點擊標記為已讀">Uphold 收購德國 DLT Finance，擴張歐洲代幣化證券業務</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://www.coindesk.com/business/2026/12/01/uphold-buys-dlt-finance-to-expand-into-regulated-tokenized-securities-in-europe" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-uphold" onclick="mark(&#39;n-1202-uphold&#39;)" title="開啟原文（CoinDesk）">Uphold 收購德國 DLT Finance，擴張歐洲代幣化證券業務</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>CoinDesk 報導，Uphold 收購德國業者 DLT Finance，藉此擴張其在歐洲的受監理<a href="#" class="term" data-t="代幣化證券" data-g="把股票、債券等證券的權利以區塊鏈上的代幣表示，使其可在鏈上登記與移轉。" onclick="return pop(this,event)">代幣化證券</a>業務，服務對象為想提供代幣化證券與其他數位資產的銀行、券商與金融科技業者。本則因來源頁面無法取得全文，僅依公開摘要撰寫，交易金額與完成時程未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式是把「受監理的發行與交易能力」當成可供其他金融機構接取的服務，而不是自己面對終端投資人——買的是牌照與基礎設施，不是客戶。為什麼是現在（依公開資訊推論）：歐洲的代幣化證券監理框架逐步明確後，銀行與券商的需求從觀望轉為尋找現成的介接對象。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -256,8 +251,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-saltedge-R2">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-saltedge"
- onclick="return mark(&#39;n-1202-saltedge&#39;)" title="點擊標記為已讀">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://finovate.com/salt-edge-teams-up-with-neumetria-to-turn-open-banking-data-into-insights/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-saltedge" onclick="mark(&#39;n-1202-saltedge&#39;)" title="開啟原文（Finovate）">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term" data-t="開放銀行" data-g="在客戶同意下，銀行以標準介面把帳戶與交易資料開放給第三方服務業者使用。" onclick="return pop(this,event)">開放銀行</a>方案business業者 Salt Edge 與 Neumetria 合作，協助金融 AI 代理與放款機構在放款、互動或行動之前，取得更完整的客戶全貌。Finovate 的報導未揭露合作的商業條件、涵蓋市場與上線時程。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的重點是把開放銀行的原始交易資料加工成可直接判讀的客戶輪廓，再供放款決策或 AI 代理使用——價值從「取得資料」移到「解讀資料」。為什麼是現在（依公開資訊推論）：開放銀行的資料取得已經標準化，差異化改由資料解讀能力決定。本則僅依公開報導撰寫，未取得原文全文，實際技術安排待業者揭露。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -271,8 +265,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">2 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-agfraud-R4">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-agfraud"
- onclick="return mark(&#39;n-1202-agfraud&#39;)" title="點擊標記為已讀">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／2 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-agfraud" onclick="mark(&#39;n-1202-agfraud&#39;)" title="開啟原文（Payments Dive）">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Payments Dive 訪問<a href="#" class="term" data-t="行為分析" data-g="分析使用者的操作與交易模式，例如登入裝置、操作節奏與交易時間，用來辨識異常或詐欺。" onclick="return pop(this,event)">行為分析</a>業者 BioCatch 北美顧問總監 Nate Schneemann。他指出，代理式購物在今年底購物季開始放量，詐騙者同步備妥手法，引導消費者到假網站並把款項導向犯罪帳戶。零售端態度分歧：亞馬遜不歡迎 Meta 的 Muse 之類的代理，沃爾瑪則已為此建好專用軌道。Schneemann 估計約三分之二的代理流量並非走原生軌道，而是以畫面爬取的方式操作商家網站。卡片網路 Visa 已於 12 月 1 日完成對 BioCatch 的收購。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">風險的形狀改變了：過去防詐要分辨「這是不是本人」，代理式購物則要分辨「這是不是本人授權的代理」，而且三分之二的流量以畫面爬取進行，商家看到的訊號與真人操作幾乎相同。為什麼是現在：代理購物在購物季首次放量，而多數金融機構客戶尚未準備好接這個通道。Schneemann 觀察到商家正走進風險區，因為代理式商務的採用速度快過防詐機制的建置速度。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -280,8 +273,7 @@ a{color:#1F4F8A}
 <p>付款授權的規矩要重想。現在的規矩預設「操作的人就是持卡人」，代理購物把這個前提打破了——既不是本人按的，也不是商家發起的。更麻煩的是多數代理是用「模擬人在網頁上操作」的方式下單，商家那端看到的訊號跟真人幾乎一樣，想擋也分不出來。短期內要先決定立場：擋、放行、還是放行但另外訂一套爭議處理規則。等交易量起來才想，退款和責任歸屬就會變成一筆一筆談。</p></div>
 <div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G2')">防詐與洗錢防制</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 與生成式 AI</a><span class="src">Payments Dive・2026-12-01</span></div>
 </article><article class="card" id="c-n-1202-walmart-R4">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-walmart"
- onclick="return mark(&#39;n-1202-walmart&#39;)" title="點擊標記為已讀">沃爾瑪停止接受 Apple Pay，8 月才剛開通</a><span class="pos">第 2／2 則</span></div>
+<div class="chead"><a href="https://finovate.com/walmart-stops-accepting-apple-pay/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-walmart" onclick="mark(&#39;n-1202-walmart&#39;)" title="開啟原文（Finovate）">沃爾瑪停止接受 Apple Pay，8 月才剛開通</a><span class="pos">第 2／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Finovate 報導，沃爾瑪在 2026 年 8 月才開通 Apple Pay，近日已突然停止受理透過該系統的付款。沃爾瑪長期不接受 Apple Pay，8 月的開通一度被視為立場轉向。停止受理的原因、是否為暫時性安排，以及對既有用戶的處理方式，報導均未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這不是技術問題，而是付款入口的歸屬之爭。大型零售商自建錢包與付款軌道，與接受第三方錢包之間，差別在於交易資料與客戶關係歸誰。為什麼是現在（依公開資訊推論）：沃爾瑪同期已為代理式購物建好專用軌道，自有通道的戰略價值上升。本則僅依公開報導撰寫，沃爾瑪尚未說明原因。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -295,8 +287,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-saltedge-R6">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-saltedge"
- onclick="return mark(&#39;n-1202-saltedge&#39;)" title="點擊標記為已讀">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://finovate.com/salt-edge-teams-up-with-neumetria-to-turn-open-banking-data-into-insights/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-saltedge" onclick="mark(&#39;n-1202-saltedge&#39;)" title="開啟原文（Finovate）">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term" data-t="開放銀行" data-g="在客戶同意下，銀行以標準介面把帳戶與交易資料開放給第三方服務業者使用。" onclick="return pop(this,event)">開放銀行</a>方案business業者 Salt Edge 與 Neumetria 合作，協助金融 AI 代理與放款機構在放款、互動或行動之前，取得更完整的客戶全貌。Finovate 的報導未揭露合作的商業條件、涵蓋市場與上線時程。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的重點是把開放銀行的原始交易資料加工成可直接判讀的客戶輪廓，再供放款決策或 AI 代理使用——價值從「取得資料」移到「解讀資料」。為什麼是現在（依公開資訊推論）：開放銀行的資料取得已經標準化，差異化改由資料解讀能力決定。本則僅依公開報導撰寫，未取得原文全文，實際技術安排待業者揭露。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -310,8 +301,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-bowman-G1">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-bowman"
- onclick="return mark(&#39;n-1202-bowman&#39;)" title="點擊標記為已讀">聯準會鮑曼示警，穩定幣規則可能趕不上 GENIUS Act 生效日</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://cointelegraph.com/news/feds-bowman-warns-stablecoin-rules-may-miss-genius-act-start-date" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-bowman" onclick="mark(&#39;n-1202-bowman&#39;)" title="開啟原文（Cointelegraph）">聯準會鮑曼示警，穩定幣規則可能趕不上 GENIUS Act 生效日</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Cointelegraph 報導，聯準會副主席鮑曼示警，聯準會的穩定幣規則可能趕不上 <a href="#" class="term" data-t="GENIUS Act" data-g="美國 2025 年通過的支付型穩定幣聯邦法律，規範發行人資格、準備金與監理架構。" onclick="return pop(this,event)">GENIUS Act</a> 的生效日；另外三家美國監理機關則表示進度符合預期。本則因來源頁面無法取得全文，僅依公開摘要撰寫，規則草案的具體內容與延遲幅度未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這不是技術或商業模式的創新，而是立法時程與行政作業的落差：法律的生效日固定，但各機關的配套規則各自推進，進度不一致就會出現「法已生效、規則未備」的空窗。為什麼現在值得注意：生效日在 1 月 18 日，距今不到兩個月，而四家機關中已有一家表態可能趕不上。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -325,8 +315,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-agfraud-G2">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-agfraud"
- onclick="return mark(&#39;n-1202-agfraud&#39;)" title="點擊標記為已讀">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-agfraud" onclick="mark(&#39;n-1202-agfraud&#39;)" title="開啟原文（Payments Dive）">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Payments Dive 訪問<a href="#" class="term" data-t="行為分析" data-g="分析使用者的操作與交易模式，例如登入裝置、操作節奏與交易時間，用來辨識異常或詐欺。" onclick="return pop(this,event)">行為分析</a>業者 BioCatch 北美顧問總監 Nate Schneemann。他指出，代理式購物在今年底購物季開始放量，詐騙者同步備妥手法，引導消費者到假網站並把款項導向犯罪帳戶。零售端態度分歧：亞馬遜不歡迎 Meta 的 Muse 之類的代理，沃爾瑪則已為此建好專用軌道。Schneemann 估計約三分之二的代理流量並非走原生軌道，而是以畫面爬取的方式操作商家網站。卡片網路 Visa 已於 12 月 1 日完成對 BioCatch 的收購。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">風險的形狀改變了：過去防詐要分辨「這是不是本人」，代理式購物則要分辨「這是不是本人授權的代理」，而且三分之二的流量以畫面爬取進行，商家看到的訊號與真人操作幾乎相同。為什麼是現在：代理購物在購物季首次放量，而多數金融機構客戶尚未準備好接這個通道。Schneemann 觀察到商家正走進風險區，因為代理式商務的採用速度快過防詐機制的建置速度。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -340,8 +329,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">2 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-tokdep-G3">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-tokdep"
- onclick="return mark(&#39;n-1202-tokdep&#39;)" title="點擊標記為已讀">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 1／2 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/blockchain/2026/tokenized-deposits-give-fintechs-a-new-opening-in-core-banking/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-tokdep" onclick="mark(&#39;n-1202-tokdep&#39;)" title="開啟原文（PYMNTS）">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 1／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>PYMNTS 報導指出，中小型銀行現在可以不替換核心系統就提供<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以區塊鏈上的代幣表示，代幣本身仍是銀行對客戶的負債，與穩定幣的發行人結構不同。" onclick="return pop(this,event)">代幣化存款</a>，由專業廠商同時供應帳本軟體與核心系統的介接。需求端由企業財資人員帶動——<a href="#" class="term" data-t="清算所" data-g="The Clearing House，美國由大型銀行共同持有的民營清算機構，營運 RTP 等支付系統。" onclick="return pop(this,event)">清算所</a>執行長 David Watson 表示，部分跨國企業的資金分散在數十家銀行，當每家銀行各自運行自己的代幣化存款系統，資金在銀行之間移動就得離開一條區塊鏈再進入另一條。Coinbase 與 Stablecore 則是直接沿用既有的銀行平台提供穩定幣支付、交易與託管。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的變化在於「不必換核心」：過去要開辦代幣化存款，中小銀行得自建或分別採購帳本軟體與核心介接兩塊，現在由單一廠商打包供應。為什麼是現在：企業財資的跨行資金調度需求已經具體，而中小銀行的核心系統替換成本又負擔不起。但代幣化存款本質上是銀行對客戶的負債，獨立的區塊鏈帳本必須與維護存款餘額的系統保持同步，行員要知道轉帳何時入帳、差異怎麼對，非營業時間的轉帳還牽涉到誰監看、誰處理例外。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -349,8 +337,7 @@ a{color:#1F4F8A}
 <p>門檻從「有沒有能力做」變成「管不管得住」。廠商把技術那一關降低了，治理那一關沒有：鏈上的每一筆都要跟存款餘額對得起來，差異由誰發現、誰處理、晚上沒人上班時誰看，都要先寫進作業規範。監理機關的態度很明確——用了外部廠商，安全營運和法令遵循的責任還是在銀行自己身上。評估時只算建置費用，會低估後面的人力和例外處理成本。</p></div>
 <div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">區塊鏈、穩定幣與代幣化</a><span class="src">PYMNTS・2026-12-02</span></div>
 </article><article class="card" id="c-n-1202-quantum-G3">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-quantum"
- onclick="return mark(&#39;n-1202-quantum&#39;)" title="點擊標記為已讀">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 2／2 則</span></div>
+<div class="chead"><a href="https://www.bankingdive.com/news/banks-quantum-computing-ai-bmo-milchanowski/875986/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-quantum" onclick="mark(&#39;n-1202-quantum&#39;)" title="開啟原文（Banking Dive）">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 2／2 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>BMO 的 AI 暨量子長 Kristin Milchanowski 接受 Banking Dive 訪問表示，「我認為大家選擇忽視量子，是因為硬體時刻還沒到，而那是個錯誤。」這家資產規模 1.5 兆美元的加拿大銀行上月宣布，已在一項使用 IBM 量子電腦的機器學習應用上建立<a href="#" class="term" data-t="量子實用性" data-g="把真實的業務問題放進量子運算環境，能跑出有用結果的階段，不代表已優於傳統電腦。" onclick="return pop(this,event)">量子實用性</a>，該研究探討量子運算如何協助 AI 模型在複雜資料集中辨識最關鍵的資訊。BMO 未揭露量子相關投資的具體金額。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">值得注意的是切入角度：過去幾年大型銀行測試量子時，最常見的應用是把它當防禦工具，因為資安風險最受關注；BMO 這次則是從 AI 模型的資料辨識切入，並看好客戶模型精確度、風險評估與偵測、以及客戶體驗個人化三個方向。Milchanowski 把「量子實用性」定義為能把真實的業務問題放進量子環境跑出有用結果，並明說目前「還沒有比傳統電腦更好、更聰明或更快」，但能讓問題跑通，代表有機會在未來規模化。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -364,8 +351,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-quantum-G4">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-quantum"
- onclick="return mark(&#39;n-1202-quantum&#39;)" title="點擊標記為已讀">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://www.bankingdive.com/news/banks-quantum-computing-ai-bmo-milchanowski/875986/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-quantum" onclick="mark(&#39;n-1202-quantum&#39;)" title="開啟原文（Banking Dive）">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>BMO 的 AI 暨量子長 Kristin Milchanowski 接受 Banking Dive 訪問表示，「我認為大家選擇忽視量子，是因為硬體時刻還沒到，而那是個錯誤。」這家資產規模 1.5 兆美元的加拿大銀行上月宣布，已在一項使用 IBM 量子電腦的機器學習應用上建立<a href="#" class="term" data-t="量子實用性" data-g="把真實的業務問題放進量子運算環境，能跑出有用結果的階段，不代表已優於傳統電腦。" onclick="return pop(this,event)">量子實用性</a>，該研究探討量子運算如何協助 AI 模型在複雜資料集中辨識最關鍵的資訊。BMO 未揭露量子相關投資的具體金額。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">值得注意的是切入角度：過去幾年大型銀行測試量子時，最常見的應用是把它當防禦工具，因為資安風險最受關注；BMO 這次則是從 AI 模型的資料辨識切入，並看好客戶模型精確度、風險評估與偵測、以及客戶體驗個人化三個方向。Milchanowski 把「量子實用性」定義為能把真實的業務問題放進量子環境跑出有用結果，並明說目前「還沒有比傳統電腦更好、更聰明或更快」，但能讓問題跑通，代表有機會在未來規模化。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -379,8 +365,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="c-n-1202-bbva-G5">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-bbva"
- onclick="return mark(&#39;n-1202-bbva&#39;)" title="點擊標記為已讀">BBVA 企金選用 Finastra Essence，汰換 13 國核心系統</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://finovate.com/bbva-taps-finastra-to-modernize-core-banking-across-13-international-offices/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-bbva" onclick="mark(&#39;n-1202-bbva&#39;)" title="開啟原文（Finovate）">BBVA 企金選用 Finastra Essence，汰換 13 國核心系統</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>BBVA 的企業暨投資銀行部門選用 Finastra 的 Essence <a href="#" class="term" data-t="核心銀行平台" data-g="記錄帳戶、存款、放款與交易的中樞系統，是銀行其他應用的資料來源。" onclick="return pop(this,event)">核心銀行平台</a>，用以更新 13 個國際據點的營運系統。Essence 將以分階段導入的方式取代該部門支撐國際銀行業務的中央系統，以降低轉換期間的中斷。BBVA 企金工程主管 Jaime Martín 表示，這次不只是技術更換，而是強化服務客戶的基礎。Finastra 2017 年由 Misys 與 D+H 合併成立，服務 7,000 家客戶，涵蓋全球前 50 大銀行中的 80%。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">技術重點是微服務架構：銀行可以單獨更新核心系統的個別元件，不必整套平台一起換，因此能在不同國際市場上分別推出新產品。為什麼是現在：企金業務的國際擴張速度超過原有中央系統的調整能力，而分階段汰換讓風險可控。與既有做法不同的是，過去核心系統替換是一次性的大工程，現在改為逐一元件替換，但代價是轉換期拉長、新舊並行期間的控管與對帳負擔增加。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -394,8 +379,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-fednow-C3">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-fednow"
- onclick="return mark(&#39;n-1202-fednow&#39;)" title="點擊標記為已讀">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/news/cross-border-payments/2026/federal-reserve-unlocks-fednow-for-instant-cross-border-payments/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-fednow" onclick="mark(&#39;n-1202-fednow&#39;)" title="開啟原文（PYMNTS）">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>美國聯準會理事會 12 月 1 日宣布，已於 11 月 30 日以全體一致表決定案新規，允許美國銀行與信用合作社透過中介機構，經由聯準會的即時支付基礎設施 <a href="#" class="term" data-t="FedNow" data-g="美國聯準會 2023 年 7 月推出的即時支付服務，讓參與的銀行與信用合作社可以全年無休即時清算資金。" onclick="return pop(this,event)">FedNow</a> 移轉資金。新規與今年 4 月提出的草案一致，將於聯邦公報<b>刊登 30 天後生效</b>。在此之前，透過 FedNow 送出的資金移轉只能發生在兩家美國銀行之間。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">改變的是清算軌道能連到哪裡，不是技術本身。FedNow 2023 年 7 月上線時刻意限定境內，以確保如期推出，聯準會當時即表明日後會考慮加入跨境能力。為什麼是現在：參與者持續表達以 FedNow 發起或接收跨境即時支付的需求。與既有做法不同的是，過去跨境支付的美國段與國際段分屬不同系統，現在可由代理行在同一條即時軌道上銜接。聯準會金融服務 9 月已預告早期採用者將先測試新的訊息格式，可能用途包括跨國薪資、企業支付、保險理賠與全球資金管理。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -409,8 +393,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-fednow-C4">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-fednow"
- onclick="return mark(&#39;n-1202-fednow&#39;)" title="點擊標記為已讀">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/news/cross-border-payments/2026/federal-reserve-unlocks-fednow-for-instant-cross-border-payments/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-fednow" onclick="mark(&#39;n-1202-fednow&#39;)" title="開啟原文（PYMNTS）">聯準會開放 FedNow 走跨境，可經代理行銜接國際段</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>美國聯準會理事會 12 月 1 日宣布，已於 11 月 30 日以全體一致表決定案新規，允許美國銀行與信用合作社透過中介機構，經由聯準會的即時支付基礎設施 <a href="#" class="term" data-t="FedNow" data-g="美國聯準會 2023 年 7 月推出的即時支付服務，讓參與的銀行與信用合作社可以全年無休即時清算資金。" onclick="return pop(this,event)">FedNow</a> 移轉資金。新規與今年 4 月提出的草案一致，將於聯邦公報<b>刊登 30 天後生效</b>。在此之前，透過 FedNow 送出的資金移轉只能發生在兩家美國銀行之間。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">改變的是清算軌道能連到哪裡，不是技術本身。FedNow 2023 年 7 月上線時刻意限定境內，以確保如期推出，聯準會當時即表明日後會考慮加入跨境能力。為什麼是現在：參與者持續表達以 FedNow 發起或接收跨境即時支付的需求。與既有做法不同的是，過去跨境支付的美國段與國際段分屬不同系統，現在可由代理行在同一條即時軌道上銜接。聯準會金融服務 9 月已預告早期採用者將先測試新的訊息格式，可能用途包括跨國薪資、企業支付、保險理賠與全球資金管理。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -424,8 +407,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-saltedge-R2">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-saltedge"
- onclick="return mark(&#39;n-1202-saltedge&#39;)" title="點擊標記為已讀">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://finovate.com/salt-edge-teams-up-with-neumetria-to-turn-open-banking-data-into-insights/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-saltedge" onclick="mark(&#39;n-1202-saltedge&#39;)" title="開啟原文（Finovate）">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term" data-t="開放銀行" data-g="在客戶同意下，銀行以標準介面把帳戶與交易資料開放給第三方服務業者使用。" onclick="return pop(this,event)">開放銀行</a>方案business業者 Salt Edge 與 Neumetria 合作，協助金融 AI 代理與放款機構在放款、互動或行動之前，取得更完整的客戶全貌。Finovate 的報導未揭露合作的商業條件、涵蓋市場與上線時程。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的重點是把開放銀行的原始交易資料加工成可直接判讀的客戶輪廓，再供放款決策或 AI 代理使用——價值從「取得資料」移到「解讀資料」。為什麼是現在（依公開資訊推論）：開放銀行的資料取得已經標準化，差異化改由資料解讀能力決定。本則僅依公開報導撰寫，未取得原文全文，實際技術安排待業者揭露。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -439,8 +421,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-walmart-R4">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-walmart"
- onclick="return mark(&#39;n-1202-walmart&#39;)" title="點擊標記為已讀">沃爾瑪停止接受 Apple Pay，8 月才剛開通</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://finovate.com/walmart-stops-accepting-apple-pay/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-walmart" onclick="mark(&#39;n-1202-walmart&#39;)" title="開啟原文（Finovate）">沃爾瑪停止接受 Apple Pay，8 月才剛開通</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Finovate 報導，沃爾瑪在 2026 年 8 月才開通 Apple Pay，近日已突然停止受理透過該系統的付款。沃爾瑪長期不接受 Apple Pay，8 月的開通一度被視為立場轉向。停止受理的原因、是否為暫時性安排，以及對既有用戶的處理方式，報導均未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這不是技術問題，而是付款入口的歸屬之爭。大型零售商自建錢包與付款軌道，與接受第三方錢包之間，差別在於交易資料與客戶關係歸誰。為什麼是現在（依公開資訊推論）：沃爾瑪同期已為代理式購物建好專用軌道，自有通道的戰略價值上升。本則僅依公開報導撰寫，沃爾瑪尚未說明原因。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -454,8 +435,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-saltedge-R6">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-saltedge"
- onclick="return mark(&#39;n-1202-saltedge&#39;)" title="點擊標記為已讀">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://finovate.com/salt-edge-teams-up-with-neumetria-to-turn-open-banking-data-into-insights/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-saltedge" onclick="mark(&#39;n-1202-saltedge&#39;)" title="開啟原文（Finovate）">Salt Edge 與 Neumetria 合作，把開放銀行資料做成放款前輪廓</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term" data-t="開放銀行" data-g="在客戶同意下，銀行以標準介面把帳戶與交易資料開放給第三方服務業者使用。" onclick="return pop(this,event)">開放銀行</a>方案business業者 Salt Edge 與 Neumetria 合作，協助金融 AI 代理與放款機構在放款、互動或行動之前，取得更完整的客戶全貌。Finovate 的報導未揭露合作的商業條件、涵蓋市場與上線時程。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的重點是把開放銀行的原始交易資料加工成可直接判讀的客戶輪廓，再供放款決策或 AI 代理使用——價值從「取得資料」移到「解讀資料」。為什麼是現在（依公開資訊推論）：開放銀行的資料取得已經標準化，差異化改由資料解讀能力決定。本則僅依公開報導撰寫，未取得原文全文，實際技術安排待業者揭露。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -469,8 +449,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-quantum-G3">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-quantum"
- onclick="return mark(&#39;n-1202-quantum&#39;)" title="點擊標記為已讀">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://www.bankingdive.com/news/banks-quantum-computing-ai-bmo-milchanowski/875986/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-quantum" onclick="mark(&#39;n-1202-quantum&#39;)" title="開啟原文（Banking Dive）">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>BMO 的 AI 暨量子長 Kristin Milchanowski 接受 Banking Dive 訪問表示，「我認為大家選擇忽視量子，是因為硬體時刻還沒到，而那是個錯誤。」這家資產規模 1.5 兆美元的加拿大銀行上月宣布，已在一項使用 IBM 量子電腦的機器學習應用上建立<a href="#" class="term" data-t="量子實用性" data-g="把真實的業務問題放進量子運算環境，能跑出有用結果的階段，不代表已優於傳統電腦。" onclick="return pop(this,event)">量子實用性</a>，該研究探討量子運算如何協助 AI 模型在複雜資料集中辨識最關鍵的資訊。BMO 未揭露量子相關投資的具體金額。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">值得注意的是切入角度：過去幾年大型銀行測試量子時，最常見的應用是把它當防禦工具，因為資安風險最受關注；BMO 這次則是從 AI 模型的資料辨識切入，並看好客戶模型精確度、風險評估與偵測、以及客戶體驗個人化三個方向。Milchanowski 把「量子實用性」定義為能把真實的業務問題放進量子環境跑出有用結果，並明說目前「還沒有比傳統電腦更好、更聰明或更快」，但能讓問題跑通，代表有機會在未來規模化。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -484,8 +463,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-quantum-G4">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-quantum"
- onclick="return mark(&#39;n-1202-quantum&#39;)" title="點擊標記為已讀">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://www.bankingdive.com/news/banks-quantum-computing-ai-bmo-milchanowski/875986/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-quantum" onclick="mark(&#39;n-1202-quantum&#39;)" title="開啟原文（Banking Dive）">BMO 量子長建議銀行現在就準備，稱觀望是錯誤</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>BMO 的 AI 暨量子長 Kristin Milchanowski 接受 Banking Dive 訪問表示，「我認為大家選擇忽視量子，是因為硬體時刻還沒到，而那是個錯誤。」這家資產規模 1.5 兆美元的加拿大銀行上月宣布，已在一項使用 IBM 量子電腦的機器學習應用上建立<a href="#" class="term" data-t="量子實用性" data-g="把真實的業務問題放進量子運算環境，能跑出有用結果的階段，不代表已優於傳統電腦。" onclick="return pop(this,event)">量子實用性</a>，該研究探討量子運算如何協助 AI 模型在複雜資料集中辨識最關鍵的資訊。BMO 未揭露量子相關投資的具體金額。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">值得注意的是切入角度：過去幾年大型銀行測試量子時，最常見的應用是把它當防禦工具，因為資安風險最受關注；BMO 這次則是從 AI 模型的資料辨識切入，並看好客戶模型精確度、風險評估與偵測、以及客戶體驗個人化三個方向。Milchanowski 把「量子實用性」定義為能把真實的業務問題放進量子環境跑出有用結果，並明說目前「還沒有比傳統電腦更好、更聰明或更快」，但能讓問題跑通，代表有機會在未來規模化。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -499,8 +477,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tnew-n-1202-bbva-G5">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-bbva"
- onclick="return mark(&#39;n-1202-bbva&#39;)" title="點擊標記為已讀">BBVA 企金選用 Finastra Essence，汰換 13 國核心系統</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://finovate.com/bbva-taps-finastra-to-modernize-core-banking-across-13-international-offices/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-bbva" onclick="mark(&#39;n-1202-bbva&#39;)" title="開啟原文（Finovate）">BBVA 企金選用 Finastra Essence，汰換 13 國核心系統</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>BBVA 的企業暨投資銀行部門選用 Finastra 的 Essence <a href="#" class="term" data-t="核心銀行平台" data-g="記錄帳戶、存款、放款與交易的中樞系統，是銀行其他應用的資料來源。" onclick="return pop(this,event)">核心銀行平台</a>，用以更新 13 個國際據點的營運系統。Essence 將以分階段導入的方式取代該部門支撐國際銀行業務的中央系統，以降低轉換期間的中斷。BBVA 企金工程主管 Jaime Martín 表示，這次不只是技術更換，而是強化服務客戶的基礎。Finastra 2017 年由 Misys 與 D+H 合併成立，服務 7,000 家客戶，涵蓋全球前 50 大銀行中的 80%。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">技術重點是微服務架構：銀行可以單獨更新核心系統的個別元件，不必整套平台一起換，因此能在不同國際市場上分別推出新產品。為什麼是現在：企金業務的國際擴張速度超過原有中央系統的調整能力，而分階段汰換讓風險可控。與既有做法不同的是，過去核心系統替換是一次性的大工程，現在改為逐一元件替換，但代價是轉換期拉長、新舊並行期間的控管與對帳負擔增加。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -514,8 +491,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tai-n-1202-ncino-C1">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-ncino"
- onclick="return mark(&#39;n-1202-ncino&#39;)" title="點擊標記為已讀">nCino 揭露銀行採用 AI 比例一年翻倍，集中在授信作業</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://www.pymnts.com/earnings/2026/ncino-reports-surging-bank-demand-for-ai-tools-as-adoption-more-than-doubles/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-ncino" onclick="mark(&#39;n-1202-ncino&#39;)" title="開啟原文（PYMNTS）">nCino 揭露銀行採用 AI 比例一年翻倍，集中在授信作業</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>nCino 執行長 Sean Desmond 於 12 月 1 日法說會表示，截至 10 月 31 日當季，金融機構客戶導入 AI 的速度明顯加快。在使用該公司<a href="#" class="term" data-t="放款起案" data-g="Loan origination，從受理申請、蒐集文件、徵審到核貸撥款的整段流程。" onclick="return pop(this,event)">放款起案</a>方案的 550 家客戶中，268 家已購買 AI 功能，一年前為 113 家；使用其生成式 AI 產品 Banking Advisor 的客戶達 102 家，一年前為 28 家。Desmond 表示，這個採用速度「遠超過我們在保守、審慎、風險趨避的客群身上歷來看到的新技術採用模式」。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">重點不在模型，而在把分散的資料收攏到同一個畫面。Banking Advisor 讓行員不必在多個系統與資料集之間切換查核客戶紀錄、過往覆審、近期行為、財務指標與近期申貸資料，開啟客戶關係紀錄時就看到一份涵蓋全部面向的結構化摘要。為什麼是現在：放款循環時間與效率比的壓力上升，而這類整合不需要動到核心系統。需要註明的是，採用數字出自供應商法說會，不是獨立查核結果。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -529,8 +505,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tai-n-1202-agfraud-R4">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-agfraud"
- onclick="return mark(&#39;n-1202-agfraud&#39;)" title="點擊標記為已讀">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-agfraud" onclick="mark(&#39;n-1202-agfraud&#39;)" title="開啟原文（Payments Dive）">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Payments Dive 訪問<a href="#" class="term" data-t="行為分析" data-g="分析使用者的操作與交易模式，例如登入裝置、操作節奏與交易時間，用來辨識異常或詐欺。" onclick="return pop(this,event)">行為分析</a>業者 BioCatch 北美顧問總監 Nate Schneemann。他指出，代理式購物在今年底購物季開始放量，詐騙者同步備妥手法，引導消費者到假網站並把款項導向犯罪帳戶。零售端態度分歧：亞馬遜不歡迎 Meta 的 Muse 之類的代理，沃爾瑪則已為此建好專用軌道。Schneemann 估計約三分之二的代理流量並非走原生軌道，而是以畫面爬取的方式操作商家網站。卡片網路 Visa 已於 12 月 1 日完成對 BioCatch 的收購。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">風險的形狀改變了：過去防詐要分辨「這是不是本人」，代理式購物則要分辨「這是不是本人授權的代理」，而且三分之二的流量以畫面爬取進行，商家看到的訊號與真人操作幾乎相同。為什麼是現在：代理購物在購物季首次放量，而多數金融機構客戶尚未準備好接這個通道。Schneemann 觀察到商家正走進風險區，因為代理式商務的採用速度快過防詐機制的建置速度。</p></div>
 <div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
@@ -544,8 +519,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tai-n-1202-agfraud-G2">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-agfraud"
- onclick="return mark(&#39;n-1202-agfraud&#39;)" title="點擊標記為已讀">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.paymentsdive.com/news/agentic-fraud-creeps-into-holidays/876008/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-agfraud" onclick="mark(&#39;n-1202-agfraud&#39;)" title="開啟原文（Payments Dive）">代理式購物進入年底旺季，詐騙同步轉向代理通道</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Payments Dive 訪問<a href="#" class="term" data-t="行為分析" data-g="分析使用者的操作與交易模式，例如登入裝置、操作節奏與交易時間，用來辨識異常或詐欺。" onclick="return pop(this,event)">行為分析</a>業者 BioCatch 北美顧問總監 Nate Schneemann。他指出，代理式購物在今年底購物季開始放量，詐騙者同步備妥手法，引導消費者到假網站並把款項導向犯罪帳戶。零售端態度分歧：亞馬遜不歡迎 Meta 的 Muse 之類的代理，沃爾瑪則已為此建好專用軌道。Schneemann 估計約三分之二的代理流量並非走原生軌道，而是以畫面爬取的方式操作商家網站。卡片網路 Visa 已於 12 月 1 日完成對 BioCatch 的收購。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">風險的形狀改變了：過去防詐要分辨「這是不是本人」，代理式購物則要分辨「這是不是本人授權的代理」，而且三分之二的流量以畫面爬取進行，商家看到的訊號與真人操作幾乎相同。為什麼是現在：代理購物在購物季首次放量，而多數金融機構客戶尚未準備好接這個通道。Schneemann 觀察到商家正走進風險區，因為代理式商務的採用速度快過防詐機制的建置速度。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -559,8 +533,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tchain-n-1202-tokdep-C3">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-tokdep"
- onclick="return mark(&#39;n-1202-tokdep&#39;)" title="點擊標記為已讀">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/blockchain/2026/tokenized-deposits-give-fintechs-a-new-opening-in-core-banking/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-tokdep" onclick="mark(&#39;n-1202-tokdep&#39;)" title="開啟原文（PYMNTS）">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>PYMNTS 報導指出，中小型銀行現在可以不替換核心系統就提供<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以區塊鏈上的代幣表示，代幣本身仍是銀行對客戶的負債，與穩定幣的發行人結構不同。" onclick="return pop(this,event)">代幣化存款</a>，由專業廠商同時供應帳本軟體與核心系統的介接。需求端由企業財資人員帶動——<a href="#" class="term" data-t="清算所" data-g="The Clearing House，美國由大型銀行共同持有的民營清算機構，營運 RTP 等支付系統。" onclick="return pop(this,event)">清算所</a>執行長 David Watson 表示，部分跨國企業的資金分散在數十家銀行，當每家銀行各自運行自己的代幣化存款系統，資金在銀行之間移動就得離開一條區塊鏈再進入另一條。Coinbase 與 Stablecore 則是直接沿用既有的銀行平台提供穩定幣支付、交易與託管。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的變化在於「不必換核心」：過去要開辦代幣化存款，中小銀行得自建或分別採購帳本軟體與核心介接兩塊，現在由單一廠商打包供應。為什麼是現在：企業財資的跨行資金調度需求已經具體，而中小銀行的核心系統替換成本又負擔不起。但代幣化存款本質上是銀行對客戶的負債，獨立的區塊鏈帳本必須與維護存款餘額的系統保持同步，行員要知道轉帳何時入帳、差異怎麼對，非營業時間的轉帳還牽涉到誰監看、誰處理例外。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -574,8 +547,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tchain-n-1202-euro-C4">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-euro"
- onclick="return mark(&#39;n-1202-euro&#39;)" title="點擊標記為已讀">數位歐元吸引 130 家機構表達參與意願</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://cointelegraph.com/news/ecbs-digital-euro-initiative-130-banks-fintechs-cipollone" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-euro" onclick="mark(&#39;n-1202-euro&#39;)" title="開啟原文（Cointelegraph）">數位歐元吸引 130 家機構表達參與意願</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Cointelegraph 報導，歐洲央行官員 Piero Cipollone 說明<a href="#" class="term" data-t="數位歐元" data-g="歐洲央行規劃中的零售型央行數位貨幣。" onclick="return pop(this,event)">數位歐元</a>的潛在用途，表示已有 130 家機構表達參與意願，舉例包括以 AI 協助處理列車誤點的旅客補償請求。本則因來源頁面無法取得全文，僅依公開摘要撰寫，機構名單、參與形式與時程均未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">值得注意的是舉例的方向：把數位歐元定位成可程式化的給付工具，而不只是現金的數位版本——列車誤點自動補償這類場景，需要的是條件成立即自動給付的能力。為什麼是現在（依公開資訊推論）：數位歐元進入要爭取金融機構實際參與的階段，用途示範比技術規格更能帶動表態。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -589,8 +561,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tchain-n-1202-uphold-C5">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-uphold"
- onclick="return mark(&#39;n-1202-uphold&#39;)" title="點擊標記為已讀">Uphold 收購德國 DLT Finance，擴張歐洲代幣化證券業務</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://www.coindesk.com/business/2026/12/01/uphold-buys-dlt-finance-to-expand-into-regulated-tokenized-securities-in-europe" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-uphold" onclick="mark(&#39;n-1202-uphold&#39;)" title="開啟原文（CoinDesk）">Uphold 收購德國 DLT Finance，擴張歐洲代幣化證券業務</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>CoinDesk 報導，Uphold 收購德國業者 DLT Finance，藉此擴張其在歐洲的受監理<a href="#" class="term" data-t="代幣化證券" data-g="把股票、債券等證券的權利以區塊鏈上的代幣表示，使其可在鏈上登記與移轉。" onclick="return pop(this,event)">代幣化證券</a>業務，服務對象為想提供代幣化證券與其他數位資產的銀行、券商與金融科技業者。本則因來源頁面無法取得全文，僅依公開摘要撰寫，交易金額與完成時程未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式是把「受監理的發行與交易能力」當成可供其他金融機構接取的服務，而不是自己面對終端投資人——買的是牌照與基礎設施，不是客戶。為什麼是現在（依公開資訊推論）：歐洲的代幣化證券監理框架逐步明確後，銀行與券商的需求從觀望轉為尋找現成的介接對象。</p></div>
 <div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
@@ -604,8 +575,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tchain-n-1202-bowman-G1">
-<div class="chead"><a href="#" class="ctitle" data-nid="n-1202-bowman"
- onclick="return mark(&#39;n-1202-bowman&#39;)" title="點擊標記為已讀">聯準會鮑曼示警，穩定幣規則可能趕不上 GENIUS Act 生效日</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><a href="https://cointelegraph.com/news/feds-bowman-warns-stablecoin-rules-may-miss-genius-act-start-date" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-bowman" onclick="mark(&#39;n-1202-bowman&#39;)" title="開啟原文（Cointelegraph）">聯準會鮑曼示警，穩定幣規則可能趕不上 GENIUS Act 生效日</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>Cointelegraph 報導，聯準會副主席鮑曼示警，聯準會的穩定幣規則可能趕不上 <a href="#" class="term" data-t="GENIUS Act" data-g="美國 2025 年通過的支付型穩定幣聯邦法律，規範發行人資格、準備金與監理架構。" onclick="return pop(this,event)">GENIUS Act</a> 的生效日；另外三家美國監理機關則表示進度符合預期。本則因來源頁面無法取得全文，僅依公開摘要撰寫，規則草案的具體內容與延遲幅度未揭露。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這不是技術或商業模式的創新，而是立法時程與行政作業的落差：法律的生效日固定，但各機關的配套規則各自推進，進度不一致就會出現「法已生效、規則未備」的空窗。為什麼現在值得注意：生效日在 1 月 18 日，距今不到兩個月，而四家機關中已有一家表態可能趕不上。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -619,8 +589,7 @@ a{color:#1F4F8A}
 <span class="fseen">看過</span><span class="fcnt">1 則</span>
 <span class="fchev">▾</span></summary>
 <div class="fbody"><article class="card" id="tchain-n-1202-tokdep-G3">
-<div class="chead"><span class="star" title="今日重點">★</span><a href="#" class="ctitle" data-nid="n-1202-tokdep"
- onclick="return mark(&#39;n-1202-tokdep&#39;)" title="點擊標記為已讀">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 1／1 則</span></div>
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.pymnts.com/blockchain/2026/tokenized-deposits-give-fintechs-a-new-opening-in-core-banking/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1202-tokdep" onclick="mark(&#39;n-1202-tokdep&#39;)" title="開啟原文（PYMNTS）">代幣化存款出現外掛式路徑，中小銀行不必換核心</a><span class="pos">第 1／1 則</span></div>
 <div class="sec"><div class="slab">事件說明</div><p>PYMNTS 報導指出，中小型銀行現在可以不替換核心系統就提供<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以區塊鏈上的代幣表示，代幣本身仍是銀行對客戶的負債，與穩定幣的發行人結構不同。" onclick="return pop(this,event)">代幣化存款</a>，由專業廠商同時供應帳本軟體與核心系統的介接。需求端由企業財資人員帶動——<a href="#" class="term" data-t="清算所" data-g="The Clearing House，美國由大型銀行共同持有的民營清算機構，營運 RTP 等支付系統。" onclick="return pop(this,event)">清算所</a>執行長 David Watson 表示，部分跨國企業的資金分散在數十家銀行，當每家銀行各自運行自己的代幣化存款系統，資金在銀行之間移動就得離開一條區塊鏈再進入另一條。Coinbase 與 Stablecore 則是直接沿用既有的銀行平台提供穩定幣支付、交易與託管。</p></div>
 <div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">商業模式的變化在於「不必換核心」：過去要開辦代幣化存款，中小銀行得自建或分別採購帳本軟體與核心介接兩塊，現在由單一廠商打包供應。為什麼是現在：企業財資的跨行資金調度需求已經具體，而中小銀行的核心系統替換成本又負擔不起。但代幣化存款本質上是銀行對客戶的負債，獨立的區塊鏈帳本必須與維護存款餘額的系統保持同步，行員要知道轉帳何時入帳、差異怎麼對，非營業時間的轉帳還牽涉到誰監看、誰處理例外。</p></div>
 <div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
@@ -628,8 +597,6 @@ a{color:#1F4F8A}
 <p>門檻從「有沒有能力做」變成「管不管得住」。廠商把技術那一關降低了，治理那一關沒有：鏈上的每一筆都要跟存款餘額對得起來，差異由誰發現、誰處理、晚上沒人上班時誰看，都要先寫進作業規範。監理機關的態度很明確——用了外部廠商，安全營運和法令遵循的責任還是在銀行自己身上。評估時只算建置費用，會低估後面的人力和例外處理成本。</p></div>
 <div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><span class="src">PYMNTS・2026-12-02</span></div>
 </article></div></details></div></div><div class="disc">
-<div class="cta">欲查看更多資訊，請點擊 → <a href="https://sinopacgroupjpn.sharepoint.com/:u:/r/sites/msteams_c14c9b/SitePages/%E7%AB%99%E5%8F%B0%E4%B8%BB%E7%95%AB%E9%9D%A2.aspx?d=we3bd9a3e81104281a6c14a07f3a4a2b0&amp;csf=1&amp;web=1&amp;e=VGkuro" target="_blank"
- rel="noopener">查看金融趨勢站台</a></div>
 <div>本內容由 AI 彙整近 48 小時公開新聞，僅供研究參考，不代表本行立場。決策前請以原始報導覆核。</div><div class="demo">本封為改版測試版，版面與分類仍在調整，正式日報請以原有管道為準。</div></div></div>
 <div id="pop"><div class="ph"><span class="pt"></span>
 <button onclick="hide()" aria-label="關閉">×</button></div><div class="pb"></div>
@@ -685,4 +652,14 @@ document.addEventListener('toggle',function(ev){
  var d=ev.target;if(!d||d.tagName!=='DETAILS'||!d.open||!d.dataset.seen)return;
  var s=ld(SK);s[d.dataset.seen]=1;sv(SK,s);paint();},true);
 paint();
+/* 從 EDM 點進來的深層連結。領域頁預設 display:none，瀏覽器不會捲到看不見的錨點，
+   所以純 #錨點 一定只停在首頁——必須自己切頁、展開折疊，再捲過去。
+   認三種：#c-<新聞 id>-<子業務碼>（某一則）、#f-<子業務碼>（某子業務）、
+   #v-<領域碼>（整個領域）。子業務碼的第一個字母就是領域碼，不必另外帶。 */
+function fromhash(){var h=(location.hash||'').replace(/^#/,''),m;if(!h)return;
+ if(m=h.match(/^v-(.+)$/)){show(m[1]);return;}
+ if(m=h.match(/^f-([A-Z]\d+)$/)){go(m[1].charAt(0),m[1]);return;}
+ if(m=h.match(/-([A-Z]\d+)$/)){goc(m[1].charAt(0),m[1],h);return;}}
+window.addEventListener('hashchange',fromhash);
+fromhash();
 </script></body></html>
