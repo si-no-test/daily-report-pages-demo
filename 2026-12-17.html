@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金融趨勢洞察日報 2026-12-17</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;color:#1A1F26;background:#fff}
+a{color:#1F4F8A}
+.nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #E3E7EC;
+ display:flex;align-items:stretch;gap:40px;padding:0 40px}
+/* 頁首左側（使用者 2026-12-05 回饋「真的很擠」後重排）：
+   擠的原因是第二行塞了日期和副標兩個東西，而副標「每日金融科技與 AI 趨勢深度分析」
+   是一句泛用標語，讀者看第二天就不需要了。拿掉它，第二行只剩日期，
+   行距與上下留白才有空間放大。副標保留在 EDM 頁首——那裡是整封信的封面、
+   有整個版面的寬度，不會擠。 */
+.brand{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:13px 0;
+ flex-shrink:0}
+.brand b{font-size:21px;color:#2B3A4A;letter-spacing:1.5px;line-height:1.15}
+.brand span{font-size:13px;color:#5A6472;font-weight:700;letter-spacing:.3px;line-height:1}
+.tabs{display:flex;align-items:stretch;flex:1;min-width:0}
+.tab{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
+ margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
+ display:flex;align-items:center;white-space:nowrap}
+.tab:hover{border-bottom-color:#C9D0D8}
+.sep{width:1px;background:#E3E7EC;margin:18px 8px;flex-shrink:0}
+.dd{position:relative;flex-shrink:0;display:flex}
+.ddbtn{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
+ margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
+ display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ddbtn:hover{border-bottom-color:#C9D0D8}
+.ddbtn .cv{font-size:11px;display:inline-block;transition:transform .15s}
+.dd.open .ddbtn .cv{transform:rotate(180deg)}
+.ddmenu{display:none;position:absolute;top:100%;left:0;width:300px;background:#fff;
+ border:1px solid #D5DAE0;border-top:0;box-shadow:0 14px 32px rgba(26,31,38,.14);z-index:40}
+.dd.open .ddmenu{display:flex;flex-direction:column}
+.ddmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;
+ padding:0 18px;border-top:1px solid #EEF1F4;border-bottom:3px solid transparent;
+ color:#3D4652;text-decoration:none;font-size:15px;font-weight:700}
+.ddmenu a:hover{border-bottom-color:#C9D0D8;background:#FAFBFC}
+.ddmenu a i{font-size:13px;font-weight:400;color:#5A6472;font-style:normal}
+.fdom{font-size:13px;font-weight:400;opacity:.85}
+.kb{display:flex;align-items:center}
+.kb a{flex-shrink:0;border:1px solid #2B3A4A;background:#fff;color:#2B3A4A;padding:8px 14px;
+ font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.kb a:hover{background:#2B3A4A;color:#fff}
+.pane{max-width:1040px;margin:0 auto;padding:28px 48px 160px}
+.view{display:none}.view.on{display:block}
+.ohead{display:flex;align-items:baseline;gap:12px;padding-bottom:12px}
+.oh1{font-size:20px;font-weight:700}.oh2{font-size:13px;color:#5A6472}
+.blist{list-style:none;margin:0 0 26px;padding:0;background:#fff;border:1px solid #E3E7EC}
+.brow{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;font-size:16px;font-weight:700;
+ line-height:1.6;border-top:1px solid #EEF1F4}
+.blist .brow:first-child{border-top:0}
+.brow.bs{background:#E7EBEF;border-left:4px solid #434C59;padding-left:12px}
+.bbadge{width:22px;height:22px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:13px;font-weight:700;margin-top:1px;cursor:default}
+.btext{flex:1;min-width:0}
+.blink{color:#1A1F26;text-decoration:underline;text-decoration-color:#9DB4D3;text-underline-offset:4px}
+.blink:hover{color:#1F4F8A;text-decoration-color:currentColor}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#5A6472;
+ padding:2px 0 12px}
+.legend b{font-size:14px;color:#1A1F26;font-weight:700}
+.lnote{color:#1A1F26;background:#F2F5F8;border:1px solid #E3E7EC;padding:2px 8px;margin-right:2px}
+.legend i{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:5px;font-style:normal}
+.mblock{margin-bottom:16px;border:1px solid #E3E7EC;background:#fff}
+.mbar{color:#fff;padding:8px 14px 8px 16px;display:flex;justify-content:space-between;align-items:center}
+.mbar span{font-size:17px;font-weight:700}
+.mbar a{color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.mgrid{display:grid;grid-template-columns:minmax(160px,230px) repeat(3,minmax(0,1fr));column-gap:2px}
+.mcorner{border-bottom:2px solid}
+.mhead{border-top:3px solid;border-bottom:2px solid;font-size:14px;font-weight:700;text-align:center;
+ padding:6px 4px}
+.mrow{min-height:34px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;
+ border-top:1px solid #E3E7EC;font-size:14px;font-weight:700}
+.mrow.moff{color:#5A6472;font-weight:400}
+.mbadge{width:20px;height:20px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:12px;font-weight:700}
+.cell{min-height:34px;border-top:2px solid #fff;display:flex;align-items:center;justify-content:center;
+ text-decoration:none}
+.cell.off{border-top:1px solid #E3E7EC;background:#fff}
+.pill{background:#fff;border:1px solid;border-bottom-width:2px;border-radius:12px;padding:1px 14px;
+ font-size:13px;font-weight:700;white-space:nowrap}
+.note{font-size:12px;color:#5A6472;line-height:1.7}
+.phead{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding-bottom:10px}
+.ptitle{font-size:30px;font-weight:700;line-height:1.3}
+.plead{font-size:15px;color:#5A6472}
+.folds{display:flex;flex-direction:column;gap:8px}
+.fold{border:1px solid #D5DAE0;background:#fff}
+.fold.empty{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F7F8FA;
+ color:#5A6472;border-color:#EEF1F4}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold[open]>summary{background:var(--dm);color:#fff}
+.fold[open]>summary .fbadge{background:#fff!important;color:var(--dm)}
+.fold[open]>summary .fchev{transform:rotate(180deg)}
+.fbadge{width:32px;height:32px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:16px;font-weight:700}
+.fname{flex:1;min-width:0;font-size:17px;font-weight:700}
+.fnone{font-size:13px}
+.fbs{display:flex;gap:4px}
+.fb{background:#F1F3F6;font-size:11px;font-weight:700;padding:1px 6px}
+.fold[open] .fb{background:rgba(255,255,255,.18);color:#fff!important}
+.fcnt{font-size:14px;font-weight:700;white-space:nowrap}
+/* 展開過的子業務：底色換成該領域的淡色＋一個「看過」小標。
+   刻意不用灰色——灰色已經是「今日無新消息」的語言，兩者混用會讀不出差別。
+   仍保留深色文字與彩色徽章，所以一眼仍看得出這一格「有新聞」。 */
+.fold.seen:not([open])>summary{background:var(--dt)}
+.fold.seen:not([open])>summary .fname{color:var(--dm)}
+.fseen{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;white-space:nowrap;
+ background:#fff;border:1px solid var(--dm);color:var(--dm);display:none}
+.fold.seen:not([open])>summary .fseen{display:inline-block}
+.fchev{font-size:10px;display:inline-block}
+.fbody{background:#F3F5F8;border-top:1px solid #D5DAE0;padding:16px;display:flex;
+ flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid #DCE1E7;box-shadow:0 1px 2px rgba(26,31,38,.05);
+ padding:24px 28px;display:flex;flex-direction:column;gap:18px;overflow-wrap:anywhere}
+.chead{display:flex;justify-content:flex-start;align-items:flex-start;gap:10px}
+.star{color:#B8860B;font-size:16px;flex-shrink:0;line-height:1.6}
+.ctitle{font-size:21px;font-weight:700;line-height:1.5;flex:1;color:#1A1F26;text-decoration:none}
+.ctitle:hover{color:#1F4F8A;text-decoration:underline;text-decoration-color:#9DB4D3;
+ text-underline-offset:5px}
+/* 已讀：標題與概要同步反灰。灰度刻意比「今日無新消息」的灰深一階，
+   避免「看過的新聞」和「沒有新聞」在視覺上被誤認為同一件事。 */
+.ctitle.read{color:#7A838E}
+.blink.read{color:#8A929C;text-decoration-color:#C8CED6}
+.blink.read:hover{color:#1F4F8A}
+.pos{flex-shrink:0;font-size:12px;color:#5A6472;padding-top:6px;white-space:nowrap}
+.sec{display:flex;flex-direction:column;gap:6px}
+.slab{font-size:16px;font-weight:700}
+.card p{margin:0;font-size:16px;line-height:1.85}
+.card p.dim,.dim{color:#3D4652}
+.imp{border:1px solid;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.implab{font-size:16px;font-weight:700}
+.imp p{line-height:1.9}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.tag{border:1px solid;padding:3px 10px;font-weight:700;text-decoration:none}
+.src{color:#5A6472;margin-left:auto}
+.tline{margin:10px 0 2px;padding:9px 12px 8px;background:#F4F6F8;border-left:3px solid #8A94A3;
+ border-radius:0 4px 4px 0}
+.thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:5px}
+.tname{font-size:13px;font-weight:700;color:#3C4654;letter-spacing:.04em}
+.tnum{font-size:12px;color:#7A8595}
+.tprev{margin:0;padding:0;list-style:none}
+.tprev li{font-size:13px;line-height:1.7;color:#5A6472}
+.tdate{display:inline-block;min-width:44px;color:#8A94A3;font-variant-numeric:tabular-nums}
+.term{color:inherit;text-decoration:underline;text-decoration-style:dotted;
+ text-decoration-color:#8A939E;text-underline-offset:4px;cursor:help}
+.term:hover{text-decoration-style:solid;text-decoration-color:#1A1F26}
+#pop{position:absolute;display:none;width:min(460px,calc(100% - 32px));background:#1E3550;color:#fff;
+ border-radius:12px;box-shadow:0 16px 40px rgba(26,31,38,.35);padding:18px 20px 14px;z-index:50}
+#pop .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ font-size:17px;font-weight:700}
+#pop .pb{font-size:16px;line-height:1.85;padding:10px 0 14px}
+#pop .pf{border-top:1px solid rgba(255,255,255,.18);padding-top:10px;font-size:13px;color:#A9B6C6}
+#pop button{cursor:pointer;border:0;background:transparent;color:#C9D3DF;font-size:18px}
+#top{position:fixed;right:32px;bottom:28px;cursor:pointer;border:1px solid #D5DAE0;background:#fff;
+ color:#1A1F26;padding:10px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(26,31,38,.12);
+ display:none;z-index:40}
+.disc{margin-top:40px;border-top:1px solid #ddd;padding-top:14px;font-size:12px;color:#5A6472;
+ line-height:1.7;text-align:center}
+.disc .c1{font-size:11.5px;color:#5d6d7e}
+.disc .c2{font-size:12px;font-weight:700;color:#34495e;margin:3px 0 10px}
+.disc .demo{margin-top:6px;color:#8A7A52}
+/* 手機版（2026-12-05 修）：原本整列 nav 橫向捲動，但 .tabs 的內容會溢出自己的
+   格子，結果「日報知識庫」按鈕直接疊在分頁標籤上面。改成上下兩段——
+   標題與日期一段、分頁標籤自己一段（可橫捲），知識庫鈕絕對定位到右上角。 */
+@media(max-width:720px){
+ .nav{padding:0 16px;gap:0;flex-direction:column;align-items:stretch;overflow:visible}
+ .brand{padding:12px 0 8px}.brand b{font-size:19px;letter-spacing:1px}.brand span{font-size:12px}
+ .tabs{flex:none;overflow-x:auto;border-top:1px solid #E3E7EC}
+ .tab,.ddbtn{height:46px;padding:0 12px;font-size:14px}
+ .sep{margin:12px 6px}
+ .kb{position:absolute;top:12px;right:16px}
+ .kb a{padding:6px 10px;font-size:12px}
+ .pane{padding:20px 16px 140px}
+ .mgrid{grid-template-columns:minmax(110px,1fr) repeat(3,minmax(0,1fr))}.mhead{font-size:11px}
+ .mrow{font-size:12px;padding-left:8px}.ptitle{font-size:24px}.card{padding:18px}}
+</style></head><body>
+<div class="nav"><div class="brand"><b>金融趨勢洞察日報</b>
+<span>2026 年 12 月 17 日（四）</span></div>
+<div class="tabs"><button class="tab" data-v="home" data-c="#2F6FB0" onclick="show(&#39;home&#39;)" style="border-bottom-color:#2F6FB0;color:#2F6FB0">總覽</button><button class="tab" data-v="C" data-c="#127A72" onclick="show(&#39;C&#39;)">法人金融</button><button class="tab" data-v="R" data-c="#172B4D" onclick="show(&#39;R&#39;)">個人金融</button><button class="tab" data-v="G" data-c="#6E4300" onclick="show(&#39;G&#39;)">法遵、資訊與風險</button><div class="sep"></div><div class="dd" id="dd"><button class="ddbtn" id="ddbtn" data-namenew="金融創新與新科技" data-tonenew="#4E4A7A" data-nameai="AI 應用與治理" data-toneai="#7A3F55" data-namechain="穩定幣與區塊鏈" data-tonechain="#3F5E4E" onclick="return ddtoggle()" aria-haspopup="true"><span class="ddlabel">依科技創新</span><span class="cv">▼</span></button><div class="ddmenu"><a href="#" onclick="return gotech(&#39;new&#39;)">金融創新與新科技<i>4 則</i></a><a href="#" onclick="return gotech(&#39;ai&#39;)">AI 應用與治理<i>3 則</i></a><a href="#" onclick="return gotech(&#39;chain&#39;)">穩定幣與區塊鏈<i>4 則</i></a></div></div></div>
+<div class="kb"><a href="./glossary.html">日報知識庫 ›</a></div></div>
+<div class="pane"><div class="view on" id="v-home"><div class="ohead"><span class="oh1">今日趨勢概要</span><span class="oh2">今天 11 則新聞，前 3 則為今日重點</span></div><ul class="blist"><li class="brow bs"><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-cb" onclick="mark('n-1217-cb');return goc('C','C5','c-n-1217-cb-C5')">Coinbase 代幣化 ETF 不賣美國人，可放自有錢包上鏈交易</a></span></li><li class="brow bs"><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-qtm" onclick="mark('n-1217-qtm');return goc('G','G4','c-n-1217-qtm-G4')">CryptoQuant 統計幣安等搬幣後，量子曝險比特幣降至 31.6%</a></span></li><li class="brow bs"><span class="bbadge" style="background:#6E4300" title="資訊科技與基礎設施">科</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-esun" onclick="mark('n-1217-esun');return goc('G','G5','c-n-1217-esun-G5')">玉山金控將 AI 代理框架納入 IT 架構，供各業務共用</a></span></li><li class="brow"><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-krk" onclick="mark('n-1217-krk');return goc('C','C5','c-n-1217-krk-C5')">Kraken 母公司把騰訊、小米等港股做成 xStocks 代幣</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人貸款與消費金融">貸</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-cog" onclick="mark('n-1217-cog');return goc('R','R2','c-n-1217-cog-R2')">Cognizant 推房貸共用平台，Rabobank 簽十年約並入股</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人貸款與消費金融">貸</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-kla" onclick="mark('n-1217-kla');return goc('R','R2','c-n-1217-kla-R2')">Klarna 遭 FTC 指先買後付買家保障未兌現，付 1,600 萬美元和解</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人貸款與消費金融">貸</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-ss" onclick="mark('n-1217-ss');return goc('R','R2','c-n-1217-ss-R2')">HUD 認定 SouthState 鎖定特定社區的房貸計畫恐涉差別待遇</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="信用卡與簽帳">卡</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-fsv" onclick="mark('n-1217-fsv');return goc('R','R3','c-n-1217-fsv-R3')">Fiserv 的 Clover 商務卡改走美國運通網路，2027 年上市</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-ping" onclick="mark('n-1217-ping');return goc('R','R4','c-n-1217-ping-R4')">Ping Identity 讓商家逐筆核驗 AI 代理的授權範圍與風險</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="法遵與監理">遵</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-sec" onclick="mark('n-1217-sec');return goc('G','G1','c-n-1217-sec-G1')">SEC 認定無管理者的鏈上借貸池不涉證券，業者免註冊</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1217-als" onclick="mark('n-1217-als');return goc('G','G4','c-n-1217-als-G4')">Allstate 向 SEC 申報系統停擺係遭 AI 驅動網攻所致</a></span></li></ul><div class="ohead"><span class="oh1">今日趨勢主題落點</span><span class="oh2">查看您關心主題今日相關消息</span></div><div class="legend"><span class="lnote">同一則可能跨多類，則數會重複</span><span><i style="border:1px solid #E3E7EC"></i>無</span><span><i style="background:#BCCDEA"></i>1 則</span><span><i style="background:#6F8DC4"></i>2 則</span><span><i style="background:#172B4D"></i>3 則以上</span></div><section class="mblock">
+<div class="mbar" style="background:#127A72"><span>法人金融</span>
+<a href="#" onclick="return go('C','')">看全部 2 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#E9F5F3;border-bottom-color:#127A72"></div>
+<div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#4E4A7A;border-bottom-color:#127A72">金融創新與新科技</div><div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#7A3F55;border-bottom-color:#127A72">AI 應用與治理</div><div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#3F5E4E;border-bottom-color:#127A72">穩定幣與區塊鏈</div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">授</span>企業授信與中小企融資</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">貿</span>貿易暨供應鏈金融</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">現</span>現金管理與法人支付</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">跨</span>跨境清算與通匯</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#127A72">投</span>資本市場與投銀</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#5BAEA4" onclick="return go('C','C5')"><span class="pill" style="color:#127A72;border-color:#127A72">2 則 ›</span></a><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">通</span>法人數位通路與 API</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section><section class="mblock">
+<div class="mbar" style="background:#172B4D"><span>個人金融</span>
+<a href="#" onclick="return go('R','')">看全部 6 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#EEF2F9;border-bottom-color:#172B4D"></div>
+<div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#4E4A7A;border-bottom-color:#172B4D">金融創新與新科技</div><div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#7A3F55;border-bottom-color:#172B4D">AI 應用與治理</div><div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#3F5E4E;border-bottom-color:#172B4D">穩定幣與區塊鏈</div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">存</span>存款帳戶</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">貸</span>個人貸款與消費金融</div><a href="#" class="cell" style="background:#172B4D" onclick="return go('R','R2')"><span class="pill" style="color:#172B4D;border-color:#FFFFFF">3 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">卡</span>信用卡與簽帳</div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R3')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">付</span>個人支付與電子錢包</div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R4')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R4')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">財</span>財富管理與保險</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R5')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">數</span>個人數位通路與開放銀行</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section><section class="mblock">
+<div class="mbar" style="background:#6E4300"><span>法遵、資訊與風險</span>
+<a href="#" onclick="return go('G','')">看全部 6 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#F8F1E7;border-bottom-color:#6E4300"></div>
+<div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#4E4A7A;border-bottom-color:#6E4300">金融創新與新科技</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#7A3F55;border-bottom-color:#6E4300">AI 應用與治理</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#3F5E4E;border-bottom-color:#6E4300">穩定幣與區塊鏈</div><div class="mrow"><span class="mbadge" style="background:#6E4300">遵</span>法遵與監理</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G1')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">詐</span>防詐與洗錢防制</div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G2')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">治</span>風險與模型治理</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">安</span>資通安全與韌性</div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G4')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G4')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">科</span>資訊科技與基礎設施</div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G5')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">同</span>同業與科技業動向</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section></div><div class="view" id="v-C"><div class="phead"><span class="ptitle" style="color:#127A72">法人金融</span><span class="plead">今天 2 則新聞，分布在 1 個子業務</span></div><div class="folds"><div class="fold empty" id="f-C1"><span class="fbadge" style="background:#D5DAE0">授</span><span class="fname">企業授信與中小企融資</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-C2"><span class="fbadge" style="background:#D5DAE0">貿</span><span class="fname">貿易暨供應鏈金融</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-C3"><span class="fbadge" style="background:#D5DAE0">現</span><span class="fname">現金管理與法人支付</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-C4"><span class="fbadge" style="background:#D5DAE0">跨</span><span class="fname">跨境清算與通匯</span><span class="fnone">今日無新消息</span></div><details class="fold" id="f-C5" data-c="C5"
+ data-seen="C5" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">投</span>
+<span class="fname">資本市場與投銀</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-cb-C5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cb" onclick="mark(&#39;n-1217-cb&#39;)" title="開啟原文（The Block）">Coinbase 在 Base 鏈推 11 檔代幣化 iShares ETF</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="Coinbase" data-g="美國主要加密貨幣交易所，提供比特幣等數位資產的交易、託管與相關金融服務。" data-u="https://www.coinbase.com" onclick="return pop(this,event)">Coinbase</a> 12 月 16 日在自家 Base 鏈上架 11 檔連結<a href="#" class="term org" data-t="貝萊德" data-g="全球最大資產管理公司，提供基金、ETF 與代幣化產品。" data-u="https://www.blackrock.com" onclick="return pop(this,event)">貝萊德</a>（BlackRock）iShares ETF 的代幣，包括全球最大現貨比特幣 ETF IBIT，以及 IVV、SOXX、IAU 等，涵蓋國際股票、美國公債與產業型策略。每枚代幣背後有一股存放於受監理保管機構的 ETF 實股，但代幣是 Coinbase 自行發行的商品，並非該 ETF 的份額；投資人可存入<a href="#" class="term" data-t="自有錢包" data-g="由使用者自己保管私鑰的加密資產錢包，資產不寄放在交易所或銀行，遺失私鑰則無法取回。" onclick="return pop(this,event)">自有錢包</a>，在 Aerodrome、0x 等鏈上應用全天候交易。服務僅開放合格司法管轄區，排除美國人。Coinbase 稱其 8 月推出的<a href="#" class="term" data-t="代幣化" data-g="把股票、基金、債券等傳統資產的權利轉成區塊鏈上的數位代幣，可在鏈上轉移、交易與結算。" onclick="return pop(this,event)">代幣化</a>個股累計交易量已逾 110 億美元，上架逾 200 檔。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">前一天 SEC 才對 WisdomTree 發無異議函，走的是「發行人自己把基金份額上鏈」；Coinbase 這次是另一條路——由平台持有實股、另外發行追蹤代幣，不必等 ETF 發行人動手。差別在權益：持有人拿到的是 Coinbase 的債權式商品，不是基金份額，因此能繞過美國證券法、只賣境外投資人，換來的是全天候交易與可放進自有錢包。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>這種「平台持股、另發追蹤代幣」的做法不需要基金公司配合，任何有保管能力的業者都能複製，ETF 的流通管道將不再由發行人與交易所獨占。本行若擔任境外基金保管或交易對手，要先掌握這類代幣在法律上屬平台債權，一旦平台出事，持有人不是基金受益人。接下來看<a href="#" class="term org" data-t="貝萊德" data-g="全球最大資產管理公司，提供基金、ETF 與代幣化產品。" data-u="https://www.blackrock.com" onclick="return pop(this,event)">貝萊德</a>以外的發行人是否反對被做成代幣。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R5')">財富管理與保險</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">The Block・2026-12-16</span></div>
+</article><article class="card" id="c-n-1217-krk-C5">
+<div class="chead"><a href="https://www.ledgerinsights.com/krakens-xstocks-expands-to-hong-kong-korea-next/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-krk" onclick="mark(&#39;n-1217-krk&#39;)" title="開啟原文（Ledger Insights）">Kraken 的 xStocks 上架 88 檔港股代幣，下一站南韓</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>加密交易所 <a href="#" class="term org" data-t="Kraken" data-g="全球主要加密貨幣交易平台之一，母公司為Payward。" data-u="https://www.kraken.com" onclick="return pop(this,event)">Kraken</a> 的母公司 <a href="#" class="term org" data-t="Payward" data-g="加密貨幣交易所Kraken的母公司，總部位於美國懷俄明州。" data-u="https://www.kraken.com" onclick="return pop(this,event)">Payward</a> 在旗下代幣化股票系列 <a href="#" class="term" data-t="xStocks" data-g="加密交易所 Kraken 母公司 Payward 推出的代幣化股票系列，每枚代幣追蹤一股由保管機構持有的實股，但持有人不直接擁有股票。" onclick="return pop(this,event)">xStocks</a> 新增 88 檔香港上市公司，包括<a href="#" class="term org" data-t="騰訊" data-g="中國大型科技集團，旗下微信與財付通涵蓋社交與支付生態。" data-u="https://www.tencent.com" onclick="return pop(this,event)">騰訊</a>、小米與比亞迪；每枚代幣追蹤一股由 xStocks 保管機構持有的實股，但不代表直接持有該股票。公司計畫未來幾週再加更多港股，之後擴及南韓。這是 xStocks 五週內第二度跨出美股，11 月已加入 200 檔英國與歐洲股票。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">代幣化股票的戰場從美股移到亞洲。幣安 12 月 1 日已先開放逾千檔港股與 ETF，並推出可全天候交易的代幣版本；依 DefiLlama 統計，xStocks 流通約 12.7 億美元，幣安 bStocks 約 9.3 億美元。值得一提的是歐股代幣上線一個月沒有一檔擠進 xStocks 市值前 100，港股卻已有小米、泡泡瑪特、騰訊三檔入榜，顯示需求集中在亞洲散戶熟悉的品牌。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>亞洲股票開始被境外平台做成可隨時買賣的鏈上憑證，台股遲早也會被列入清單——不需要證交所或發行公司同意。本行若為上市公司客戶提供股務或承銷服務，要預先研究境外代幣化股票對股東名冊與價格發現的影響。觀察南韓上線後交易量，可推估台股被納入的時程。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">Ledger Insights・2026-12-16</span></div>
+</article></div></details><div class="fold empty" id="f-C6"><span class="fbadge" style="background:#D5DAE0">通</span><span class="fname">法人數位通路與 API</span><span class="fnone">今日無新消息</span></div></div></div><div class="view" id="v-R"><div class="phead"><span class="ptitle" style="color:#172B4D">個人金融</span><span class="plead">今天 6 則新聞，分布在 4 個子業務</span></div><div class="folds"><div class="fold empty" id="f-R1"><span class="fbadge" style="background:#D5DAE0">存</span><span class="fname">存款帳戶</span><span class="fnone">今日無新消息</span></div><details class="fold" id="f-R2" data-c="R2"
+ data-seen="R2" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">貸</span>
+<span class="fname">個人貸款與消費金融</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span></span>
+<span class="fseen">看過</span><span class="fcnt">3 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-cog-R2">
+<div class="chead"><a href="https://finovate.com/cognizant-acquires-ohpen-launches-ai-powered-mortgage-utility-with-rabobank/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cog" onclick="mark(&#39;n-1217-cog&#39;)" title="開啟原文（Finovate）">Cognizant 收購 Ohpen，替 Rabobank 代管房貸作業十年</a><span class="pos">第 1／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資訊服務商 Cognizant 12 月 15 日完成收購荷蘭雲端核心銀行平台 Ohpen，金額未揭露，以其為基礎推出「<a href="#" class="term" data-t="房貸共用服務" data-g="由科技或作業服務商建置、供多家銀行共用的房貸系統與後台作業服務，銀行保留客戶關係並分攤建置成本。" onclick="return pop(this,event)">房貸共用服務</a>」（Mortgage Utility），把 Ohpen 的房貸承作與<a href="#" class="term" data-t="貸後服務" data-g="放款撥付後的作業，包括收款入帳、利率與條件變更、客戶服務與逾期催收。" onclick="return pop(this,event)">貸後服務</a>系統結合 Cognizant 的 AI 與作業人力，整包提供給歐洲金融機構。Rabobank 同時簽下十年合約，由 Cognizant 承接旗下三個房貸業務的部分行政作業，並將少數入股該服務，預計 2027 年完成。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">科技商從「賣軟體」轉成「接手整段作業」：銀行保留客戶關係，把房貸撥款後的帳務、變更與催收等後台工作連同系統一起交給共用平台，由多家銀行分攤改造成本。AI 在預設範圍內運作、保留人工覆核。Rabobank 不只當客戶還入股，代表它把這視為產業共用設施而非單純委外。Ohpen 2009 年成立，API 架構支援房貸、存款、投資與放款。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人貸款與消費金融」的長期影響</div>
+<p>房貸後台若能以共用平台外包，中型銀行的房貸單位成本可大幅下降，規模小的銀行也能以合理成本更新系統。本行房貸作業若面臨核心系統汰換，可以把「共用平台承接作業」列為除自建、買套裝外的第三種選項，比較十年總成本。要觀察的是荷蘭其他銀行是否加入，那決定這模式能否真正攤平成本。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">Finovate・2026-12-16</span></div>
+</article><article class="card" id="c-n-1217-kla-R2">
+<div class="chead"><a href="https://www.paymentsdive.com/news/klarna-pays-16m-in-ftc-case/885989/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-kla" onclick="mark(&#39;n-1217-kla&#39;)" title="開啟原文（Payments Dive）">Klarna 付 1,600 萬美元，和解 FTC 先買後付保障誤導指控</a><span class="pos">第 2／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>先買後付業者 <a href="#" class="term org" data-t="Klarna" data-g="瑞典先買後付與數位支付業者。" data-u="https://www.klarna.com" onclick="return pop(this,event)">Klarna</a> 與美國聯邦貿易委員會（FTC）達成和解，支付 1,600 萬美元，了結 FTC 指其未提供所承諾的消費者保障、<a href="#" class="term" data-t="買家保障" data-g="支付業者對消費者承諾的保障機制，例如商品未送達或與描述不符時協助退款或處理爭議。" onclick="return pop(this,event)">買家保障</a>說法誤導消費者的指控。FTC 是本屆政府期間最積極處理消費者保護的監理機關之一。本則因來源頁面無法取得全文，僅依公開摘要撰寫，和解條件細節未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，本案的焦點不在放款本身，而在先買後付業者為了與信用卡競爭而附加的「買家保障」——商品有問題時能否像刷卡爭議款一樣獲得處理。當業者把這類保障寫進行銷話術，監理機關就會用一般消費者保護法檢視是否兌現，即使先買後付本身尚未納入完整的信貸規範。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人貸款與消費金融」的長期影響</div>
+<p>先買後付業者用「<a href="#" class="term" data-t="買家保障" data-g="支付業者對消費者承諾的保障機制，例如商品未送達或與描述不符時協助退款或處理爭議。" onclick="return pop(this,event)">買家保障</a>」爭取消費者，但承諾一旦無法兌現就成為監理裁罰的把柄。本行若與先買後付或分期平台合作，行銷文案中的退款、爭議處理承諾必須與實際作業流程一致，並保留處理紀錄。國內分期付款業務若有類似保障宣稱，應由法遵先行檢視是否能如實執行。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">Payments Dive・2026-12-16</span></div>
+</article><article class="card" id="c-n-1217-ss-R2">
+<div class="chead"><a href="https://www.bankingdive.com/news/hud-investigating-southstate-over-mortgage-lending/886059/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-ss" onclick="mark(&#39;n-1217-ss&#39;)" title="開啟原文（Banking Dive）">HUD 調查 SouthState 83 億美元社區房貸計畫是否違反公平住房法</a><span class="pos">第 3／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國住房及城市發展部（HUD）表示，SouthState Bank 一項為期五年、規模 83 億美元、服務特定社區的放款計畫可能違反《<a href="#" class="term" data-t="公平住房法" data-g="美國 1968 年通過的聯邦法律，禁止在住房買賣、租賃與房貸上依種族、宗教、性別等因素差別待遇，由住房及城市發展部與司法部執行。" onclick="return pop(this,event)">公平住房法</a>》，已展開調查。這是 HUD 三個月內第二度調查針對弱勢社群的計畫，此前<a href="#" class="term org" data-t="富國銀行（Wells Fargo）" data-g="美國四大銀行之一，提供全方位商業與個人金融服務。" data-u="https://www.wellsfargo.com" onclick="return pop(this,event)">富國銀行（Wells Fargo）</a>也被列為對象。HUD 公平住房助理部長 Craig Trainor 表示，該法禁止歧視性放款，不因社會議題而有例外。本則因來源頁面無法取得全文，僅依公開摘要撰寫，HUD 指控的具體條款未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，這代表美國監理方向的反轉：過去依《社區再投資法》鼓勵銀行針對中低收入或少數族裔社區設定放款目標，如今同一類計畫被當作可能的差別待遇來調查，摘要並指銀行可能因此被移送司法部。銀行為了社區承諾而設計的優惠方案，本身成了法遵風險。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人貸款與消費金融」的長期影響</div>
+<p>針對特定族群或社區的優惠房貸，在美國從政策鼓勵變成可能被調查的對象。國內雖無相同法律背景，但本行若設計青年、原住民或特定地區的優惠方案，也要確保資格條件有客觀理由並留存依據，避免被質疑差別待遇。在美有分行或關係企業者，應盤點現行社區放款承諾是否需要調整。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">Banking Dive・2026-12-16</span></div>
+</article></div></details><details class="fold" id="f-R3" data-c="R3"
+ data-seen="R3" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">卡</span>
+<span class="fname">信用卡與簽帳</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-fsv-R3">
+<div class="chead"><a href="https://www.pymnts.com/partnerships/2026/fiserv-picks-american-express-for-small-business-clover-card/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-fsv" onclick="mark(&#39;n-1217-fsv&#39;)" title="開啟原文（PYMNTS）">Fiserv 小微企業 Clover 信用卡選美國運通為卡組織</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>支付處理商 <a href="#" class="term org" data-t="Fiserv" data-g="全球大型金融科技公司，提供銀行核心系統與支付處理服務。" data-u="https://www.fiserv.com" onclick="return pop(this,event)">Fiserv</a> 12 月 16 日宣布，旗下以 Clover 為品牌、鎖定小型企業的新信用卡，選定<a href="#" class="term org" data-t="美國運通（American Express）" data-g="美國大型綜合金融服務公司，以信用卡與商業支付服務為核心業務。" data-u="https://www.americanexpress.com" onclick="return pop(this,event)">美國運通（American Express）</a>為<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>網路，預計 2027 年推出，使用 Clover 商家管理平台的小企業可取得運通網路的權益。雙方同時擴大合作，研究把運通的<a href="#" class="term" data-t="卡片綁定代碼化" data-g="商家存放客戶卡號時改存一組由卡組織發的替代代碼，真正卡號不留在商家系統，外洩時較難被盜用。" onclick="return pop(this,event)">卡片綁定代碼化</a>等支付功能整合進 Clover 收銀機等 Fiserv 商家平台，並深化企業支付合作。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">收單與商家軟體龍頭自己發卡，而且不選 Visa、Mastercard，而是選同時身兼發卡與網路的運通，等於把商家端客群直接轉成持卡人。Fiserv 握有 Clover 商家的營收與交易資料，能用來核卡；運通則拿到原本難以觸及的小商家。PYMNTS Intelligence 調查顯示年營收逾 100 萬美元的中小企業 84% 使用商務卡，15 萬美元以下僅 37%，後者正是 Clover 的主力客群。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「信用卡與簽帳」的長期影響</div>
+<p>收單商與商家平台開始自己發卡，發卡行面對的競爭者不再只是同業，而是手上握有商家營收資料的系統商。本行的商務卡若要守住小商家，需要的是與收單或記帳系統綁在一起的核卡與額度機制。<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>選擇也是談判籌碼：運通拿下這個大型合作發卡案後，另外兩大國際卡組織對同類案件的回饋條件可能鬆動。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R4')">個人支付與電子錢包</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">PYMNTS・2026-12-16</span></div>
+</article></div></details><details class="fold" id="f-R4" data-c="R4"
+ data-seen="R4" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">付</span>
+<span class="fname">個人支付與電子錢包</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-fsv-R4">
+<div class="chead"><a href="https://www.pymnts.com/partnerships/2026/fiserv-picks-american-express-for-small-business-clover-card/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-fsv" onclick="mark(&#39;n-1217-fsv&#39;)" title="開啟原文（PYMNTS）">Fiserv 小微企業 Clover 信用卡選美國運通為卡組織</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>支付處理商 <a href="#" class="term org" data-t="Fiserv" data-g="全球大型金融科技公司，提供銀行核心系統與支付處理服務。" data-u="https://www.fiserv.com" onclick="return pop(this,event)">Fiserv</a> 12 月 16 日宣布，旗下以 Clover 為品牌、鎖定小型企業的新信用卡，選定<a href="#" class="term org" data-t="美國運通（American Express）" data-g="美國大型綜合金融服務公司，以信用卡與商業支付服務為核心業務。" data-u="https://www.americanexpress.com" onclick="return pop(this,event)">美國運通（American Express）</a>為<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>網路，預計 2027 年推出，使用 Clover 商家管理平台的小企業可取得運通網路的權益。雙方同時擴大合作，研究把運通的<a href="#" class="term" data-t="卡片綁定代碼化" data-g="商家存放客戶卡號時改存一組由卡組織發的替代代碼，真正卡號不留在商家系統，外洩時較難被盜用。" onclick="return pop(this,event)">卡片綁定代碼化</a>等支付功能整合進 Clover 收銀機等 Fiserv 商家平台，並深化企業支付合作。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">收單與商家軟體龍頭自己發卡，而且不選 Visa、Mastercard，而是選同時身兼發卡與網路的運通，等於把商家端客群直接轉成持卡人。Fiserv 握有 Clover 商家的營收與交易資料，能用來核卡；運通則拿到原本難以觸及的小商家。PYMNTS Intelligence 調查顯示年營收逾 100 萬美元的中小企業 84% 使用商務卡，15 萬美元以下僅 37%，後者正是 Clover 的主力客群。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>對收單端而言，把存卡代碼直接做進收銀機，意味著結帳體驗開始由<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>與收單商聯手決定。本行收單業務若要跟進，得評估國內特店終端能否支援代碼化存卡，並與卡組織談整合費用。追蹤重點是 2027 年新卡上線後，該平台商家受理運通卡的比率是否明顯上升。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R3')">信用卡與簽帳</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">PYMNTS・2026-12-16</span></div>
+</article><article class="card" id="c-n-1217-ping-R4">
+<div class="chead"><a href="https://finovate.com/ping-identity-extends-identity-for-ai-to-agents/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-ping" onclick="mark(&#39;n-1217-ping&#39;)" title="開啟原文（Finovate）">Ping Identity 擴大身分控管，管 AI 代理替客戶下單</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>身分管理商 Ping Identity 12 月 16 日宣布，旗下 Identity for AI 方案擴大支援「消費者 AI 代理」，讓企業在 AI 代理代表客戶行動時，依客戶身分、代理情境、<a href="#" class="term" data-t="委任授權" data-g="使用者授予代理人（含 AI 代理）代為行動的範圍與條件，例如可代為購買的金額上限或商品類別。" onclick="return pop(this,event)">委任授權</a>、業務政策與風險即時決定放行與否。以商家為例，收到 AI 代理的購買請求時，可比對客戶授權與自身交易風險政策，選擇放行、要求客戶另行確認，或直接拒絕，並保留決策紀錄。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去企業面對 AI 代理只有全開或全擋兩種選擇，這套做法把控管點放在「行動當下」：先確認代理代表誰、客戶授權了什麼，對付款等重大動作要求客戶再確認。Ping 2026 年消費者調查顯示 71% 擔心 AI 代理會錯誤代表自己；消費者較能接受 AI 做研究與比價，對讓 AI 花錢、做最終決定較不放心。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>AI 代理替客戶付款將使「是否為本人授權」的判斷變複雜：交易是客戶授權範圍內、還是代理越權。本行的支付服務需要能辨識請求是否來自 AI 代理，並對高額或首次交易設計額外確認步驟。現在就該盤點既有驗證流程能否區分人與代理，否則日後爭議款處理會缺乏依據。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G2')">防詐與洗錢防制</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">Finovate・2026-12-16</span></div>
+</article></div></details><details class="fold" id="f-R5" data-c="R5"
+ data-seen="R5" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">財</span>
+<span class="fname">財富管理與保險</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-cb-R5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cb" onclick="mark(&#39;n-1217-cb&#39;)" title="開啟原文（The Block）">Coinbase 在 Base 鏈推 11 檔代幣化 iShares ETF</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="Coinbase" data-g="美國主要加密貨幣交易所，提供比特幣等數位資產的交易、託管與相關金融服務。" data-u="https://www.coinbase.com" onclick="return pop(this,event)">Coinbase</a> 12 月 16 日在自家 Base 鏈上架 11 檔連結<a href="#" class="term org" data-t="貝萊德" data-g="全球最大資產管理公司，提供基金、ETF 與代幣化產品。" data-u="https://www.blackrock.com" onclick="return pop(this,event)">貝萊德</a>（BlackRock）iShares ETF 的代幣，包括全球最大現貨比特幣 ETF IBIT，以及 IVV、SOXX、IAU 等，涵蓋國際股票、美國公債與產業型策略。每枚代幣背後有一股存放於受監理保管機構的 ETF 實股，但代幣是 Coinbase 自行發行的商品，並非該 ETF 的份額；投資人可存入<a href="#" class="term" data-t="自有錢包" data-g="由使用者自己保管私鑰的加密資產錢包，資產不寄放在交易所或銀行，遺失私鑰則無法取回。" onclick="return pop(this,event)">自有錢包</a>，在 Aerodrome、0x 等鏈上應用全天候交易。服務僅開放合格司法管轄區，排除美國人。Coinbase 稱其 8 月推出的<a href="#" class="term" data-t="代幣化" data-g="把股票、基金、債券等傳統資產的權利轉成區塊鏈上的數位代幣，可在鏈上轉移、交易與結算。" onclick="return pop(this,event)">代幣化</a>個股累計交易量已逾 110 億美元，上架逾 200 檔。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">前一天 SEC 才對 WisdomTree 發無異議函，走的是「發行人自己把基金份額上鏈」；Coinbase 這次是另一條路——由平台持有實股、另外發行追蹤代幣，不必等 ETF 發行人動手。差別在權益：持有人拿到的是 Coinbase 的債權式商品，不是基金份額，因此能繞過美國證券法、只賣境外投資人，換來的是全天候交易與可放進自有錢包。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「財富管理與保險」的長期影響</div>
+<p>高資產客戶若在海外帳戶接觸到這類代幣，可能把它當成 ETF 本身詢問理專。要能講清楚差別：拿到的是平台的商品，不享有基金受益人權利，交易對手與保管風險在平台身上。國內複委託短期不會承作，但客戶資產外移到加密平台的速度，是財管部門要追的指標。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C5')">資本市場與投銀</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">The Block・2026-12-16</span></div>
+</article></div></details><div class="fold empty" id="f-R6"><span class="fbadge" style="background:#D5DAE0">數</span><span class="fname">個人數位通路與開放銀行</span><span class="fnone">今日無新消息</span></div></div></div><div class="view" id="v-G"><div class="phead"><span class="ptitle" style="color:#6E4300">法遵、資訊與風險</span><span class="plead">今天 6 則新聞，分布在 5 個子業務</span></div><div class="folds"><details class="fold" id="f-G1" data-c="G1"
+ data-seen="G1" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">遵</span>
+<span class="fname">法遵與監理</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-sec-G1">
+<div class="chead"><a href="https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-sec" onclick="mark(&#39;n-1217-sec&#39;)" title="開啟原文（The Block）">SEC 幕僚聲明：特定鏈上借貸池不屬證券，免向 SEC 註冊</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國證券交易委員會（SEC）" data-g="美國聯邦證券市場主管機關，負責證券發行與交易的監理。" data-u="https://www.sec.gov" onclick="return pop(this,event)">美國證券交易委員會（SEC）</a>公司財務部 12 月 16 日發布<a href="#" class="term" data-t="幕僚聲明" data-g="美國證券交易委員會業務部門對特定議題表達的看法，未經委員會正式表決，不具法律拘束力。" onclick="return pop(this,event)">幕僚聲明</a>，針對「以智能合約、無須許可方式匯集並出借非證券類加密資產」的借貸池，認定其相關活動不涉及證券，不必向 SEC 註冊。聲明說明這類借貸池為何不符合判定投資契約的 <a href="#" class="term" data-t="Howey 測試" data-g="美國最高法院 1946 年判例確立的標準，用來判斷某項安排是否屬「投資契約」而受證券法規範，要件之一是收益是否來自他人的經營努力。" onclick="return pop(this,event)">Howey 測試</a>：在使用不具特權的智能合約時，沒有任何人提供關鍵的管理努力，存入資產者的收益也就不是來自他人的經營。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這是 SEC 首次針對去中心化借貸給出分析框架，範圍不只存入者，Bitwise 法務長指出池子提供者、管理者、借款人、預言機與清算人的相關活動也一併涵蓋。但它只是幕僚聲明，委員會未核准、不具法律效力，事實不同結論就可能不同。業界下一步要處理的是「金庫」產品：上個月加密創新理事會與 Bitwise 才遞交 200 頁報告主張金庫在特定情況不屬證券，Aave 背後團隊則認為該框架過窄。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「法遵與監理」的長期影響</div>
+<p>美國對去中心化借貸的態度轉為「無管理者就不管」，代表銀行若未來透過子公司參與鏈上借貸，法律定性的重點會是自己是否扮演管理角色。本行評估數位資產業務時，要把「誰能改合約參數」列入法遵審查。這只是幕僚意見，國內主管機關會不會參照、金庫產品明年如何定性，才是能否落地的關鍵。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">The Block・2026-12-16</span></div>
+</article></div></details><details class="fold" id="f-G2" data-c="G2"
+ data-seen="G2" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">詐</span>
+<span class="fname">防詐與洗錢防制</span><span class="fbs"><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-ping-G2">
+<div class="chead"><a href="https://finovate.com/ping-identity-extends-identity-for-ai-to-agents/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-ping" onclick="mark(&#39;n-1217-ping&#39;)" title="開啟原文（Finovate）">Ping Identity 擴大身分控管，管 AI 代理替客戶下單</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>身分管理商 Ping Identity 12 月 16 日宣布，旗下 Identity for AI 方案擴大支援「消費者 AI 代理」，讓企業在 AI 代理代表客戶行動時，依客戶身分、代理情境、<a href="#" class="term" data-t="委任授權" data-g="使用者授予代理人（含 AI 代理）代為行動的範圍與條件，例如可代為購買的金額上限或商品類別。" onclick="return pop(this,event)">委任授權</a>、業務政策與風險即時決定放行與否。以商家為例，收到 AI 代理的購買請求時，可比對客戶授權與自身交易風險政策，選擇放行、要求客戶另行確認，或直接拒絕，並保留決策紀錄。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去企業面對 AI 代理只有全開或全擋兩種選擇，這套做法把控管點放在「行動當下」：先確認代理代表誰、客戶授權了什麼，對付款等重大動作要求客戶再確認。Ping 2026 年消費者調查顯示 71% 擔心 AI 代理會錯誤代表自己；消費者較能接受 AI 做研究與比價，對讓 AI 花錢、做最終決定較不放心。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「防詐與洗錢防制」的長期影響</div>
+<p>代理越權或被冒用將成為新型詐騙破口，傳統帳密與裝置綁定無法辨識「是誰的代理、被授權做什麼」。防詐單位要開始建立代理身分與授權紀錄的稽核軌跡，作為爭議時判定責任的依據。觀察國際卡組織與身分標準組織何時推出代理授權規範，那會決定本行要自建還是採購。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R4')">個人支付與電子錢包</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">Finovate・2026-12-16</span></div>
+</article></div></details><details class="fold" id="f-G3" data-c="G3"
+ data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-cog-G3">
+<div class="chead"><a href="https://finovate.com/cognizant-acquires-ohpen-launches-ai-powered-mortgage-utility-with-rabobank/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cog" onclick="mark(&#39;n-1217-cog&#39;)" title="開啟原文（Finovate）">Cognizant 收購 Ohpen，替 Rabobank 代管房貸作業十年</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資訊服務商 Cognizant 12 月 15 日完成收購荷蘭雲端核心銀行平台 Ohpen，金額未揭露，以其為基礎推出「<a href="#" class="term" data-t="房貸共用服務" data-g="由科技或作業服務商建置、供多家銀行共用的房貸系統與後台作業服務，銀行保留客戶關係並分攤建置成本。" onclick="return pop(this,event)">房貸共用服務</a>」（Mortgage Utility），把 Ohpen 的房貸承作與<a href="#" class="term" data-t="貸後服務" data-g="放款撥付後的作業，包括收款入帳、利率與條件變更、客戶服務與逾期催收。" onclick="return pop(this,event)">貸後服務</a>系統結合 Cognizant 的 AI 與作業人力，整包提供給歐洲金融機構。Rabobank 同時簽下十年合約，由 Cognizant 承接旗下三個房貸業務的部分行政作業，並將少數入股該服務，預計 2027 年完成。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">科技商從「賣軟體」轉成「接手整段作業」：銀行保留客戶關係，把房貸撥款後的帳務、變更與催收等後台工作連同系統一起交給共用平台，由多家銀行分攤改造成本。AI 在預設範圍內運作、保留人工覆核。Rabobank 不只當客戶還入股，代表它把這視為產業共用設施而非單純委外。Ohpen 2009 年成立，API 架構支援房貸、存款、投資與放款。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>把整段作業交給第三方，等於把作業風險連同人力一起移出行外，委外管理必須改問「誰為錯帳負責、出事時能否收回自辦」。共用平台服務多家銀行，也帶來集中度風險（一家出事、多家同時停擺）。本行審查此類合約時，應要求退場計畫與資料可攜條款，並評估是否需比照重大委外向主管機關申報。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R2')">個人貸款與消費金融</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">Finovate・2026-12-16</span></div>
+</article><article class="card" id="c-n-1217-esun-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181404" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-esun" onclick="mark(&#39;n-1217-esun&#39;)" title="開啟原文（iThome）">玉山金控整合 IT 與 AI 部門，打造企業級 AI 代理框架</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>玉山金控董事長黃男州表示 AI 與 IT 已難分開，集團將融合資訊與 AI 部門。玉山 2026 年初啟動 Project DARE，規畫三年 AI 與數位路徑圖，共 14 大項、約 130 子項；下半年啟動 AI <a href="#" class="term" data-t="SDLC" data-g="軟體開發生命週期（Software Development Life Cycle），涵蓋需求、設計、開發、測試、上線與維運各階段。" onclick="return pop(this,event)">SDLC</a> 專案，選三個開發案把 AI 導入需求、開發到維運全流程。資訊長謝萬禮說，智能金融處已為法金徵授信與財富管理建議發展代理式 AI 開發框架，下一步要擴成全集團共用的企業級框架。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">國內銀行談 AI 多停在個別應用，玉山把問題往上拉到架構與管理：生成式 AI 的結果會隨資料、環境、模型變動，傳統「測完就上線」的驗收方式不適用，因此另建企業級 AI 管理平台，包括費用分析。策略長譚宏提出三層做法——全員用的 GENIE 平台（今秋升 3.0）、領域應用（如由 15、16 位 RM 專家調校的法金徵信 AI），以及直接嵌入業務流程。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>AI 應用越多，模型清冊（銀行登記自己用了哪些模型的名冊）、版本變動與費用就越難掌控；玉山選擇先建管理平台，等於把治理成本前置。本行在擴大 AI 部署前，應先確立每項應用的負責人、輸出驗證方式與費用歸屬，否則日後稽核與主管機關檢查時將難以說明。可參考<a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a> AI 指引對可解釋性的要求。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G5')">資訊科技與基礎設施</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">iThome・2026-12-16</span></div>
+</article></div></details><details class="fold" id="f-G4" data-c="G4"
+ data-seen="G4" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">安</span>
+<span class="fname">資通安全與韌性</span><span class="fbs"><span class="fb" style="color:#7A3F55">AI</span><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-qtm-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-qtm" onclick="mark(&#39;n-1217-qtm&#39;)" title="開啟原文（The Block）">CryptoQuant：交易所搬幣避險，曝露量子風險比特幣減 91.9 萬枚</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>鏈上數據商 Crypto<a href="#" class="term org" data-t="Quant" data-g="提供分散式帳本技術（DLT）互通基礎設施的英國科技公司。" data-u="https://www.quant.network" onclick="return pop(this,event)">Quant</a> 研究主管 Julio Moreno 的報告指出，12 月 3 日至 13 日，公鑰已在鏈上公開、理論上可能先被量子運算破解的比特幣減少 91.9 萬枚，降至 635 萬枚、占總供給 31.6%。主因是<a href="#" class="term org" data-t="幣安" data-g="全球最大加密貨幣交易所之一。" data-u="https://www.binance.com" onclick="return pop(this,event)">幣安</a> 6 日與 11、12 日共搬移約 50.6 萬枚到從未花費過的<a href="#" class="term" data-t="冷錢包" data-g="不連網保存私鑰的加密資產錢包，用於存放大額資產以降低被駭風險。" onclick="return pop(this,event)">冷錢包</a>地址，南韓 Upbit 10 日搬移 20 萬枚。延續 12 月 11 日 Upbit 換址報導。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這是第一份量化「業界自救」成效的數據：幣安曝險地址占其準備比率由 91.5% 降到約 27%，Upbit 幾乎歸零；但全體交易所仍有 139 萬枚、約 47% 準備放在曝險地址，Bitfinex（88%）與 Kraken（95%）比率最高。換址只能暫時把公鑰藏起來，根本解法是協議層的後量子簽章，開發者計畫 2027 年 1 月底前提出草案，升級可能耗時一整年。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>資安上的啟示是「先換地址」這類低成本措施就能大幅降低曝險，不必等整個協議升級。本行若有數位資產保管或代客持幣規劃，金鑰管理規範應要求避免重複使用地址、定期換址。國內<a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>後量子遷移指引同樣強調先盤點、再排序，可把交易所這次的做法列入風險排序參考。比特幣 1 月底的草案進度決定市場信心。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">The Block・2026-12-16</span></div>
+</article><article class="card" id="c-n-1217-als-G4">
+<div class="chead"><a href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-als" onclick="mark(&#39;n-1217-als&#39;)" title="開啟原文（TechCrunch）">Allstate 承認大規模系統停擺源於 AI 驅動網攻</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國保險公司 Allstate 12 月 15 日向<a href="#" class="term org" data-t="美國證券交易委員會（SEC）" data-g="美國聯邦證券市場主管機關，負責證券發行與交易的監理。" data-u="https://www.sec.gov" onclick="return pop(this,event)">美國證券交易委員會（SEC）</a>申報，自 11 月 18 日起在其系統環境偵測到多次可疑活動，研判為 AI 驅動的網路攻擊，因此將應用程式下線並暫停部分系統存取，感恩節前官網一度無法服務客戶。公司表示事件範圍與影響仍在調查，不認為會對財務造成重大影響，並正與執法單位合作、回應監理機關詢問。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這是大型金融業者首度在法定申報中把服務中斷歸因於 AI 驅動攻擊。同期保險業接連出事：Athene 本週一表示大量個資遭竊，MetLife 證實 11 月遭網攻外洩，Principal Financial 仍在復原。Allstate 執行長 Tom Wilson 致函客戶，表示將倡議對 AI 進行適當監理。內部會議並承認業務員在停擺期間產生營運成本，提供每人 500 至 15,000 美元、平均約 2,000 美元補助。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>金融業者遭攻擊後的揭露時機與內容會被嚴格檢視，客戶與通路夥伴對不透明的反彈可能比攻擊本身代價更高。本行的資安事件應變計畫除了技術處置，應預先寫好對客戶、往來業務夥伴與主管機關的通報腳本與時限。AI 讓攻擊頻率上升，演練頻率也該跟著提高；同業接連受害，第三方保險商與代理通路的連線管控也要重新檢查。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">TechCrunch・2026-12-15</span></div>
+</article></div></details><details class="fold" id="f-G5" data-c="G5"
+ data-seen="G5" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">科</span>
+<span class="fname">資訊科技與基礎設施</span><span class="fbs"><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1217-esun-G5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181404" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-esun" onclick="mark(&#39;n-1217-esun&#39;)" title="開啟原文（iThome）">玉山金控整合 IT 與 AI 部門，打造企業級 AI 代理框架</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>玉山金控董事長黃男州表示 AI 與 IT 已難分開，集團將融合資訊與 AI 部門。玉山 2026 年初啟動 Project DARE，規畫三年 AI 與數位路徑圖，共 14 大項、約 130 子項；下半年啟動 AI <a href="#" class="term" data-t="SDLC" data-g="軟體開發生命週期（Software Development Life Cycle），涵蓋需求、設計、開發、測試、上線與維運各階段。" onclick="return pop(this,event)">SDLC</a> 專案，選三個開發案把 AI 導入需求、開發到維運全流程。資訊長謝萬禮說，智能金融處已為法金徵授信與財富管理建議發展代理式 AI 開發框架，下一步要擴成全集團共用的企業級框架。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">國內銀行談 AI 多停在個別應用，玉山把問題往上拉到架構與管理：生成式 AI 的結果會隨資料、環境、模型變動，傳統「測完就上線」的驗收方式不適用，因此另建企業級 AI 管理平台，包括費用分析。策略長譚宏提出三層做法——全員用的 GENIE 平台（今秋升 3.0）、領域應用（如由 15、16 位 RM 專家調校的法金徵信 AI），以及直接嵌入業務流程。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資訊科技與基礎設施」的長期影響</div>
+<p>國內同業已經從「試做 AI 應用」進入「把 AI 當基礎設施治理」的階段，差距會出現在開發速度與每項應用的邊際成本。本行若仍由各部門自建 AI 工具，可參考玉山的分層方式，先釐清哪些需求適合共用平台、哪些需深入流程。下一個可比較的指標是 AI 輔助開發能否縮短專案時程。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">iThome・2026-12-16</span></div>
+</article></div></details><div class="fold empty" id="f-G6"><span class="fbadge" style="background:#D5DAE0">同</span><span class="fname">同業與科技業動向</span><span class="fnone">今日無新消息</span></div></div></div><div class="view" id="v-tech-new"><div class="phead"><span class="ptitle" style="color:#4E4A7A">金融創新與新科技</span><span class="plead">今天 4 則新聞，涉及 4 個子業務</span></div><div class="folds"><details class="fold" id="ft-new-R2"
+ data-c="R2" data-seen="R2" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">貸</span>
+<span class="fname">個人貸款與消費金融<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">3 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1217-cog-R2">
+<div class="chead"><a href="https://finovate.com/cognizant-acquires-ohpen-launches-ai-powered-mortgage-utility-with-rabobank/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cog" onclick="mark(&#39;n-1217-cog&#39;)" title="開啟原文（Finovate）">Cognizant 收購 Ohpen，替 Rabobank 代管房貸作業十年</a><span class="pos">第 1／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資訊服務商 Cognizant 12 月 15 日完成收購荷蘭雲端核心銀行平台 Ohpen，金額未揭露，以其為基礎推出「<a href="#" class="term" data-t="房貸共用服務" data-g="由科技或作業服務商建置、供多家銀行共用的房貸系統與後台作業服務，銀行保留客戶關係並分攤建置成本。" onclick="return pop(this,event)">房貸共用服務</a>」（Mortgage Utility），把 Ohpen 的房貸承作與<a href="#" class="term" data-t="貸後服務" data-g="放款撥付後的作業，包括收款入帳、利率與條件變更、客戶服務與逾期催收。" onclick="return pop(this,event)">貸後服務</a>系統結合 Cognizant 的 AI 與作業人力，整包提供給歐洲金融機構。Rabobank 同時簽下十年合約，由 Cognizant 承接旗下三個房貸業務的部分行政作業，並將少數入股該服務，預計 2027 年完成。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">科技商從「賣軟體」轉成「接手整段作業」：銀行保留客戶關係，把房貸撥款後的帳務、變更與催收等後台工作連同系統一起交給共用平台，由多家銀行分攤改造成本。AI 在預設範圍內運作、保留人工覆核。Rabobank 不只當客戶還入股，代表它把這視為產業共用設施而非單純委外。Ohpen 2009 年成立，API 架構支援房貸、存款、投資與放款。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人貸款與消費金融」的長期影響</div>
+<p>房貸後台若能以共用平台外包，中型銀行的房貸單位成本可大幅下降，規模小的銀行也能以合理成本更新系統。本行房貸作業若面臨核心系統汰換，可以把「共用平台承接作業」列為除自建、買套裝外的第三種選項，比較十年總成本。要觀察的是荷蘭其他銀行是否加入，那決定這模式能否真正攤平成本。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><span class="src">Finovate・2026-12-16</span></div>
+</article><article class="card" id="tnew-n-1217-kla-R2">
+<div class="chead"><a href="https://www.paymentsdive.com/news/klarna-pays-16m-in-ftc-case/885989/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-kla" onclick="mark(&#39;n-1217-kla&#39;)" title="開啟原文（Payments Dive）">Klarna 付 1,600 萬美元，和解 FTC 先買後付保障誤導指控</a><span class="pos">第 2／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>先買後付業者 <a href="#" class="term org" data-t="Klarna" data-g="瑞典先買後付與數位支付業者。" data-u="https://www.klarna.com" onclick="return pop(this,event)">Klarna</a> 與美國聯邦貿易委員會（FTC）達成和解，支付 1,600 萬美元，了結 FTC 指其未提供所承諾的消費者保障、<a href="#" class="term" data-t="買家保障" data-g="支付業者對消費者承諾的保障機制，例如商品未送達或與描述不符時協助退款或處理爭議。" onclick="return pop(this,event)">買家保障</a>說法誤導消費者的指控。FTC 是本屆政府期間最積極處理消費者保護的監理機關之一。本則因來源頁面無法取得全文，僅依公開摘要撰寫，和解條件細節未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，本案的焦點不在放款本身，而在先買後付業者為了與信用卡競爭而附加的「買家保障」——商品有問題時能否像刷卡爭議款一樣獲得處理。當業者把這類保障寫進行銷話術，監理機關就會用一般消費者保護法檢視是否兌現，即使先買後付本身尚未納入完整的信貸規範。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人貸款與消費金融」的長期影響</div>
+<p>先買後付業者用「<a href="#" class="term" data-t="買家保障" data-g="支付業者對消費者承諾的保障機制，例如商品未送達或與描述不符時協助退款或處理爭議。" onclick="return pop(this,event)">買家保障</a>」爭取消費者，但承諾一旦無法兌現就成為監理裁罰的把柄。本行若與先買後付或分期平台合作，行銷文案中的退款、爭議處理承諾必須與實際作業流程一致，並保留處理紀錄。國內分期付款業務若有類似保障宣稱，應由法遵先行檢視是否能如實執行。</p></div>
+<div class="foot"><span class="src">Payments Dive・2026-12-16</span></div>
+</article><article class="card" id="tnew-n-1217-ss-R2">
+<div class="chead"><a href="https://www.bankingdive.com/news/hud-investigating-southstate-over-mortgage-lending/886059/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-ss" onclick="mark(&#39;n-1217-ss&#39;)" title="開啟原文（Banking Dive）">HUD 調查 SouthState 83 億美元社區房貸計畫是否違反公平住房法</a><span class="pos">第 3／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國住房及城市發展部（HUD）表示，SouthState Bank 一項為期五年、規模 83 億美元、服務特定社區的放款計畫可能違反《<a href="#" class="term" data-t="公平住房法" data-g="美國 1968 年通過的聯邦法律，禁止在住房買賣、租賃與房貸上依種族、宗教、性別等因素差別待遇，由住房及城市發展部與司法部執行。" onclick="return pop(this,event)">公平住房法</a>》，已展開調查。這是 HUD 三個月內第二度調查針對弱勢社群的計畫，此前<a href="#" class="term org" data-t="富國銀行（Wells Fargo）" data-g="美國四大銀行之一，提供全方位商業與個人金融服務。" data-u="https://www.wellsfargo.com" onclick="return pop(this,event)">富國銀行（Wells Fargo）</a>也被列為對象。HUD 公平住房助理部長 Craig Trainor 表示，該法禁止歧視性放款，不因社會議題而有例外。本則因來源頁面無法取得全文，僅依公開摘要撰寫，HUD 指控的具體條款未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，這代表美國監理方向的反轉：過去依《社區再投資法》鼓勵銀行針對中低收入或少數族裔社區設定放款目標，如今同一類計畫被當作可能的差別待遇來調查，摘要並指銀行可能因此被移送司法部。銀行為了社區承諾而設計的優惠方案，本身成了法遵風險。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人貸款與消費金融」的長期影響</div>
+<p>針對特定族群或社區的優惠房貸，在美國從政策鼓勵變成可能被調查的對象。國內雖無相同法律背景，但本行若設計青年、原住民或特定地區的優惠方案，也要確保資格條件有客觀理由並留存依據，避免被質疑差別待遇。在美有分行或關係企業者，應盤點現行社區放款承諾是否需要調整。</p></div>
+<div class="foot"><span class="src">Banking Dive・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-new-R3"
+ data-c="R3" data-seen="R3" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">卡</span>
+<span class="fname">信用卡與簽帳<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1217-fsv-R3">
+<div class="chead"><a href="https://www.pymnts.com/partnerships/2026/fiserv-picks-american-express-for-small-business-clover-card/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-fsv" onclick="mark(&#39;n-1217-fsv&#39;)" title="開啟原文（PYMNTS）">Fiserv 小微企業 Clover 信用卡選美國運通為卡組織</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>支付處理商 <a href="#" class="term org" data-t="Fiserv" data-g="全球大型金融科技公司，提供銀行核心系統與支付處理服務。" data-u="https://www.fiserv.com" onclick="return pop(this,event)">Fiserv</a> 12 月 16 日宣布，旗下以 Clover 為品牌、鎖定小型企業的新信用卡，選定<a href="#" class="term org" data-t="美國運通（American Express）" data-g="美國大型綜合金融服務公司，以信用卡與商業支付服務為核心業務。" data-u="https://www.americanexpress.com" onclick="return pop(this,event)">美國運通（American Express）</a>為<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>網路，預計 2027 年推出，使用 Clover 商家管理平台的小企業可取得運通網路的權益。雙方同時擴大合作，研究把運通的<a href="#" class="term" data-t="卡片綁定代碼化" data-g="商家存放客戶卡號時改存一組由卡組織發的替代代碼，真正卡號不留在商家系統，外洩時較難被盜用。" onclick="return pop(this,event)">卡片綁定代碼化</a>等支付功能整合進 Clover 收銀機等 Fiserv 商家平台，並深化企業支付合作。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">收單與商家軟體龍頭自己發卡，而且不選 Visa、Mastercard，而是選同時身兼發卡與網路的運通，等於把商家端客群直接轉成持卡人。Fiserv 握有 Clover 商家的營收與交易資料，能用來核卡；運通則拿到原本難以觸及的小商家。PYMNTS Intelligence 調查顯示年營收逾 100 萬美元的中小企業 84% 使用商務卡，15 萬美元以下僅 37%，後者正是 Clover 的主力客群。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「信用卡與簽帳」的長期影響</div>
+<p>收單商與商家平台開始自己發卡，發卡行面對的競爭者不再只是同業，而是手上握有商家營收資料的系統商。本行的商務卡若要守住小商家，需要的是與收單或記帳系統綁在一起的核卡與額度機制。<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>選擇也是談判籌碼：運通拿下這個大型合作發卡案後，另外兩大國際卡組織對同類案件的回饋條件可能鬆動。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R4')">個人支付與電子錢包</a><span class="src">PYMNTS・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-new-R4"
+ data-c="R4" data-seen="R4" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">付</span>
+<span class="fname">個人支付與電子錢包<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1217-fsv-R4">
+<div class="chead"><a href="https://www.pymnts.com/partnerships/2026/fiserv-picks-american-express-for-small-business-clover-card/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-fsv" onclick="mark(&#39;n-1217-fsv&#39;)" title="開啟原文（PYMNTS）">Fiserv 小微企業 Clover 信用卡選美國運通為卡組織</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>支付處理商 <a href="#" class="term org" data-t="Fiserv" data-g="全球大型金融科技公司，提供銀行核心系統與支付處理服務。" data-u="https://www.fiserv.com" onclick="return pop(this,event)">Fiserv</a> 12 月 16 日宣布，旗下以 Clover 為品牌、鎖定小型企業的新信用卡，選定<a href="#" class="term org" data-t="美國運通（American Express）" data-g="美國大型綜合金融服務公司，以信用卡與商業支付服務為核心業務。" data-u="https://www.americanexpress.com" onclick="return pop(this,event)">美國運通（American Express）</a>為<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>網路，預計 2027 年推出，使用 Clover 商家管理平台的小企業可取得運通網路的權益。雙方同時擴大合作，研究把運通的<a href="#" class="term" data-t="卡片綁定代碼化" data-g="商家存放客戶卡號時改存一組由卡組織發的替代代碼，真正卡號不留在商家系統，外洩時較難被盜用。" onclick="return pop(this,event)">卡片綁定代碼化</a>等支付功能整合進 Clover 收銀機等 Fiserv 商家平台，並深化企業支付合作。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">收單與商家軟體龍頭自己發卡，而且不選 Visa、Mastercard，而是選同時身兼發卡與網路的運通，等於把商家端客群直接轉成持卡人。Fiserv 握有 Clover 商家的營收與交易資料，能用來核卡；運通則拿到原本難以觸及的小商家。PYMNTS Intelligence 調查顯示年營收逾 100 萬美元的中小企業 84% 使用商務卡，15 萬美元以下僅 37%，後者正是 Clover 的主力客群。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>對收單端而言，把存卡代碼直接做進收銀機，意味著結帳體驗開始由<a href="#" class="term" data-t="卡組織" data-g="建置並營運刷卡清算網路的機構，如 Visa、Mastercard、美國運通，負責連接發卡行與收單行並訂定交換費等規則。" onclick="return pop(this,event)">卡組織</a>與收單商聯手決定。本行收單業務若要跟進，得評估國內特店終端能否支援代碼化存卡，並與卡組織談整合費用。追蹤重點是 2027 年新卡上線後，該平台商家受理運通卡的比率是否明顯上升。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R3')">信用卡與簽帳</a><span class="src">PYMNTS・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-new-G3"
+ data-c="G3" data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1217-cog-G3">
+<div class="chead"><a href="https://finovate.com/cognizant-acquires-ohpen-launches-ai-powered-mortgage-utility-with-rabobank/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cog" onclick="mark(&#39;n-1217-cog&#39;)" title="開啟原文（Finovate）">Cognizant 收購 Ohpen，替 Rabobank 代管房貸作業十年</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資訊服務商 Cognizant 12 月 15 日完成收購荷蘭雲端核心銀行平台 Ohpen，金額未揭露，以其為基礎推出「<a href="#" class="term" data-t="房貸共用服務" data-g="由科技或作業服務商建置、供多家銀行共用的房貸系統與後台作業服務，銀行保留客戶關係並分攤建置成本。" onclick="return pop(this,event)">房貸共用服務</a>」（Mortgage Utility），把 Ohpen 的房貸承作與<a href="#" class="term" data-t="貸後服務" data-g="放款撥付後的作業，包括收款入帳、利率與條件變更、客戶服務與逾期催收。" onclick="return pop(this,event)">貸後服務</a>系統結合 Cognizant 的 AI 與作業人力，整包提供給歐洲金融機構。Rabobank 同時簽下十年合約，由 Cognizant 承接旗下三個房貸業務的部分行政作業，並將少數入股該服務，預計 2027 年完成。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">科技商從「賣軟體」轉成「接手整段作業」：銀行保留客戶關係，把房貸撥款後的帳務、變更與催收等後台工作連同系統一起交給共用平台，由多家銀行分攤改造成本。AI 在預設範圍內運作、保留人工覆核。Rabobank 不只當客戶還入股，代表它把這視為產業共用設施而非單純委外。Ohpen 2009 年成立，API 架構支援房貸、存款、投資與放款。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>把整段作業交給第三方，等於把作業風險連同人力一起移出行外，委外管理必須改問「誰為錯帳負責、出事時能否收回自辦」。共用平台服務多家銀行，也帶來集中度風險（一家出事、多家同時停擺）。本行審查此類合約時，應要求退場計畫與資料可攜條款，並評估是否需比照重大委外向主管機關申報。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R2')">個人貸款與消費金融</a><span class="src">Finovate・2026-12-16</span></div>
+</article></div></details></div></div><div class="view" id="v-tech-ai"><div class="phead"><span class="ptitle" style="color:#7A3F55">AI 應用與治理</span><span class="plead">今天 3 則新聞，涉及 5 個子業務</span></div><div class="folds"><details class="fold" id="ft-ai-R4"
+ data-c="R4" data-seen="R4" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">付</span>
+<span class="fname">個人支付與電子錢包<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1217-ping-R4">
+<div class="chead"><a href="https://finovate.com/ping-identity-extends-identity-for-ai-to-agents/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-ping" onclick="mark(&#39;n-1217-ping&#39;)" title="開啟原文（Finovate）">Ping Identity 擴大身分控管，管 AI 代理替客戶下單</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>身分管理商 Ping Identity 12 月 16 日宣布，旗下 Identity for AI 方案擴大支援「消費者 AI 代理」，讓企業在 AI 代理代表客戶行動時，依客戶身分、代理情境、<a href="#" class="term" data-t="委任授權" data-g="使用者授予代理人（含 AI 代理）代為行動的範圍與條件，例如可代為購買的金額上限或商品類別。" onclick="return pop(this,event)">委任授權</a>、業務政策與風險即時決定放行與否。以商家為例，收到 AI 代理的購買請求時，可比對客戶授權與自身交易風險政策，選擇放行、要求客戶另行確認，或直接拒絕，並保留決策紀錄。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去企業面對 AI 代理只有全開或全擋兩種選擇，這套做法把控管點放在「行動當下」：先確認代理代表誰、客戶授權了什麼，對付款等重大動作要求客戶再確認。Ping 2026 年消費者調查顯示 71% 擔心 AI 代理會錯誤代表自己；消費者較能接受 AI 做研究與比價，對讓 AI 花錢、做最終決定較不放心。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>AI 代理替客戶付款將使「是否為本人授權」的判斷變複雜：交易是客戶授權範圍內、還是代理越權。本行的支付服務需要能辨識請求是否來自 AI 代理，並對高額或首次交易設計額外確認步驟。現在就該盤點既有驗證流程能否區分人與代理，否則日後爭議款處理會缺乏依據。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G2')">防詐與洗錢防制</a><span class="src">Finovate・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-ai-G2"
+ data-c="G2" data-seen="G2" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">詐</span>
+<span class="fname">防詐與洗錢防制<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1217-ping-G2">
+<div class="chead"><a href="https://finovate.com/ping-identity-extends-identity-for-ai-to-agents/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-ping" onclick="mark(&#39;n-1217-ping&#39;)" title="開啟原文（Finovate）">Ping Identity 擴大身分控管，管 AI 代理替客戶下單</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>身分管理商 Ping Identity 12 月 16 日宣布，旗下 Identity for AI 方案擴大支援「消費者 AI 代理」，讓企業在 AI 代理代表客戶行動時，依客戶身分、代理情境、<a href="#" class="term" data-t="委任授權" data-g="使用者授予代理人（含 AI 代理）代為行動的範圍與條件，例如可代為購買的金額上限或商品類別。" onclick="return pop(this,event)">委任授權</a>、業務政策與風險即時決定放行與否。以商家為例，收到 AI 代理的購買請求時，可比對客戶授權與自身交易風險政策，選擇放行、要求客戶另行確認，或直接拒絕，並保留決策紀錄。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去企業面對 AI 代理只有全開或全擋兩種選擇，這套做法把控管點放在「行動當下」：先確認代理代表誰、客戶授權了什麼，對付款等重大動作要求客戶再確認。Ping 2026 年消費者調查顯示 71% 擔心 AI 代理會錯誤代表自己；消費者較能接受 AI 做研究與比價，對讓 AI 花錢、做最終決定較不放心。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「防詐與洗錢防制」的長期影響</div>
+<p>代理越權或被冒用將成為新型詐騙破口，傳統帳密與裝置綁定無法辨識「是誰的代理、被授權做什麼」。防詐單位要開始建立代理身分與授權紀錄的稽核軌跡，作為爭議時判定責任的依據。觀察國際卡組織與身分標準組織何時推出代理授權規範，那會決定本行要自建還是採購。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R4')">個人支付與電子錢包</a><span class="src">Finovate・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-ai-G3"
+ data-c="G3" data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1217-esun-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181404" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-esun" onclick="mark(&#39;n-1217-esun&#39;)" title="開啟原文（iThome）">玉山金控整合 IT 與 AI 部門，打造企業級 AI 代理框架</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>玉山金控董事長黃男州表示 AI 與 IT 已難分開，集團將融合資訊與 AI 部門。玉山 2026 年初啟動 Project DARE，規畫三年 AI 與數位路徑圖，共 14 大項、約 130 子項；下半年啟動 AI <a href="#" class="term" data-t="SDLC" data-g="軟體開發生命週期（Software Development Life Cycle），涵蓋需求、設計、開發、測試、上線與維運各階段。" onclick="return pop(this,event)">SDLC</a> 專案，選三個開發案把 AI 導入需求、開發到維運全流程。資訊長謝萬禮說，智能金融處已為法金徵授信與財富管理建議發展代理式 AI 開發框架，下一步要擴成全集團共用的企業級框架。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">國內銀行談 AI 多停在個別應用，玉山把問題往上拉到架構與管理：生成式 AI 的結果會隨資料、環境、模型變動，傳統「測完就上線」的驗收方式不適用，因此另建企業級 AI 管理平台，包括費用分析。策略長譚宏提出三層做法——全員用的 GENIE 平台（今秋升 3.0）、領域應用（如由 15、16 位 RM 專家調校的法金徵信 AI），以及直接嵌入業務流程。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>AI 應用越多，模型清冊（銀行登記自己用了哪些模型的名冊）、版本變動與費用就越難掌控；玉山選擇先建管理平台，等於把治理成本前置。本行在擴大 AI 部署前，應先確立每項應用的負責人、輸出驗證方式與費用歸屬，否則日後稽核與主管機關檢查時將難以說明。可參考<a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a> AI 指引對可解釋性的要求。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G5')">資訊科技與基礎設施</a><span class="src">iThome・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-ai-G4"
+ data-c="G4" data-seen="G4" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">安</span>
+<span class="fname">資通安全與韌性<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1217-als-G4">
+<div class="chead"><a href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-als" onclick="mark(&#39;n-1217-als&#39;)" title="開啟原文（TechCrunch）">Allstate 承認大規模系統停擺源於 AI 驅動網攻</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國保險公司 Allstate 12 月 15 日向<a href="#" class="term org" data-t="美國證券交易委員會（SEC）" data-g="美國聯邦證券市場主管機關，負責證券發行與交易的監理。" data-u="https://www.sec.gov" onclick="return pop(this,event)">美國證券交易委員會（SEC）</a>申報，自 11 月 18 日起在其系統環境偵測到多次可疑活動，研判為 AI 驅動的網路攻擊，因此將應用程式下線並暫停部分系統存取，感恩節前官網一度無法服務客戶。公司表示事件範圍與影響仍在調查，不認為會對財務造成重大影響，並正與執法單位合作、回應監理機關詢問。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這是大型金融業者首度在法定申報中把服務中斷歸因於 AI 驅動攻擊。同期保險業接連出事：Athene 本週一表示大量個資遭竊，MetLife 證實 11 月遭網攻外洩，Principal Financial 仍在復原。Allstate 執行長 Tom Wilson 致函客戶，表示將倡議對 AI 進行適當監理。內部會議並承認業務員在停擺期間產生營運成本，提供每人 500 至 15,000 美元、平均約 2,000 美元補助。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>金融業者遭攻擊後的揭露時機與內容會被嚴格檢視，客戶與通路夥伴對不透明的反彈可能比攻擊本身代價更高。本行的資安事件應變計畫除了技術處置，應預先寫好對客戶、往來業務夥伴與主管機關的通報腳本與時限。AI 讓攻擊頻率上升，演練頻率也該跟著提高；同業接連受害，第三方保險商與代理通路的連線管控也要重新檢查。</p></div>
+<div class="foot"><span class="src">TechCrunch・2026-12-15</span></div>
+</article></div></details><details class="fold" id="ft-ai-G5"
+ data-c="G5" data-seen="G5" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">科</span>
+<span class="fname">資訊科技與基礎設施<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1217-esun-G5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181404" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-esun" onclick="mark(&#39;n-1217-esun&#39;)" title="開啟原文（iThome）">玉山金控整合 IT 與 AI 部門，打造企業級 AI 代理框架</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>玉山金控董事長黃男州表示 AI 與 IT 已難分開，集團將融合資訊與 AI 部門。玉山 2026 年初啟動 Project DARE，規畫三年 AI 與數位路徑圖，共 14 大項、約 130 子項；下半年啟動 AI <a href="#" class="term" data-t="SDLC" data-g="軟體開發生命週期（Software Development Life Cycle），涵蓋需求、設計、開發、測試、上線與維運各階段。" onclick="return pop(this,event)">SDLC</a> 專案，選三個開發案把 AI 導入需求、開發到維運全流程。資訊長謝萬禮說，智能金融處已為法金徵授信與財富管理建議發展代理式 AI 開發框架，下一步要擴成全集團共用的企業級框架。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">國內銀行談 AI 多停在個別應用，玉山把問題往上拉到架構與管理：生成式 AI 的結果會隨資料、環境、模型變動，傳統「測完就上線」的驗收方式不適用，因此另建企業級 AI 管理平台，包括費用分析。策略長譚宏提出三層做法——全員用的 GENIE 平台（今秋升 3.0）、領域應用（如由 15、16 位 RM 專家調校的法金徵信 AI），以及直接嵌入業務流程。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資訊科技與基礎設施」的長期影響</div>
+<p>國內同業已經從「試做 AI 應用」進入「把 AI 當基礎設施治理」的階段，差距會出現在開發速度與每項應用的邊際成本。本行若仍由各部門自建 AI 工具，可參考玉山的分層方式，先釐清哪些需求適合共用平台、哪些需深入流程。下一個可比較的指標是 AI 輔助開發能否縮短專案時程。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><span class="src">iThome・2026-12-16</span></div>
+</article></div></details></div></div><div class="view" id="v-tech-chain"><div class="phead"><span class="ptitle" style="color:#3F5E4E">穩定幣與區塊鏈</span><span class="plead">今天 4 則新聞，涉及 4 個子業務</span></div><div class="folds"><details class="fold" id="ft-chain-C5"
+ data-c="C5" data-seen="C5" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">投</span>
+<span class="fname">資本市場與投銀<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1217-cb-C5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cb" onclick="mark(&#39;n-1217-cb&#39;)" title="開啟原文（The Block）">Coinbase 在 Base 鏈推 11 檔代幣化 iShares ETF</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="Coinbase" data-g="美國主要加密貨幣交易所，提供比特幣等數位資產的交易、託管與相關金融服務。" data-u="https://www.coinbase.com" onclick="return pop(this,event)">Coinbase</a> 12 月 16 日在自家 Base 鏈上架 11 檔連結<a href="#" class="term org" data-t="貝萊德" data-g="全球最大資產管理公司，提供基金、ETF 與代幣化產品。" data-u="https://www.blackrock.com" onclick="return pop(this,event)">貝萊德</a>（BlackRock）iShares ETF 的代幣，包括全球最大現貨比特幣 ETF IBIT，以及 IVV、SOXX、IAU 等，涵蓋國際股票、美國公債與產業型策略。每枚代幣背後有一股存放於受監理保管機構的 ETF 實股，但代幣是 Coinbase 自行發行的商品，並非該 ETF 的份額；投資人可存入<a href="#" class="term" data-t="自有錢包" data-g="由使用者自己保管私鑰的加密資產錢包，資產不寄放在交易所或銀行，遺失私鑰則無法取回。" onclick="return pop(this,event)">自有錢包</a>，在 Aerodrome、0x 等鏈上應用全天候交易。服務僅開放合格司法管轄區，排除美國人。Coinbase 稱其 8 月推出的<a href="#" class="term" data-t="代幣化" data-g="把股票、基金、債券等傳統資產的權利轉成區塊鏈上的數位代幣，可在鏈上轉移、交易與結算。" onclick="return pop(this,event)">代幣化</a>個股累計交易量已逾 110 億美元，上架逾 200 檔。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">前一天 SEC 才對 WisdomTree 發無異議函，走的是「發行人自己把基金份額上鏈」；Coinbase 這次是另一條路——由平台持有實股、另外發行追蹤代幣，不必等 ETF 發行人動手。差別在權益：持有人拿到的是 Coinbase 的債權式商品，不是基金份額，因此能繞過美國證券法、只賣境外投資人，換來的是全天候交易與可放進自有錢包。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>這種「平台持股、另發追蹤代幣」的做法不需要基金公司配合，任何有保管能力的業者都能複製，ETF 的流通管道將不再由發行人與交易所獨占。本行若擔任境外基金保管或交易對手，要先掌握這類代幣在法律上屬平台債權，一旦平台出事，持有人不是基金受益人。接下來看<a href="#" class="term org" data-t="貝萊德" data-g="全球最大資產管理公司，提供基金、ETF 與代幣化產品。" data-u="https://www.blackrock.com" onclick="return pop(this,event)">貝萊德</a>以外的發行人是否反對被做成代幣。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R5')">財富管理與保險</a><span class="src">The Block・2026-12-16</span></div>
+</article><article class="card" id="tchain-n-1217-krk-C5">
+<div class="chead"><a href="https://www.ledgerinsights.com/krakens-xstocks-expands-to-hong-kong-korea-next/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-krk" onclick="mark(&#39;n-1217-krk&#39;)" title="開啟原文（Ledger Insights）">Kraken 的 xStocks 上架 88 檔港股代幣，下一站南韓</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>加密交易所 <a href="#" class="term org" data-t="Kraken" data-g="全球主要加密貨幣交易平台之一，母公司為Payward。" data-u="https://www.kraken.com" onclick="return pop(this,event)">Kraken</a> 的母公司 <a href="#" class="term org" data-t="Payward" data-g="加密貨幣交易所Kraken的母公司，總部位於美國懷俄明州。" data-u="https://www.kraken.com" onclick="return pop(this,event)">Payward</a> 在旗下代幣化股票系列 <a href="#" class="term" data-t="xStocks" data-g="加密交易所 Kraken 母公司 Payward 推出的代幣化股票系列，每枚代幣追蹤一股由保管機構持有的實股，但持有人不直接擁有股票。" onclick="return pop(this,event)">xStocks</a> 新增 88 檔香港上市公司，包括<a href="#" class="term org" data-t="騰訊" data-g="中國大型科技集團，旗下微信與財付通涵蓋社交與支付生態。" data-u="https://www.tencent.com" onclick="return pop(this,event)">騰訊</a>、小米與比亞迪；每枚代幣追蹤一股由 xStocks 保管機構持有的實股，但不代表直接持有該股票。公司計畫未來幾週再加更多港股，之後擴及南韓。這是 xStocks 五週內第二度跨出美股，11 月已加入 200 檔英國與歐洲股票。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">代幣化股票的戰場從美股移到亞洲。幣安 12 月 1 日已先開放逾千檔港股與 ETF，並推出可全天候交易的代幣版本；依 DefiLlama 統計，xStocks 流通約 12.7 億美元，幣安 bStocks 約 9.3 億美元。值得一提的是歐股代幣上線一個月沒有一檔擠進 xStocks 市值前 100，港股卻已有小米、泡泡瑪特、騰訊三檔入榜，顯示需求集中在亞洲散戶熟悉的品牌。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>亞洲股票開始被境外平台做成可隨時買賣的鏈上憑證，台股遲早也會被列入清單——不需要證交所或發行公司同意。本行若為上市公司客戶提供股務或承銷服務，要預先研究境外代幣化股票對股東名冊與價格發現的影響。觀察南韓上線後交易量，可推估台股被納入的時程。</p></div>
+<div class="foot"><span class="src">Ledger Insights・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-chain-R5"
+ data-c="R5" data-seen="R5" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">財</span>
+<span class="fname">財富管理與保險<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1217-cb-R5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-cb" onclick="mark(&#39;n-1217-cb&#39;)" title="開啟原文（The Block）">Coinbase 在 Base 鏈推 11 檔代幣化 iShares ETF</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="Coinbase" data-g="美國主要加密貨幣交易所，提供比特幣等數位資產的交易、託管與相關金融服務。" data-u="https://www.coinbase.com" onclick="return pop(this,event)">Coinbase</a> 12 月 16 日在自家 Base 鏈上架 11 檔連結<a href="#" class="term org" data-t="貝萊德" data-g="全球最大資產管理公司，提供基金、ETF 與代幣化產品。" data-u="https://www.blackrock.com" onclick="return pop(this,event)">貝萊德</a>（BlackRock）iShares ETF 的代幣，包括全球最大現貨比特幣 ETF IBIT，以及 IVV、SOXX、IAU 等，涵蓋國際股票、美國公債與產業型策略。每枚代幣背後有一股存放於受監理保管機構的 ETF 實股，但代幣是 Coinbase 自行發行的商品，並非該 ETF 的份額；投資人可存入<a href="#" class="term" data-t="自有錢包" data-g="由使用者自己保管私鑰的加密資產錢包，資產不寄放在交易所或銀行，遺失私鑰則無法取回。" onclick="return pop(this,event)">自有錢包</a>，在 Aerodrome、0x 等鏈上應用全天候交易。服務僅開放合格司法管轄區，排除美國人。Coinbase 稱其 8 月推出的<a href="#" class="term" data-t="代幣化" data-g="把股票、基金、債券等傳統資產的權利轉成區塊鏈上的數位代幣，可在鏈上轉移、交易與結算。" onclick="return pop(this,event)">代幣化</a>個股累計交易量已逾 110 億美元，上架逾 200 檔。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">前一天 SEC 才對 WisdomTree 發無異議函，走的是「發行人自己把基金份額上鏈」；Coinbase 這次是另一條路——由平台持有實股、另外發行追蹤代幣，不必等 ETF 發行人動手。差別在權益：持有人拿到的是 Coinbase 的債權式商品，不是基金份額，因此能繞過美國證券法、只賣境外投資人，換來的是全天候交易與可放進自有錢包。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「財富管理與保險」的長期影響</div>
+<p>高資產客戶若在海外帳戶接觸到這類代幣，可能把它當成 ETF 本身詢問理專。要能講清楚差別：拿到的是平台的商品，不享有基金受益人權利，交易對手與保管風險在平台身上。國內複委託短期不會承作，但客戶資產外移到加密平台的速度，是財管部門要追的指標。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C5')">資本市場與投銀</a><span class="src">The Block・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-chain-G1"
+ data-c="G1" data-seen="G1" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">遵</span>
+<span class="fname">法遵與監理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1217-sec-G1">
+<div class="chead"><a href="https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-sec" onclick="mark(&#39;n-1217-sec&#39;)" title="開啟原文（The Block）">SEC 幕僚聲明：特定鏈上借貸池不屬證券，免向 SEC 註冊</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國證券交易委員會（SEC）" data-g="美國聯邦證券市場主管機關，負責證券發行與交易的監理。" data-u="https://www.sec.gov" onclick="return pop(this,event)">美國證券交易委員會（SEC）</a>公司財務部 12 月 16 日發布<a href="#" class="term" data-t="幕僚聲明" data-g="美國證券交易委員會業務部門對特定議題表達的看法，未經委員會正式表決，不具法律拘束力。" onclick="return pop(this,event)">幕僚聲明</a>，針對「以智能合約、無須許可方式匯集並出借非證券類加密資產」的借貸池，認定其相關活動不涉及證券，不必向 SEC 註冊。聲明說明這類借貸池為何不符合判定投資契約的 <a href="#" class="term" data-t="Howey 測試" data-g="美國最高法院 1946 年判例確立的標準，用來判斷某項安排是否屬「投資契約」而受證券法規範，要件之一是收益是否來自他人的經營努力。" onclick="return pop(this,event)">Howey 測試</a>：在使用不具特權的智能合約時，沒有任何人提供關鍵的管理努力，存入資產者的收益也就不是來自他人的經營。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這是 SEC 首次針對去中心化借貸給出分析框架，範圍不只存入者，Bitwise 法務長指出池子提供者、管理者、借款人、預言機與清算人的相關活動也一併涵蓋。但它只是幕僚聲明，委員會未核准、不具法律效力，事實不同結論就可能不同。業界下一步要處理的是「金庫」產品：上個月加密創新理事會與 Bitwise 才遞交 200 頁報告主張金庫在特定情況不屬證券，Aave 背後團隊則認為該框架過窄。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「法遵與監理」的長期影響</div>
+<p>美國對去中心化借貸的態度轉為「無管理者就不管」，代表銀行若未來透過子公司參與鏈上借貸，法律定性的重點會是自己是否扮演管理角色。本行評估數位資產業務時，要把「誰能改合約參數」列入法遵審查。這只是幕僚意見，國內主管機關會不會參照、金庫產品明年如何定性，才是能否落地的關鍵。</p></div>
+<div class="foot"><span class="src">The Block・2026-12-16</span></div>
+</article></div></details><details class="fold" id="ft-chain-G4"
+ data-c="G4" data-seen="G4" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">安</span>
+<span class="fname">資通安全與韌性<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1217-qtm-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839" target="_blank" rel="noopener" class="ctitle" data-nid="n-1217-qtm" onclick="mark(&#39;n-1217-qtm&#39;)" title="開啟原文（The Block）">CryptoQuant：交易所搬幣避險，曝露量子風險比特幣減 91.9 萬枚</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>鏈上數據商 Crypto<a href="#" class="term org" data-t="Quant" data-g="提供分散式帳本技術（DLT）互通基礎設施的英國科技公司。" data-u="https://www.quant.network" onclick="return pop(this,event)">Quant</a> 研究主管 Julio Moreno 的報告指出，12 月 3 日至 13 日，公鑰已在鏈上公開、理論上可能先被量子運算破解的比特幣減少 91.9 萬枚，降至 635 萬枚、占總供給 31.6%。主因是<a href="#" class="term org" data-t="幣安" data-g="全球最大加密貨幣交易所之一。" data-u="https://www.binance.com" onclick="return pop(this,event)">幣安</a> 6 日與 11、12 日共搬移約 50.6 萬枚到從未花費過的<a href="#" class="term" data-t="冷錢包" data-g="不連網保存私鑰的加密資產錢包，用於存放大額資產以降低被駭風險。" onclick="return pop(this,event)">冷錢包</a>地址，南韓 Upbit 10 日搬移 20 萬枚。延續 12 月 11 日 Upbit 換址報導。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這是第一份量化「業界自救」成效的數據：幣安曝險地址占其準備比率由 91.5% 降到約 27%，Upbit 幾乎歸零；但全體交易所仍有 139 萬枚、約 47% 準備放在曝險地址，Bitfinex（88%）與 Kraken（95%）比率最高。換址只能暫時把公鑰藏起來，根本解法是協議層的後量子簽章，開發者計畫 2027 年 1 月底前提出草案，升級可能耗時一整年。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>資安上的啟示是「先換地址」這類低成本措施就能大幅降低曝險，不必等整個協議升級。本行若有數位資產保管或代客持幣規劃，金鑰管理規範應要求避免重複使用地址、定期換址。國內<a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>後量子遷移指引同樣強調先盤點、再排序，可把交易所這次的做法列入風險排序參考。比特幣 1 月底的草案進度決定市場信心。</p></div>
+<div class="foot"><span class="src">The Block・2026-12-16</span></div>
+</article></div></details></div></div><div class="disc">
+<div>本內容由 AI 彙整近 48 小時公開新聞，僅供研究參考，不代表本行立場。決策前請以原始報導覆核。</div><div class="demo">本封為改版測試版，版面與分類仍在調整，正式日報請以原有管道為準。</div></div></div>
+<div id="pop"><div class="ph"><span class="pt"></span>
+<button onclick="hide()" aria-label="關閉">×</button></div><div class="pb"></div>
+<div class="pf">AI 生成僅供參考 · 在知識庫查看 ›</div></div>
+<button id="top" onclick="window.scrollTo(0,0)">↑ 頁首</button>
+<script>var DATE="2026-12-17";
+
+function show(v,cb){document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('.tab').forEach(function(x){x.style.borderBottomColor=x.dataset.v===v?x.dataset.c:'transparent';
+ x.style.color=x.dataset.v===v?x.dataset.c:'#3D4652'});
+ var dd=document.getElementById('dd'),b=document.getElementById('ddbtn');
+ if(dd)dd.classList.remove('open');
+ if(b){var isT=v.indexOf('tech-')===0,k=isT?v.slice(5):'';
+  var lab=b.querySelector('.ddlabel'),tone=isT?(b.dataset['tone'+k]||'#3D4652'):'';
+  lab.textContent=isT?(b.dataset['name'+k]||'依科技創新'):'依科技創新';
+  b.style.borderBottomColor=isT?tone:'transparent';b.style.color=isT?tone:'#3D4652';}
+ hide();
+ requestAnimationFrame(function(){requestAnimationFrame(function(){cb?cb():window.scrollTo(0,0)})});}
+function gotech(k){show('tech-'+k);return false;}
+function ddtoggle(){document.getElementById('dd').classList.toggle('open');return false;}
+function openFold(code){var f=document.querySelector('#v-'+code[0]+' details[data-c="'+code+'"]');
+ if(f){document.querySelectorAll('#v-'+code[0]+' details').forEach(function(x){if(x!==f)x.open=false});f.open=true;}return f;}
+function jump(el){if(!el)return;var y=el.getBoundingClientRect().top+window.pageYOffset
+ -(document.querySelector('.nav').offsetHeight+10);window.scrollTo(0,y);}
+function go(dom,code){show(dom,function(){if(code){openFold(code);jump(document.getElementById('f-'+code));}
+ else{window.scrollTo(0,0);}});return false;}
+function goc(dom,code,cid){show(dom,function(){openFold(code);jump(document.getElementById(cid));});return false;}
+function pop(a,ev){ev.preventDefault();ev.stopPropagation();var p=document.getElementById('pop');
+ if(p.dataset.t===a.dataset.t&&p.style.display==='block'){hide();return false;}
+ p.dataset.t=a.dataset.t;p.querySelector('.pt').textContent=a.dataset.t;
+ var isOrg=a.classList.contains('org'),u=a.dataset.u||'';
+ p.querySelector('.pb').textContent=a.dataset.g||(isOrg?'（白名單尚無這家的簡介）':'（知識庫尚無此詞條）');
+ var f=p.querySelector('.pf');
+ if(isOrg){f.textContent='';if(u){var L=document.createElement('a');L.href=u;L.target='_blank';
+   L.rel='noopener noreferrer';L.textContent='官方網站 ›';L.style.color='#A9B6C6';f.appendChild(L);}
+  else{f.textContent='白名單未登錄官網';}}
+ else{f.textContent='AI 生成僅供參考 · 在知識庫查看 ›';}
+ p.style.display='block';
+ var r=a.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+ var L=Math.max(16,Math.min(r.left+window.pageXOffset,document.body.clientWidth-w-16));
+ var T=r.bottom+window.pageYOffset+8;
+ if(r.bottom+h+30>window.innerHeight)T=r.top+window.pageYOffset-h-8;
+ p.style.left=L+'px';p.style.top=T+'px';return false;}
+function hide(){var p=document.getElementById('pop');p.style.display='none';p.dataset.t='';}
+document.addEventListener('click',function(ev){if(!ev.target.closest('#pop')&&!ev.target.closest('.term'))hide();
+ if(!ev.target.closest('#dd')){var d=document.getElementById('dd');if(d)d.classList.remove('open');}});
+window.addEventListener('scroll',function(){document.getElementById('top').style.display=
+ (window.pageYOffset>360&&!document.getElementById('v-home').classList.contains('on'))?'block':'none';});
+/* 已讀／看過狀態：存在瀏覽器本機，以當日日期為 key，換日自動重來。
+   包 try/catch——無痕視窗或封鎖網站資料時 localStorage 會丟例外，
+   不能讓它把整頁的其他功能一起弄壞。 */
+var RK='dr-read-'+DATE, SK='dr-seen-'+DATE;
+function ld(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+function sv(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function paint(){var r=ld(RK),s=ld(SK);
+ document.querySelectorAll('[data-nid]').forEach(function(x){x.classList.toggle('read',!!r[x.dataset.nid])});
+ document.querySelectorAll('[data-seen]').forEach(function(x){x.classList.toggle('seen',!!s[x.dataset.seen])});}
+function mark(id){var r=ld(RK);r[id]=1;sv(RK,r);paint();return true;}
+document.addEventListener('toggle',function(ev){
+ var d=ev.target;if(!d||d.tagName!=='DETAILS'||!d.open||!d.dataset.seen)return;
+ var s=ld(SK);s[d.dataset.seen]=1;sv(SK,s);paint();},true);
+paint();
+/* 從 EDM 點進來的深層連結。領域頁預設 display:none，瀏覽器不會捲到看不見的錨點，
+   所以純 #錨點 一定只停在首頁——必須自己切頁、展開折疊，再捲過去。
+   認三種：#c-<新聞 id>-<子業務碼>（某一則）、#f-<子業務碼>（某子業務）、
+   #v-<領域碼>（整個領域）。子業務碼的第一個字母就是領域碼，不必另外帶。 */
+function fromhash(){var h=(location.hash||'').replace(/^#/,''),m;if(!h)return;
+ if(m=h.match(/^v-(.+)$/)){show(m[1]);return;}
+ if(m=h.match(/^f-([A-Z]\d+)$/)){go(m[1].charAt(0),m[1]);return;}
+ if(m=h.match(/-([A-Z]\d+)$/)){goc(m[1].charAt(0),m[1],h);return;}}
+window.addEventListener('hashchange',fromhash);
+fromhash();
+</script></body></html>
