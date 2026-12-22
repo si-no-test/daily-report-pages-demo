@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金融趨勢洞察日報 2026-12-23</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;color:#1A1F26;background:#fff}
+a{color:#1F4F8A}
+.nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #E3E7EC;
+ display:flex;align-items:stretch;gap:40px;padding:0 40px}
+/* 頁首左側（使用者 2026-12-05 回饋「真的很擠」後重排）：
+   擠的原因是第二行塞了日期和副標兩個東西，而副標「每日金融科技與 AI 趨勢深度分析」
+   是一句泛用標語，讀者看第二天就不需要了。拿掉它，第二行只剩日期，
+   行距與上下留白才有空間放大。副標保留在 EDM 頁首——那裡是整封信的封面、
+   有整個版面的寬度，不會擠。 */
+.brand{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:13px 0;
+ flex-shrink:0}
+.brand b{font-size:21px;color:#2B3A4A;letter-spacing:1.5px;line-height:1.15}
+.brand span{font-size:13px;color:#5A6472;font-weight:700;letter-spacing:.3px;line-height:1}
+.tabs{display:flex;align-items:stretch;flex:1;min-width:0}
+.tab{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
+ margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
+ display:flex;align-items:center;white-space:nowrap}
+.tab:hover{border-bottom-color:#C9D0D8}
+.sep{width:1px;background:#E3E7EC;margin:18px 8px;flex-shrink:0}
+.dd{position:relative;flex-shrink:0;display:flex}
+.ddbtn{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
+ margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
+ display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ddbtn:hover{border-bottom-color:#C9D0D8}
+.ddbtn .cv{font-size:11px;display:inline-block;transition:transform .15s}
+.dd.open .ddbtn .cv{transform:rotate(180deg)}
+.ddmenu{display:none;position:absolute;top:100%;left:0;width:300px;background:#fff;
+ border:1px solid #D5DAE0;border-top:0;box-shadow:0 14px 32px rgba(26,31,38,.14);z-index:40}
+.dd.open .ddmenu{display:flex;flex-direction:column}
+.ddmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;
+ padding:0 18px;border-top:1px solid #EEF1F4;border-bottom:3px solid transparent;
+ color:#3D4652;text-decoration:none;font-size:15px;font-weight:700}
+.ddmenu a:hover{border-bottom-color:#C9D0D8;background:#FAFBFC}
+.ddmenu a i{font-size:13px;font-weight:400;color:#5A6472;font-style:normal}
+.fdom{font-size:13px;font-weight:400;opacity:.85}
+.kb{display:flex;align-items:center}
+.kb a{flex-shrink:0;border:1px solid #2B3A4A;background:#fff;color:#2B3A4A;padding:8px 14px;
+ font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.kb a:hover{background:#2B3A4A;color:#fff}
+.pane{max-width:1040px;margin:0 auto;padding:28px 48px 160px}
+.view{display:none}.view.on{display:block}
+.ohead{display:flex;align-items:baseline;gap:12px;padding-bottom:12px}
+.oh1{font-size:20px;font-weight:700}.oh2{font-size:13px;color:#5A6472}
+.blist{list-style:none;margin:0 0 26px;padding:0;background:#fff;border:1px solid #E3E7EC}
+.brow{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;font-size:16px;font-weight:700;
+ line-height:1.6;border-top:1px solid #EEF1F4}
+.blist .brow:first-child{border-top:0}
+.brow.bs{background:#E7EBEF;border-left:4px solid #434C59;padding-left:12px}
+.bbadge{width:22px;height:22px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:13px;font-weight:700;margin-top:1px;cursor:default}
+.btext{flex:1;min-width:0}
+/* 今日重點的延續敘述。EDM 那側是 16px / 1.6 / #3C4654 / 上方 6px，這裡照抄；
+   block 是為了讓它自己換行，不要接在粗體概要的尾巴後面。 */
+.btake{display:block;font-size:16px;font-weight:400;line-height:1.6;color:#3C4654;padding-top:6px}
+.blink{color:#1A1F26;text-decoration:underline;text-decoration-color:#9DB4D3;text-underline-offset:4px}
+.blink:hover{color:#1F4F8A;text-decoration-color:currentColor}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#5A6472;
+ padding:2px 0 12px}
+.legend b{font-size:14px;color:#1A1F26;font-weight:700}
+.lnote{color:#1A1F26;background:#F2F5F8;border:1px solid #E3E7EC;padding:2px 8px;margin-right:2px}
+.legend i{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:5px;font-style:normal}
+.mblock{margin-bottom:16px;border:1px solid #E3E7EC;background:#fff}
+.mbar{color:#fff;padding:8px 14px 8px 16px;display:flex;justify-content:space-between;align-items:center}
+.mbar span{font-size:17px;font-weight:700}
+.mbar a{color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.mgrid{display:grid;grid-template-columns:minmax(160px,230px) repeat(3,minmax(0,1fr));column-gap:2px}
+.mcorner{border-bottom:2px solid}
+.mhead{border-top:3px solid;border-bottom:2px solid;font-size:14px;font-weight:700;text-align:center;
+ padding:6px 4px}
+.mrow{min-height:34px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;
+ border-top:1px solid #E3E7EC;font-size:14px;font-weight:700}
+.mrow.moff{color:#5A6472;font-weight:400}
+.mbadge{width:20px;height:20px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:12px;font-weight:700}
+.cell{min-height:34px;border-top:2px solid #fff;display:flex;align-items:center;justify-content:center;
+ text-decoration:none}
+.cell.off{border-top:1px solid #E3E7EC;background:#fff}
+.pill{background:#fff;border:1px solid;border-bottom-width:2px;border-radius:12px;padding:1px 14px;
+ font-size:13px;font-weight:700;white-space:nowrap}
+.note{font-size:12px;color:#5A6472;line-height:1.7}
+.phead{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding-bottom:10px}
+.ptitle{font-size:30px;font-weight:700;line-height:1.3}
+.plead{font-size:15px;color:#5A6472}
+.folds{display:flex;flex-direction:column;gap:8px}
+.fold{border:1px solid #D5DAE0;background:#fff}
+.fold.empty{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F7F8FA;
+ color:#5A6472;border-color:#EEF1F4}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold[open]>summary{background:var(--dm);color:#fff}
+.fold[open]>summary .fbadge{background:#fff!important;color:var(--dm)}
+.fold[open]>summary .fchev{transform:rotate(180deg)}
+.fbadge{width:32px;height:32px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:16px;font-weight:700}
+.fname{flex:1;min-width:0;font-size:17px;font-weight:700}
+.fnone{font-size:13px}
+.fbs{display:flex;gap:4px}
+.fb{background:#F1F3F6;font-size:11px;font-weight:700;padding:1px 6px}
+.fold[open] .fb{background:rgba(255,255,255,.18);color:#fff!important}
+.fcnt{font-size:14px;font-weight:700;white-space:nowrap}
+/* 展開過的子業務：底色換成該領域的淡色＋一個「看過」小標。
+   刻意不用灰色——灰色已經是「今日無新消息」的語言，兩者混用會讀不出差別。
+   仍保留深色文字與彩色徽章，所以一眼仍看得出這一格「有新聞」。 */
+.fold.seen:not([open])>summary{background:var(--dt)}
+.fold.seen:not([open])>summary .fname{color:var(--dm)}
+.fseen{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;white-space:nowrap;
+ background:#fff;border:1px solid var(--dm);color:var(--dm);display:none}
+.fold.seen:not([open])>summary .fseen{display:inline-block}
+.fchev{font-size:10px;display:inline-block}
+.fbody{background:#F3F5F8;border-top:1px solid #D5DAE0;padding:16px;display:flex;
+ flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid #DCE1E7;box-shadow:0 1px 2px rgba(26,31,38,.05);
+ padding:24px 28px;display:flex;flex-direction:column;gap:18px;overflow-wrap:anywhere}
+.chead{display:flex;justify-content:flex-start;align-items:flex-start;gap:10px}
+.star{color:#B8860B;font-size:16px;flex-shrink:0;line-height:1.6}
+.ctitle{font-size:21px;font-weight:700;line-height:1.5;flex:1;color:#1A1F26;text-decoration:none}
+.ctitle:hover{color:#1F4F8A;text-decoration:underline;text-decoration-color:#9DB4D3;
+ text-underline-offset:5px}
+/* 已讀：標題與概要同步反灰。灰度刻意比「今日無新消息」的灰深一階，
+   避免「看過的新聞」和「沒有新聞」在視覺上被誤認為同一件事。 */
+.ctitle.read{color:#7A838E}
+.blink.read{color:#8A929C;text-decoration-color:#C8CED6}
+.blink.read:hover{color:#1F4F8A}
+.pos{flex-shrink:0;font-size:12px;color:#5A6472;padding-top:6px;white-space:nowrap}
+.sec{display:flex;flex-direction:column;gap:6px}
+.slab{font-size:16px;font-weight:700}
+.card p{margin:0;font-size:16px;line-height:1.85}
+.card p.dim,.dim{color:#3D4652}
+.imp{border:1px solid;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.implab{font-size:16px;font-weight:700}
+.imp p{line-height:1.9}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.tag{border:1px solid;padding:3px 10px;font-weight:700;text-decoration:none}
+.src{color:#5A6472;margin-left:auto}
+.tline{margin:10px 0 2px;padding:9px 12px 8px;background:#F4F6F8;border-left:3px solid #8A94A3;
+ border-radius:0 4px 4px 0}
+.thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:5px}
+.tname{font-size:13px;font-weight:700;color:#3C4654;letter-spacing:.04em}
+.tnum{font-size:12px;color:#7A8595}
+.tprev{margin:0;padding:0;list-style:none}
+.tprev li{font-size:13px;line-height:1.7;color:#5A6472}
+.tdate{display:inline-block;min-width:44px;color:#8A94A3;font-variant-numeric:tabular-nums}
+.term{color:inherit;text-decoration:underline;text-decoration-style:dotted;
+ text-decoration-color:#8A939E;text-underline-offset:4px;cursor:help}
+.term:hover{text-decoration-style:solid;text-decoration-color:#1A1F26}
+#pop{position:absolute;display:none;width:min(460px,calc(100% - 32px));background:#1E3550;color:#fff;
+ border-radius:12px;box-shadow:0 16px 40px rgba(26,31,38,.35);padding:18px 20px 14px;z-index:50}
+#pop .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ font-size:17px;font-weight:700}
+#pop .pb{font-size:16px;line-height:1.85;padding:10px 0 14px}
+#pop .pf{border-top:1px solid rgba(255,255,255,.18);padding-top:10px;font-size:13px;color:#A9B6C6}
+#pop button{cursor:pointer;border:0;background:transparent;color:#C9D3DF;font-size:18px}
+#top{position:fixed;right:32px;bottom:28px;cursor:pointer;border:1px solid #D5DAE0;background:#fff;
+ color:#1A1F26;padding:10px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(26,31,38,.12);
+ display:none;z-index:40}
+.disc{margin-top:40px;border-top:1px solid #ddd;padding-top:14px;font-size:12px;color:#5A6472;
+ line-height:1.7;text-align:center}
+.disc .c1{font-size:11.5px;color:#5d6d7e}
+.disc .c2{font-size:12px;font-weight:700;color:#34495e;margin:3px 0 10px}
+.disc .demo{margin-top:6px;color:#8A7A52}
+/* 手機版（2026-12-05 修）：原本整列 nav 橫向捲動，但 .tabs 的內容會溢出自己的
+   格子，結果「日報知識庫」按鈕直接疊在分頁標籤上面。改成上下兩段——
+   標題與日期一段、分頁標籤自己一段（可橫捲），知識庫鈕絕對定位到右上角。 */
+@media(max-width:720px){
+ .nav{padding:0 16px;gap:0;flex-direction:column;align-items:stretch;overflow:visible}
+ .brand{padding:12px 0 8px}.brand b{font-size:19px;letter-spacing:1px}.brand span{font-size:12px}
+ .tabs{flex:none;overflow-x:auto;border-top:1px solid #E3E7EC}
+ .tab,.ddbtn{height:46px;padding:0 12px;font-size:14px}
+ .sep{margin:12px 6px}
+ .kb{position:absolute;top:12px;right:16px}
+ .kb a{padding:6px 10px;font-size:12px}
+ .pane{padding:20px 16px 140px}
+ .mgrid{grid-template-columns:minmax(110px,1fr) repeat(3,minmax(0,1fr))}.mhead{font-size:11px}
+ .mrow{font-size:12px;padding-left:8px}.ptitle{font-size:24px}.card{padding:18px}}
+</style></head><body>
+<div class="nav"><div class="brand"><b>金融趨勢洞察日報</b>
+<span>2026 年 12 月 23 日（三）</span></div>
+<div class="tabs"><button class="tab" data-v="home" data-c="#2F6FB0" onclick="show(&#39;home&#39;)" style="border-bottom-color:#2F6FB0;color:#2F6FB0">總覽</button><button class="tab" data-v="C" data-c="#127A72" onclick="show(&#39;C&#39;)">法人金融</button><button class="tab" data-v="R" data-c="#172B4D" onclick="show(&#39;R&#39;)">個人金融</button><button class="tab" data-v="G" data-c="#6E4300" onclick="show(&#39;G&#39;)">法遵、資訊與風險</button><div class="sep"></div><div class="dd" id="dd"><button class="ddbtn" id="ddbtn" data-namenew="金融創新與新科技" data-tonenew="#4E4A7A" data-nameai="AI 應用與治理" data-toneai="#7A3F55" data-namechain="穩定幣與區塊鏈" data-tonechain="#3F5E4E" onclick="return ddtoggle()" aria-haspopup="true"><span class="ddlabel">依科技創新</span><span class="cv">▼</span></button><div class="ddmenu"><a href="#" onclick="return gotech(&#39;new&#39;)">金融創新與新科技<i>6 則</i></a><a href="#" onclick="return gotech(&#39;ai&#39;)">AI 應用與治理<i>3 則</i></a><a href="#" onclick="return gotech(&#39;chain&#39;)">穩定幣與區塊鏈<i>3 則</i></a></div></div></div>
+<div class="kb"><a href="./glossary.html">日報知識庫 ›</a></div></div>
+<div class="pane"><div class="view on" id="v-home"><div class="ohead"><span class="oh1">今日趨勢概要</span><span class="oh2">今天 12 則新聞，前 3 則為今日重點</span></div><ul class="blist"><li class="brow bs"><span class="bbadge" style="background:#6E4300" title="法遵與監理">遵</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-fsc" onclick="mark('n-1223-fsc');return goc('G','G1','c-n-1223-fsc-G1')">金管會將以負面清單劃出銀行不當銷售紅線，涵蓋揭露、推介、適合度與數位干擾四類，範圍由理專擴大到全行，力拚明年上半年上路</a><span class="btake">行為監理從防理專舞弊走向管全行的銷售方式，銀行的話術、網頁設計與業績考核都得在上路前重新檢視一遍。</span></span></li><li class="brow bs"><span class="bbadge" style="background:#127A72" title="現金管理與法人支付">現</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-bom" onclick="mark('n-1223-bom');return goc('C','C3','c-n-1223-bom-C3')">印度馬哈拉施特拉銀行企業支付平台遭駭，攻擊者疑似竄改雙人核准與 OTP，四天內以 1,113 筆交易轉走約 9.25 億盧比</a><span class="btake">駭客的目標從客戶密碼移到銀行後台的權限設定，雙人放行不再等於安全，權限異動與大量出款都要有獨立監控。</span></span></li><li class="brow bs"><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-knf" onclick="mark('n-1223-knf');return goc('G','G4','c-n-1223-knf-G4')">波蘭金管會把資安準備與股利掛鉤，建議銀行保留至少相當於 2026 年稅後淨利 10% 的資金支應資安，並說明明年經費是否足夠</a><span class="btake">資安經費正從資訊部門的預算項目，變成影響股利的監理要求，銀行得拿出可受檢驗的數字，說明錢夠不夠用。</span></span></li><li class="brow"><span class="bbadge" style="background:#127A72" title="跨境清算與通匯">跨</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-hazel" onclick="mark('n-1223-hazel');return goc('C','C4','c-n-1223-hazel-C4')">Hazel 代幣化存款網路開放全美銀行申請，銀行間多一條清算管道</a></span></li><li class="brow"><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-vaneck" onclick="mark('n-1223-vaneck');return goc('C','C5','c-n-1223-vaneck-C5')">VanEck 推代幣化貨幣市場基金，瞄準穩定幣業者的準備金與閒置現金</a></span></li><li class="brow"><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-circle" onclick="mark('n-1223-circle');return goc('C','C5','c-n-1223-circle-C5')">Circle 投入 3 億美元拉攏鏈上衍生品平台，替 USDC 找新用途</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-boc" onclick="mark('n-1223-boc');return goc('R','R4','c-n-1223-boc-R4')">加拿大央行總裁籲民眾備妥小額現金，以防網攻讓電子支付停擺</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人支付與電子錢包">付</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-amazon" onclick="mark('n-1223-amazon');return goc('R','R4','c-n-1223-amazon-R4')">Amazon 首度開放外部 AI 購物代理推薦商品，結帳仍握在自己手上</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人數位通路與開放銀行">數</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-afc" onclick="mark('n-1223-afc');return goc('R','R6','c-n-1223-afc-R6')">美國金融科技協會要求紐約市修改 AI 客服草案，銀行也在規範之列</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人數位通路與開放銀行">數</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-prelim" onclick="mark('n-1223-prelim');return goc('R','R6','c-n-1223-prelim-R6')">Prelim 把存款揭露文件自動化嵌入開戶流程，省去人工逐項對應</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-nacha" onclick="mark('n-1223-nacha');return goc('G','G4','c-n-1223-nacha-G4')">Nacha 發布後量子支付問答，以五個步驟催促付款業者提早換密碼</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="資訊科技與基礎設施">科</span><span class="btext"><a href="#" class="blink" data-nid="n-1223-bofa" onclick="mark('n-1223-bofa');return goc('G','G5','c-n-1223-bofa-G5')">美國銀行技術長：AI 新創要被採用，資安與治理得從第一天就備妥</a></span></li></ul><div class="ohead"><span class="oh1">今日趨勢主題落點</span><span class="oh2">查看您關心主題今日相關消息</span></div><div class="legend"><span class="lnote">同一則可能跨多類，則數會重複</span><span><i style="border:1px solid #E3E7EC"></i>無</span><span><i style="background:#BCCDEA"></i>1 則</span><span><i style="background:#6F8DC4"></i>2 則</span><span><i style="background:#172B4D"></i>3 則以上</span></div><section class="mblock">
+<div class="mbar" style="background:#127A72"><span>法人金融</span>
+<a href="#" onclick="return go('C','')">看全部 5 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#E9F5F3;border-bottom-color:#127A72"></div>
+<div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#4E4A7A;border-bottom-color:#127A72">金融創新與新科技</div><div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#7A3F55;border-bottom-color:#127A72">AI 應用與治理</div><div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#3F5E4E;border-bottom-color:#127A72">穩定幣與區塊鏈</div><div class="mrow"><span class="mbadge" style="background:#127A72">授</span>企業授信與中小企融資</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#B5DDD7" onclick="return go('C','C1')"><span class="pill" style="color:#127A72;border-color:#127A72">1 則 ›</span></a><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">貿</span>貿易暨供應鏈金融</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#127A72">現</span>現金管理與法人支付</div><a href="#" class="cell" style="background:#5BAEA4" onclick="return go('C','C3')"><span class="pill" style="color:#127A72;border-color:#127A72">2 則 ›</span></a><div class="cell off"></div><a href="#" class="cell" style="background:#B5DDD7" onclick="return go('C','C3')"><span class="pill" style="color:#127A72;border-color:#127A72">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#127A72">跨</span>跨境清算與通匯</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#B5DDD7" onclick="return go('C','C4')"><span class="pill" style="color:#127A72;border-color:#127A72">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#127A72">投</span>資本市場與投銀</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#5BAEA4" onclick="return go('C','C5')"><span class="pill" style="color:#127A72;border-color:#127A72">2 則 ›</span></a><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">通</span>法人數位通路與 API</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section><section class="mblock">
+<div class="mbar" style="background:#172B4D"><span>個人金融</span>
+<a href="#" onclick="return go('R','')">看全部 5 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#EEF2F9;border-bottom-color:#172B4D"></div>
+<div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#4E4A7A;border-bottom-color:#172B4D">金融創新與新科技</div><div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#7A3F55;border-bottom-color:#172B4D">AI 應用與治理</div><div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#3F5E4E;border-bottom-color:#172B4D">穩定幣與區塊鏈</div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">存</span>存款帳戶</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">貸</span>個人貸款與消費金融</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">卡</span>信用卡與簽帳</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">付</span>個人支付與電子錢包</div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R4')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R4')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">財</span>財富管理與保險</div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R5')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">數</span>個人數位通路與開放銀行</div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R6')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R6')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="cell off"></div></div></section><section class="mblock">
+<div class="mbar" style="background:#6E4300"><span>法遵、資訊與風險</span>
+<a href="#" onclick="return go('G','')">看全部 7 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#F8F1E7;border-bottom-color:#6E4300"></div>
+<div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#4E4A7A;border-bottom-color:#6E4300">金融創新與新科技</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#7A3F55;border-bottom-color:#6E4300">AI 應用與治理</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#3F5E4E;border-bottom-color:#6E4300">穩定幣與區塊鏈</div><div class="mrow"><span class="mbadge" style="background:#6E4300">遵</span>法遵與監理</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G1')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">詐</span>防詐與洗錢防制</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">治</span>風險與模型治理</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">安</span>資通安全與韌性</div><a href="#" class="cell" style="background:#6E4300" onclick="return go('G','G4')"><span class="pill" style="color:#6E4300;border-color:#FFFFFF">4 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">科</span>資訊科技與基礎設施</div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G5')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">同</span>同業與科技業動向</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section></div><div class="view" id="v-C"><div class="phead"><span class="ptitle" style="color:#127A72">法人金融</span><span class="plead">今天 5 則新聞，分布在 4 個子業務</span></div><div class="folds"><details class="fold" id="f-C1" data-c="C1"
+ data-seen="C1" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">授</span>
+<span class="fname">企業授信與中小企融資</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-hazel-C1">
+<div class="chead"><a href="https://www.prnewswire.com/news-releases/hazel-network-is-now-open-pilot-banks-proved-it-now-any-domestic-bank-can-use-tokenized-deposits-302972373.html" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-hazel" onclick="mark(&#39;n-1223-hazel&#39;)" title="開啟原文（Hazel Network 官方新聞稿（PR Newswire））">Hazel 代幣化存款網路開放全美銀行申請，不必更換核心系統</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>Vantage Bank 與 Custodia <b>12 月 21 日</b>宣布，Hazel Network 結束試行，美國境內銀行都可申請加入，通過會員審核後即可互相收發代幣化的美元存款。11 月 19 日，Rio Bank 等三家銀行完成首次多行實際移轉，Extraco Banks 其後加入。平台另可使用 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 與電匯，FedNow 即將支援；穩定幣功能留待後續階段。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這套網路與既有核心系統並行，銀行不用汰換系統就能參加，主要對象是社區銀行與信用合作社。代幣仍是發行銀行的存款，不是新的貨幣。10 月的聯合貸款付款測試中，本金與利息在三分鐘內送達參貸行，帳務紀錄同時更新，省去先收款、再人工對帳的兩段作業。Custodia 也把它定位成付款系統廠商中斷時的備援。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「企業授信與中小企融資」的長期影響</div>
+<p>聯貸最耗人力的是每期本息分配：主辦行算好、匯出，各行再自行核對。若錢和帳一起到，後台人力與爭議都能減少。企金作業單位可先統計本行每月處理多少筆參貸分配、平均花幾天結清，再判斷值不值得找幾家常合作的同業做小規模測試。真正的門檻在於各行願不願意共用同一份紀錄。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C4')">跨境清算與通匯</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">Hazel Network 官方新聞稿（PR Newswire）・2026-12-21</span></div>
+</article></div></details><div class="fold empty" id="f-C2"><span class="fbadge" style="background:#D5DAE0">貿</span><span class="fname">貿易暨供應鏈金融</span><span class="fnone">今日無新消息</span></div><details class="fold" id="f-C3" data-c="C3"
+ data-seen="C3" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">現</span>
+<span class="fname">現金管理與法人支付</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">3 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-bom-C3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181565" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-bom" onclick="mark(&#39;n-1223-bom&#39;)" title="開啟原文（iThome）">印度馬哈拉施特拉銀行企業支付平台遭駭，雙人核准失守，9.25 億盧比被轉走</a><span class="pos">第 1／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>印度國營的馬哈拉施特拉銀行 <b>12 月 19 日</b>揭露資安事故。警方初步調查，攻擊者疑似入侵企業支付平台 MahaPay，在 12 月 14 日至 17 日間以 1,113 筆轉帳，把約 9.25 億盧比移到 57 家銀行的帳戶。受害者包括印度板球管理委員會與地方政府帳戶，銀行已把款項全數返還，印度央行要求說明事故與後續防護。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">企業付款通常由一人建檔、另一人放行。警方說，攻擊者疑似改動系統裡的經辦與覆核角色，再操弄一次性密碼，等於一個人就能完成整批轉帳。換句話說，被攻破的可能是管理權限的那一層，而不是某個客戶的密碼。錢隨後再分散到逾萬個帳戶，增加追查難度；是否有內部人員參與，警方表示還不能下結論。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「現金管理與法人支付」的長期影響</div>
+<p>企金客戶會開始問：我們公司的放行設定，銀行後台改得動嗎？現金管理單位應準備好答案，並考慮讓客戶在權限異動時收到獨立通知。對公部門與大額代收付戶，可主動建議加設單日上限、新受款人延後生效。這些設定會讓付款慢一點，但比事後逐筆追款便宜，也能成為爭取往來的賣點。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">iThome・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-vaneck-C3">
+<div class="chead"><a href="https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-vaneck" onclick="mark(&#39;n-1223-vaneck&#39;)" title="開啟原文（CoinDesk）">VanEck 推代幣化貨幣市場基金，搶在美國穩定幣新法上路前卡位準備金</a><span class="pos">第 2／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資產管理公司 VanEck 12 月 22 日推出代幣化的政府<a href="#" class="term" data-t="貨幣市場基金" data-g="投資短期公債等高流動性資產的基金，目標是維持淨值穩定，但不是存款、也不保本。" onclick="return pop(this,event)">貨幣市場基金</a> VLTXX，由 Superstate 負責發行與登記股份，先在以太坊上線。基金只持有現金、93 天內到期的美國公債與隔夜<a href="#" class="term" data-t="附買回" data-g="賣出債券並約定日後以特定價格買回的短期資金交易，實質上是以債券作擔保的借款。" onclick="return pop(this,event)">附買回</a>，年費 0.20%，最低申購 1,000 美元。本則因來源頁面無法取得全文，僅依公開摘要撰寫，已承諾投入的穩定幣業者未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，新意在於把基金的持有範圍直接對準美國《GENIUS 法案》的合格準備資產，該法將於 2027 年 1 月 18 日生效。發行穩定幣的公司可用美元或 USDC 申購，不過持有內容是否合規，仍要由發行公司自行確認。同類產品已有多家大型業者推出，VanEck 屬於後進者。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「現金管理與法人支付」的長期影響</div>
+<p>企業財務人員多了一種停泊短期現金的選擇，低門檻也讓中小型公司用得起。對銀行而言，流失的會是活期存款。現金管理單位可檢視哪些客戶帳上長期留有高額美元活存，主動提供收益較好的替代方案。同時提醒客戶：這類份額不是存款，沒有存款保險，也不保證淨值不變。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C5')">資本市場與投銀</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">CoinDesk・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-nacha-C3">
+<div class="chead"><a href="https://www.pymnts.com/cybersecurity/2026/nacha-intros-resources-for-quantum-related-cyberthreats/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-nacha" onclick="mark(&#39;n-1223-nacha&#39;)" title="開啟原文（PYMNTS）">Nacha 發布後量子支付問答，列五步驟催付款業者加快換密碼</a><span class="pos">第 3／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>管理美國 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 支付系統的 Nacha，旗下支付創新聯盟 <b>12 月 22 日</b>發布《量子支付：常見問題》，說明新興資安威脅對支付業的意義，並列出加快<a href="#" class="term" data-t="後量子" data-g="指能抵抗量子電腦破解的加密與簽章技術，用來取代現行的 RSA 與橢圓曲線。" onclick="return pop(this,event)">後量子</a>密碼準備的五個步驟。文件提到，美國國家安全局本月稍早已要求國安系統立即加速轉換，原因是 AI 研究揭露了密碼弱點。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這份文件的價值在於對象：先前的警告多半針對國安系統，這次由支付規則的制定者向銀行、處理商與科技公司說話。參與撰寫的 IBM 專家強調，沒有任何一家機構能單獨完成轉換。資安公司 RSA 主管則提醒，時程提前之後，企業原先編列的經費已經不夠，尚無破解案例不代表可以等。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「現金管理與法人支付」的長期影響</div>
+<p>企業付款檔案的傳輸與簽章，牽涉客戶端的財務系統，銀行單方面升級並不會生效。現金管理單位要先弄清楚有多少客戶透過專線或檔案上傳付款，用的是哪一種憑證，再分批安排更換與測試。可把大型企業與公用事業列為第一批，因為他們的系統改版最慢，需要最長的前置時間。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">PYMNTS・2026-12-22</span></div>
+</article></div></details><details class="fold" id="f-C4" data-c="C4"
+ data-seen="C4" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">跨</span>
+<span class="fname">跨境清算與通匯</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-hazel-C4">
+<div class="chead"><a href="https://www.prnewswire.com/news-releases/hazel-network-is-now-open-pilot-banks-proved-it-now-any-domestic-bank-can-use-tokenized-deposits-302972373.html" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-hazel" onclick="mark(&#39;n-1223-hazel&#39;)" title="開啟原文（Hazel Network 官方新聞稿（PR Newswire））">Hazel 代幣化存款網路開放全美銀行申請，不必更換核心系統</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>Vantage Bank 與 Custodia <b>12 月 21 日</b>宣布，Hazel Network 結束試行，美國境內銀行都可申請加入，通過會員審核後即可互相收發代幣化的美元存款。11 月 19 日，Rio Bank 等三家銀行完成首次多行實際移轉，Extraco Banks 其後加入。平台另可使用 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 與電匯，FedNow 即將支援；穩定幣功能留待後續階段。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這套網路與既有核心系統並行，銀行不用汰換系統就能參加，主要對象是社區銀行與信用合作社。代幣仍是發行銀行的存款，不是新的貨幣。10 月的聯合貸款付款測試中，本金與利息在三分鐘內送達參貸行，帳務紀錄同時更新，省去先收款、再人工對帳的兩段作業。Custodia 也把它定位成付款系統廠商中斷時的備援。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「跨境清算與通匯」的長期影響</div>
+<p>中小型銀行不必等大行開放網路，也能合組自己的清算圈，這對台灣較有參考價值。本行可評估的切入點不是取代財金系統，而是當成主要管道中斷時的第二條路。要先問清楚的是：結算款停放在哪一家銀行、那家銀行出事時誰承擔損失。可追蹤明年試行名單以外有幾家真正上線。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C1')">企業授信與中小企融資</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">Hazel Network 官方新聞稿（PR Newswire）・2026-12-21</span></div>
+</article></div></details><details class="fold" id="f-C5" data-c="C5"
+ data-seen="C5" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">投</span>
+<span class="fname">資本市場與投銀</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-vaneck-C5">
+<div class="chead"><a href="https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-vaneck" onclick="mark(&#39;n-1223-vaneck&#39;)" title="開啟原文（CoinDesk）">VanEck 推代幣化貨幣市場基金，搶在美國穩定幣新法上路前卡位準備金</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資產管理公司 VanEck 12 月 22 日推出代幣化的政府<a href="#" class="term" data-t="貨幣市場基金" data-g="投資短期公債等高流動性資產的基金，目標是維持淨值穩定，但不是存款、也不保本。" onclick="return pop(this,event)">貨幣市場基金</a> VLTXX，由 Superstate 負責發行與登記股份，先在以太坊上線。基金只持有現金、93 天內到期的美國公債與隔夜<a href="#" class="term" data-t="附買回" data-g="賣出債券並約定日後以特定價格買回的短期資金交易，實質上是以債券作擔保的借款。" onclick="return pop(this,event)">附買回</a>，年費 0.20%，最低申購 1,000 美元。本則因來源頁面無法取得全文，僅依公開摘要撰寫，已承諾投入的穩定幣業者未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，新意在於把基金的持有範圍直接對準美國《GENIUS 法案》的合格準備資產，該法將於 2027 年 1 月 18 日生效。發行穩定幣的公司可用美元或 USDC 申購，不過持有內容是否合規，仍要由發行公司自行確認。同類產品已有多家大型業者推出，VanEck 屬於後進者。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>穩定幣越多，背後要買的短期公債就越多，管理這筆錢會成為資產管理與保管銀行的新生意。本行若有投信或保管業務，可先研究國內專法草案對準備資產的規定，看能否設計相應的保管或基金服務。費率已經壓得很低，靠的是規模，應先評估目標客戶有幾家，再決定要不要投入。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">CoinDesk・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-circle-C5">
+<div class="chead"><a href="https://www.theblock.co/news/business/2026-12-22-circle-backs-variational-with-300-million-as-omni-moves-to-arc-456579" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-circle" onclick="mark(&#39;n-1223-circle&#39;)" title="開啟原文（The Block）">Circle 承諾投入 3 億美元，把鏈上衍生品平台 Omni 搬上自家區塊鏈</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>USDC 發行商 <a href="#" class="term org" data-t="Circle" data-g="美元穩定幣USDC的發行商，主要業務為儲備管理與穩定幣基礎設施。" data-u="https://www.circle.com" onclick="return pop(this,event)">Circle</a> <b>12 月 22 日</b>宣布，承諾投入 3 億美元與<a href="#" class="term" data-t="衍生品" data-g="價值取決於股票、匯率或商品等標的的合約，例如期貨與永續合約，常帶有槓桿。" onclick="return pop(this,event)">衍生品</a>平台 Variational 合作，其中 1 億美元用於參與 B 輪投資。Variational 的交易平台 Omni 將移到 Circle 的區塊鏈 Arc，預計帶入逾 2 億美元的 USDC 存款與流動性，新帳戶未來幾週開始在上面結算。雙方也將共同開發機構交易平台，細節 2027 年公布。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">Omni 逾半交易量來自股票、商品與外匯，而不是加密貨幣，而且所有交易原本就以 USDC 結算。搬到 Arc 之後，保證金、撮合後的結算與底層帳本都在同一家公司的體系內。Circle 過去主要靠準備金利息賺錢，這次改為直接投資交易場景，讓 USDC 有固定的使用需求，不再只等別人採用。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>全天候、用穩定幣當保證金的股票與外匯交易，正在傳統交易所之外長大，受影響的先是外匯保證金與海外期貨業務。金融交易單位可觀察兩件事：機構版平台明年會不會找銀行當保管或造市夥伴，以及各國監理機關是否把它視為未註冊的交易所。在規則明朗前，本行較適合先研究保證金保管，而非直接參與交易。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">The Block・2026-12-22</span></div>
+</article></div></details><div class="fold empty" id="f-C6"><span class="fbadge" style="background:#D5DAE0">通</span><span class="fname">法人數位通路與 API</span><span class="fnone">今日無新消息</span></div></div></div><div class="view" id="v-R"><div class="phead"><span class="ptitle" style="color:#172B4D">個人金融</span><span class="plead">今天 5 則新聞，分布在 3 個子業務</span></div><div class="folds"><div class="fold empty" id="f-R1"><span class="fbadge" style="background:#D5DAE0">存</span><span class="fname">存款帳戶</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-R2"><span class="fbadge" style="background:#D5DAE0">貸</span><span class="fname">個人貸款與消費金融</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-R3"><span class="fbadge" style="background:#D5DAE0">卡</span><span class="fname">信用卡與簽帳</span><span class="fnone">今日無新消息</span></div><details class="fold" id="f-R4" data-c="R4"
+ data-seen="R4" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">付</span>
+<span class="fname">個人支付與電子錢包</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-boc-R4">
+<div class="chead"><a href="https://www.crowdfundinsider.com/2026/12/331236-bank-of-canada-governor-advises-keeping-emergency-cash-on-hand-amid-ai-cyberattack-and-outage-concerns/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-boc" onclick="mark(&#39;n-1223-boc&#39;)" title="開啟原文（Crowdfund Insider）">加拿大央行總裁籲民眾留些現金，防範網攻讓刷卡與轉帳停擺</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>加拿大央行總裁 Tiff Macklem 近日在溫哥華表示，系統中斷與資安事件很可能再次發生，AI 還會放大衝擊，建議民眾適度保留鈔票。加拿大網路安全中心同時公布數位中斷檢查清單，建議備有一種以上的付款方式，並準備小面額現金；專家認為家庭留 50 至 100 加元、以 5 元與 10 元鈔為主即可。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去談營運不中斷，重點是機構如何復原；這次把準備工作延伸到用戶端，假設網路真的會斷，並教民眾怎麼撐過 72 小時。清單的細節很實務：先印出帳號與客服電話；付款看似失敗時不要重複送出，記下內容再透過官方管道確認；家人之間約定暗語，防範假冒親友急需用錢。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>支付單位該準備的是停擺當下的客戶指引：哪些功能還能用、失敗的交易會不會重複扣款、多久會更正。這段文字最好事先寫好，放在官網以外也看得到的地方。商戶端也要顧到，可盤點哪些特約商店支援離線刷卡、上限多少。主打無現金的合作店家，尤其需要替代方案。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">Crowdfund Insider・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-amazon-R4">
+<div class="chead"><a href="https://www.pymnts.com/news/artificial-intelligence/2026/amazon-gives-instinct-the-access-it-denied-metas-muse/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-amazon" onclick="mark(&#39;n-1223-amazon&#39;)" title="開啟原文（PYMNTS）">Amazon 首度向外部 AI 購物代理開門，但結帳仍留在自家平台</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>Amazon <b>12 月 21 日</b>宣布，美國的 Instinct 用戶可在簡訊對話中取得 Amazon 商品推薦，內容由其購物助理 Alexa for Shopping 提供。用戶不必綁定 Amazon 帳號，但不能在對話裡付款，要點連結回到 Amazon 完成購買。三個月前，Amazon 才封鎖 <a href="#" class="term org" data-t="Meta" data-g="Facebook與Instagram母公司，推出Muse AI助手。" data-u="https://about.meta.com" onclick="return pop(this,event)">Meta</a> 的購物代理 Muse。雙方未公布財務條件。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">差別在於誰碰得到結帳。Muse 會自行瀏覽並嘗試替用戶下單，Amazon 指它沒有表明身分，還疑似儲存客戶憑證；Instinct 只負責把客人帶來，付款與資料仍由 Amazon 掌握。Instinct 執行長曾表示，合作商家每筆交易可付 20% 至 30%；Amazon 一般聯盟行銷的佣金則為 1% 至 10%。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>短期內，AI 代理多半只能推薦、不能付錢，發卡行還有時間準備。支付單位要爭取的是「預設付款卡」的位置：客人被帶到平台結帳時，系統先跳出哪張卡，回饋就流向哪家銀行。另外應先訂好代理下單的爭議處理原則，例如買錯商品算誰的責任。可觀察其他代理何時獲准直接結帳，那才是風險真正移轉的時點。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">PYMNTS・2026-12-22</span></div>
+</article></div></details><details class="fold" id="f-R5" data-c="R5"
+ data-seen="R5" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">財</span>
+<span class="fname">財富管理與保險</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-fsc-R5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://udn.com/news/story/7239/9956596" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-fsc" onclick="mark(&#39;n-1223-fsc&#39;)" title="開啟原文（聯合報）">金管會將以負面清單禁止銀行四類不當銷售，力拚明年上半年上路</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>銀行局副局長王允中 12 月 22 日在例行記者會說明，銀行公會本月初已提出「銀行濫用行為態樣參考清單」草案，目前仍在討論。草案涵蓋理財、授信、存匯、外匯、信用卡與衍生性商品，禁止行為分為資訊揭露、推介或招攬、商品適合度與數位干擾四類，目標<b>明年上半年</b>上路。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">與過去理專十誡、21 誡不同，這次管的不只是理專舞弊，而是各業務線的銷售方式，並採負面清單寫明不能做什麼。做法參考美國消費者金融保護局 2023 年的聲明：不得妨礙客戶理解，也不得利用客戶的資訊落差。數位干擾單獨列為一類，例如拿平板告訴客戶「今天不買，明天就沒了」。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「財富管理與保險」的長期影響</div>
+<p>財管銷售流程要重看兩個地方：一是平板與網頁上的倒數計時、限額提示，二是把基金或債券比作定存的話術。前者要請數位團隊下架或改寫，後者要納入錄音抽查。對高齡與退休客戶，推薦理由最好留下書面紀錄，日後發生爭議才說得清楚。短期成交速度可能變慢，但客訴與賠償成本會下降。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G1')">法遵與監理</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">聯合報・2026-12-23</span></div>
+</article></div></details><details class="fold" id="f-R6" data-c="R6"
+ data-seen="R6" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">數</span>
+<span class="fname">個人數位通路與開放銀行</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-afc-R6">
+<div class="chead"><a href="https://www.americanbanker.com/news/afc-pushes-back-on-nyc-s-proposed-chatbot-rule" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-afc" onclick="mark(&#39;n-1223-afc&#39;)" title="開啟原文（American Banker）">美國金融科技協會要求紐約市修改 AI 客服新規，草案規定須能轉接真人</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>American Banker 報導，美國金融科技協會（AFC）<b>12 月 21 日</b>去函紐約市消費者與勞工保護局，要求修改 10 月提出的自動化客服規則草案。草案不分企業規模，在市內營業者使用 AI 客服時必須告知，並提供轉接真人的選項。本則因來源頁面無法取得全文，僅依公開摘要撰寫，協會要求修改哪些條文未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，這份草案管的不是模型準不準，而是客人能不能脫身：重點放在揭露與真人出口，因此老式的選單機器人也可能落入範圍，不限於生成式 AI。它由市政府提出，而非金融監理機關，銀行即使已符合聯邦規定，仍可能要為單一城市調整客服流程。規則尚未定案。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人數位通路與開放銀行」的長期影響</div>
+<p>數位通路可以先自我檢查：客人在智能客服裡，最少要按幾次才找得到真人？若超過兩步，或根本沒有出口，就算台灣沒有類似規定，也容易變成客訴。建議在對話一開始就標明是機器人，並在帳務、掛失與盜刷等情境直接提供專人選項。人力吃緊時，至少給出回電時間，而不是讓客人反覆重問。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">American Banker・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-prelim-R6">
+<div class="chead"><a href="https://finovate.com/prelim-integrates-with-wolters-kluwer-for-automated-deposit-disclosures/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-prelim" onclick="mark(&#39;n-1223-prelim&#39;)" title="開啟原文（Finovate）">Prelim 開戶平台串接威科，自動產生每位客戶專屬的存款揭露文件</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>開戶系統商 Prelim 宣布與荷蘭資訊服務公司威科（Wolters Kluwer）整合，把後者的法遵文件產生工具 Expere 接進開戶平台。銀行與信用合作社在線上或分行替客戶開立存款帳戶時，系統會依申請資料產生專屬的條款、利率與費用<a href="#" class="term" data-t="揭露文件" data-g="金融機構在開戶或銷售時，依規定須交給客戶的條款、利率與費用說明。" onclick="return pop(this,event)">揭露文件</a>，並可透過 <a href="#" class="term org" data-t="Docusign" data-g="全球主要電子簽章與智慧合約管理平台業者。" data-u="https://www.docusign.com" onclick="return pop(this,event)">Docusign</a> 或分行簽名設備完成簽署。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去銀行要自行維護「哪種帳戶配哪份文件」的對照表，規定一改就得重做，也容易給錯版本。新做法是由申請資料直接帶出該給的內容，文件範本則由威科負責更新，法規變動後自動反映到流程。線上與分行共用同一套，客戶不論從哪裡開戶，看到的內容一致。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人數位通路與開放銀行」的長期影響</div>
+<p>開戶最常被客戶略過的就是那疊條款，而給錯版本的責任卻在銀行。數位通路單位可盤點：本行目前有幾種帳戶、幾份約定書，改一次費率要動到多少地方、花幾天。若答案是靠人工比對，就值得評估類似工具。採購時要留意台灣法規內容由誰維護，國外範本無法直接套用，這一塊的成本往往比系統本身更高。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">Finovate・2026-12-22</span></div>
+</article></div></details></div></div><div class="view" id="v-G"><div class="phead"><span class="ptitle" style="color:#6E4300">法遵、資訊與風險</span><span class="plead">今天 7 則新聞，分布在 4 個子業務</span></div><div class="folds"><details class="fold" id="f-G1" data-c="G1"
+ data-seen="G1" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">遵</span>
+<span class="fname">法遵與監理</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-fsc-G1">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://udn.com/news/story/7239/9956596" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-fsc" onclick="mark(&#39;n-1223-fsc&#39;)" title="開啟原文（聯合報）">金管會將以負面清單禁止銀行四類不當銷售，力拚明年上半年上路</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>銀行局副局長王允中 12 月 22 日在例行記者會說明，銀行公會本月初已提出「銀行濫用行為態樣參考清單」草案，目前仍在討論。草案涵蓋理財、授信、存匯、外匯、信用卡與衍生性商品，禁止行為分為資訊揭露、推介或招攬、商品適合度與數位干擾四類，目標<b>明年上半年</b>上路。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">與過去理專十誡、21 誡不同，這次管的不只是理專舞弊，而是各業務線的銷售方式，並採負面清單寫明不能做什麼。做法參考美國消費者金融保護局 2023 年的聲明：不得妨礙客戶理解，也不得利用客戶的資訊落差。數位干擾單獨列為一類，例如拿平板告訴客戶「今天不買，明天就沒了」。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「法遵與監理」的長期影響</div>
+<p>法遵單位可先拿四類態樣逐條對照現行內規，找出只約束理專、沒有約束授信與信用卡人員的條文，趕在定案前補齊。董事會也要有心理準備：考核制度會被一併檢視，若業績權重不調整，內規寫得再細也難自圓其說。接著盯公會何時送出定稿，以及違反清單是否會連結到裁罰。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R5')">財富管理與保險</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">聯合報・2026-12-23</span></div>
+</article></div></details><div class="fold empty" id="f-G2"><span class="fbadge" style="background:#D5DAE0">詐</span><span class="fname">防詐與洗錢防制</span><span class="fnone">今日無新消息</span></div><details class="fold" id="f-G3" data-c="G3"
+ data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-knf-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181572" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-knf" onclick="mark(&#39;n-1223-knf&#39;)" title="開啟原文（iThome）">波蘭金管會要求銀行至少留 10% 淨利作資安準備，並與股利發放掛鉤</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>波蘭金融監督委員會（KNF）<b>12 月 16 日</b>公布 2027 年股利政策指引。商業銀行符合資本等條件者，最高可發放 2026 年獲利的 90%；同時建議保留至少相當於稅後淨利 10% 的資金作為資安支出準備，合作銀行也適用相同比率。保險、基金與券商同樣要留足資金，但沒有訂出最低比率。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">計算基礎不是年度資訊預算，而是稅後獲利：賺得越多，要留的底線越高。KNF 的理由是先進 AI 模型讓攻擊規模更大、速度更快。主席補充，已投入足夠的銀行不必把錢全數用完，累積較多技術債的銀行則可能要花更多，而且這項要求預期會長期納入盈餘分配的考量。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>把風險變成一筆要先扣下的錢，會直接影響資本規劃與股東溝通。風險與財務單位需要一套能說服監理機關的估算方法：最壞情況下停擺幾天、賠多少、復原要多久，再回推該留多少。沒有這套方法，比率就只是拍腦袋。可觀察波蘭各行明年公布的說明內容，看市場接受哪一種算法。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">iThome・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-afc-G3">
+<div class="chead"><a href="https://www.americanbanker.com/news/afc-pushes-back-on-nyc-s-proposed-chatbot-rule" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-afc" onclick="mark(&#39;n-1223-afc&#39;)" title="開啟原文（American Banker）">美國金融科技協會要求紐約市修改 AI 客服新規，草案規定須能轉接真人</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>American Banker 報導，美國金融科技協會（AFC）<b>12 月 21 日</b>去函紐約市消費者與勞工保護局，要求修改 10 月提出的自動化客服規則草案。草案不分企業規模，在市內營業者使用 AI 客服時必須告知，並提供轉接真人的選項。本則因來源頁面無法取得全文，僅依公開摘要撰寫，協會要求修改哪些條文未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，這份草案管的不是模型準不準，而是客人能不能脫身：重點放在揭露與真人出口，因此老式的選單機器人也可能落入範圍，不限於生成式 AI。它由市政府提出，而非金融監理機關，銀行即使已符合聯邦規定，仍可能要為單一城市調整客服流程。規則尚未定案。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>治理單位要能回答「機器人答錯了誰負責」。實務上可要求保存對話紀錄、統計轉接率與未解決率，並定期抽查高風險問答。這些數字也能反過來證明系統運作正常。引進外部廠商的客服模型時，應在合約寫明紀錄歸屬與調閱期限，否則主管機關來查時，銀行手上會沒有證據。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R6')">個人數位通路與開放銀行</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">American Banker・2026-12-22</span></div>
+</article></div></details><details class="fold" id="f-G4" data-c="G4"
+ data-seen="G4" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">安</span>
+<span class="fname">資通安全與韌性</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span></span>
+<span class="fseen">看過</span><span class="fcnt">4 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-bom-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181565" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-bom" onclick="mark(&#39;n-1223-bom&#39;)" title="開啟原文（iThome）">印度馬哈拉施特拉銀行企業支付平台遭駭，雙人核准失守，9.25 億盧比被轉走</a><span class="pos">第 1／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>印度國營的馬哈拉施特拉銀行 <b>12 月 19 日</b>揭露資安事故。警方初步調查，攻擊者疑似入侵企業支付平台 MahaPay，在 12 月 14 日至 17 日間以 1,113 筆轉帳，把約 9.25 億盧比移到 57 家銀行的帳戶。受害者包括印度板球管理委員會與地方政府帳戶，銀行已把款項全數返還，印度央行要求說明事故與後續防護。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">企業付款通常由一人建檔、另一人放行。警方說，攻擊者疑似改動系統裡的經辦與覆核角色，再操弄一次性密碼，等於一個人就能完成整批轉帳。換句話說，被攻破的可能是管理權限的那一層，而不是某個客戶的密碼。錢隨後再分散到逾萬個帳戶，增加追查難度；是否有內部人員參與，警方表示還不能下結論。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>資安單位要檢查的是後台：誰能修改角色、修改後有沒有第二人確認、紀錄能不能被刪。建議把權限變更與大量出款放進同一條監控規則，兩者在短時間內接連發生就自動暫停。也可排一次演練，假設管理者帳號已被拿走，看多久才會被發現。之後留意印度央行的調查是否公布入侵途徑。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">iThome・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-knf-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181572" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-knf" onclick="mark(&#39;n-1223-knf&#39;)" title="開啟原文（iThome）">波蘭金管會要求銀行至少留 10% 淨利作資安準備，並與股利發放掛鉤</a><span class="pos">第 2／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>波蘭金融監督委員會（KNF）<b>12 月 16 日</b>公布 2027 年股利政策指引。商業銀行符合資本等條件者，最高可發放 2026 年獲利的 90%；同時建議保留至少相當於稅後淨利 10% 的資金作為資安支出準備，合作銀行也適用相同比率。保險、基金與券商同樣要留足資金，但沒有訂出最低比率。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">計算基礎不是年度資訊預算，而是稅後獲利：賺得越多，要留的底線越高。KNF 的理由是先進 AI 模型讓攻擊規模更大、速度更快。主席補充，已投入足夠的銀行不必把錢全數用完，累積較多技術債的銀行則可能要花更多，而且這項要求預期會長期納入盈餘分配的考量。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>資安主管爭取經費時，多了一個可對董事會說明的外部標準。本行可先試算：若套用淨利的一成，和現行年度資安支出差多少，差額能補上哪些缺口，例如老舊系統汰換或夜間監控人力。<a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>本月初已要求資安投入不得因成本而延宕，若日後跟進訂出量化要求，先算過的銀行談起來會從容得多。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">iThome・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-nacha-G4">
+<div class="chead"><a href="https://www.pymnts.com/cybersecurity/2026/nacha-intros-resources-for-quantum-related-cyberthreats/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-nacha" onclick="mark(&#39;n-1223-nacha&#39;)" title="開啟原文（PYMNTS）">Nacha 發布後量子支付問答，列五步驟催付款業者加快換密碼</a><span class="pos">第 3／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>管理美國 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 支付系統的 Nacha，旗下支付創新聯盟 <b>12 月 22 日</b>發布《量子支付：常見問題》，說明新興資安威脅對支付業的意義，並列出加快<a href="#" class="term" data-t="後量子" data-g="指能抵抗量子電腦破解的加密與簽章技術，用來取代現行的 RSA 與橢圓曲線。" onclick="return pop(this,event)">後量子</a>密碼準備的五個步驟。文件提到，美國國家安全局本月稍早已要求國安系統立即加速轉換，原因是 AI 研究揭露了密碼弱點。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這份文件的價值在於對象：先前的警告多半針對國安系統，這次由支付規則的制定者向銀行、處理商與科技公司說話。參與撰寫的 IBM 專家強調，沒有任何一家機構能單獨完成轉換。資安公司 RSA 主管則提醒，時程提前之後，企業原先編列的經費已經不夠，尚無破解案例不代表可以等。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>最難的一步是找出加密藏在哪裡：憑證、硬體模組、備份檔、外包廠商的程式都有。資安單位可先從對外連線與長期保存的客戶資料著手，列出清單與負責人，再向供應商要書面時程。明年度預算若還沒列這一項，應趁現在提出追加，否則等到廠商排隊時，價格與工期都會更不利。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">PYMNTS・2026-12-22</span></div>
+</article><article class="card" id="c-n-1223-boc-G4">
+<div class="chead"><a href="https://www.crowdfundinsider.com/2026/12/331236-bank-of-canada-governor-advises-keeping-emergency-cash-on-hand-amid-ai-cyberattack-and-outage-concerns/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-boc" onclick="mark(&#39;n-1223-boc&#39;)" title="開啟原文（Crowdfund Insider）">加拿大央行總裁籲民眾留些現金，防範網攻讓刷卡與轉帳停擺</a><span class="pos">第 4／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>加拿大央行總裁 Tiff Macklem 近日在溫哥華表示，系統中斷與資安事件很可能再次發生，AI 還會放大衝擊，建議民眾適度保留鈔票。加拿大網路安全中心同時公布數位中斷檢查清單，建議備有一種以上的付款方式，並準備小面額現金；專家認為家庭留 50 至 100 加元、以 5 元與 10 元鈔為主即可。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去談營運不中斷，重點是機構如何復原；這次把準備工作延伸到用戶端，假設網路真的會斷，並教民眾怎麼撐過 72 小時。清單的細節很實務：先印出帳號與客服電話；付款看似失敗時不要重複送出，記下內容再透過官方管道確認；家人之間約定暗語，防範假冒親友急需用錢。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>大規模中斷時，提款機與分行會瞬間湧入人潮，現鈔調度就成了韌性的一環。營運單位可拿一次全市停擺的情境，估算各區提款機多久會被領空、運鈔車補不補得上、小面額夠不夠。若分行系統也同時離線，還要決定能否憑身分證件先給付小額現金，以及事後怎麼入帳。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R4')">個人支付與電子錢包</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">Crowdfund Insider・2026-12-22</span></div>
+</article></div></details><details class="fold" id="f-G5" data-c="G5"
+ data-seen="G5" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">科</span>
+<span class="fname">資訊科技與基礎設施</span><span class="fbs"><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1223-bofa-G5">
+<div class="chead"><a href="https://tearsheet.co/banking/bank-of-americas-craig-froelich-on-what-separates-startups-that-become-vendors/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-bofa" onclick="mark(&#39;n-1223-bofa&#39;)" title="開啟原文（Tearsheet）">美國銀行談 AI 新創如何成為供應商：逾五百家提案，兩成以上入選</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國銀行" data-g="美國大型銀行與金融控股公司，提供零售、企業與投資銀行業務。" data-u="https://www.bankofamerica.com" onclick="return pop(this,event)">美國銀行</a>技術長 Craig Froelich 接受 Tearsheet 專訪，談該行第 15 屆技術創新高峰會。今年有 700 人參加，創歷年新高，31 家公司上台提案，至少 7 家進入後續洽談。歷年來共 545 家公司向該行簡報，超過三成進入評估或<a href="#" class="term" data-t="概念驗證" data-g="正式導入前先做的小規模測試，用來確認技術可行並能解決問題，簡稱 PoC。" onclick="return pop(this,event)">概念驗證</a>，兩成以上最後成為供應商。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">他觀察到，討論已從「AI 能做什麼」轉為「如何安全部署、怎麼衡量成效」。一個案例試做成功只是起點，要推到全行，還得有基礎設施、資料、治理與人才一起到位。該行偏好先講清楚要解決什麼業務問題、並從一開始就考慮資安與擴充性的創辦人，而不是先有技術再找用途。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資訊科技與基礎設施」的長期影響</div>
+<p>本行可以拿這組比例對照自己的新創合作：從接觸、試做到簽約，各階段留下幾家、卡在哪裡。若多數停在試做，問題通常不在技術，而在資安審查與系統介接太晚才開始。資訊單位可把資安問卷、資料使用規則與上線條件整理成一份公開文件，在第一次見面就交給對方，雙方都少走冤枉路。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">Tearsheet・2026-12-22</span></div>
+</article></div></details><div class="fold empty" id="f-G6"><span class="fbadge" style="background:#D5DAE0">同</span><span class="fname">同業與科技業動向</span><span class="fnone">今日無新消息</span></div></div></div><div class="view" id="v-tech-new"><div class="phead"><span class="ptitle" style="color:#4E4A7A">金融創新與新科技</span><span class="plead">今天 6 則新聞，涉及 7 個子業務</span></div><div class="folds"><details class="fold" id="ft-new-C3"
+ data-c="C3" data-seen="C3" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">現</span>
+<span class="fname">現金管理與法人支付<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1223-bom-C3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181565" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-bom" onclick="mark(&#39;n-1223-bom&#39;)" title="開啟原文（iThome）">印度馬哈拉施特拉銀行企業支付平台遭駭，雙人核准失守，9.25 億盧比被轉走</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>印度國營的馬哈拉施特拉銀行 <b>12 月 19 日</b>揭露資安事故。警方初步調查，攻擊者疑似入侵企業支付平台 MahaPay，在 12 月 14 日至 17 日間以 1,113 筆轉帳，把約 9.25 億盧比移到 57 家銀行的帳戶。受害者包括印度板球管理委員會與地方政府帳戶，銀行已把款項全數返還，印度央行要求說明事故與後續防護。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">企業付款通常由一人建檔、另一人放行。警方說，攻擊者疑似改動系統裡的經辦與覆核角色，再操弄一次性密碼，等於一個人就能完成整批轉帳。換句話說，被攻破的可能是管理權限的那一層，而不是某個客戶的密碼。錢隨後再分散到逾萬個帳戶，增加追查難度；是否有內部人員參與，警方表示還不能下結論。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「現金管理與法人支付」的長期影響</div>
+<p>企金客戶會開始問：我們公司的放行設定，銀行後台改得動嗎？現金管理單位應準備好答案，並考慮讓客戶在權限異動時收到獨立通知。對公部門與大額代收付戶，可主動建議加設單日上限、新受款人延後生效。這些設定會讓付款慢一點，但比事後逐筆追款便宜，也能成為爭取往來的賣點。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><span class="src">iThome・2026-12-22</span></div>
+</article><article class="card" id="tnew-n-1223-nacha-C3">
+<div class="chead"><a href="https://www.pymnts.com/cybersecurity/2026/nacha-intros-resources-for-quantum-related-cyberthreats/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-nacha" onclick="mark(&#39;n-1223-nacha&#39;)" title="開啟原文（PYMNTS）">Nacha 發布後量子支付問答，列五步驟催付款業者加快換密碼</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>管理美國 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 支付系統的 Nacha，旗下支付創新聯盟 <b>12 月 22 日</b>發布《量子支付：常見問題》，說明新興資安威脅對支付業的意義，並列出加快<a href="#" class="term" data-t="後量子" data-g="指能抵抗量子電腦破解的加密與簽章技術，用來取代現行的 RSA 與橢圓曲線。" onclick="return pop(this,event)">後量子</a>密碼準備的五個步驟。文件提到，美國國家安全局本月稍早已要求國安系統立即加速轉換，原因是 AI 研究揭露了密碼弱點。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這份文件的價值在於對象：先前的警告多半針對國安系統，這次由支付規則的制定者向銀行、處理商與科技公司說話。參與撰寫的 IBM 專家強調，沒有任何一家機構能單獨完成轉換。資安公司 RSA 主管則提醒，時程提前之後，企業原先編列的經費已經不夠，尚無破解案例不代表可以等。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「現金管理與法人支付」的長期影響</div>
+<p>企業付款檔案的傳輸與簽章，牽涉客戶端的財務系統，銀行單方面升級並不會生效。現金管理單位要先弄清楚有多少客戶透過專線或檔案上傳付款，用的是哪一種憑證，再分批安排更換與測試。可把大型企業與公用事業列為第一批，因為他們的系統改版最慢，需要最長的前置時間。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><span class="src">PYMNTS・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-new-R4"
+ data-c="R4" data-seen="R4" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">付</span>
+<span class="fname">個人支付與電子錢包<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1223-boc-R4">
+<div class="chead"><a href="https://www.crowdfundinsider.com/2026/12/331236-bank-of-canada-governor-advises-keeping-emergency-cash-on-hand-amid-ai-cyberattack-and-outage-concerns/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-boc" onclick="mark(&#39;n-1223-boc&#39;)" title="開啟原文（Crowdfund Insider）">加拿大央行總裁籲民眾留些現金，防範網攻讓刷卡與轉帳停擺</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>加拿大央行總裁 Tiff Macklem 近日在溫哥華表示，系統中斷與資安事件很可能再次發生，AI 還會放大衝擊，建議民眾適度保留鈔票。加拿大網路安全中心同時公布數位中斷檢查清單，建議備有一種以上的付款方式，並準備小面額現金；專家認為家庭留 50 至 100 加元、以 5 元與 10 元鈔為主即可。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去談營運不中斷，重點是機構如何復原；這次把準備工作延伸到用戶端，假設網路真的會斷，並教民眾怎麼撐過 72 小時。清單的細節很實務：先印出帳號與客服電話；付款看似失敗時不要重複送出，記下內容再透過官方管道確認；家人之間約定暗語，防範假冒親友急需用錢。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>支付單位該準備的是停擺當下的客戶指引：哪些功能還能用、失敗的交易會不會重複扣款、多久會更正。這段文字最好事先寫好，放在官網以外也看得到的地方。商戶端也要顧到，可盤點哪些特約商店支援離線刷卡、上限多少。主打無現金的合作店家，尤其需要替代方案。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><span class="src">Crowdfund Insider・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-new-R5"
+ data-c="R5" data-seen="R5" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">財</span>
+<span class="fname">財富管理與保險<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1223-fsc-R5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://udn.com/news/story/7239/9956596" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-fsc" onclick="mark(&#39;n-1223-fsc&#39;)" title="開啟原文（聯合報）">金管會將以負面清單禁止銀行四類不當銷售，力拚明年上半年上路</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>銀行局副局長王允中 12 月 22 日在例行記者會說明，銀行公會本月初已提出「銀行濫用行為態樣參考清單」草案，目前仍在討論。草案涵蓋理財、授信、存匯、外匯、信用卡與衍生性商品，禁止行為分為資訊揭露、推介或招攬、商品適合度與數位干擾四類，目標<b>明年上半年</b>上路。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">與過去理專十誡、21 誡不同，這次管的不只是理專舞弊，而是各業務線的銷售方式，並採負面清單寫明不能做什麼。做法參考美國消費者金融保護局 2023 年的聲明：不得妨礙客戶理解，也不得利用客戶的資訊落差。數位干擾單獨列為一類，例如拿平板告訴客戶「今天不買，明天就沒了」。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「財富管理與保險」的長期影響</div>
+<p>財管銷售流程要重看兩個地方：一是平板與網頁上的倒數計時、限額提示，二是把基金或債券比作定存的話術。前者要請數位團隊下架或改寫，後者要納入錄音抽查。對高齡與退休客戶，推薦理由最好留下書面紀錄，日後發生爭議才說得清楚。短期成交速度可能變慢，但客訴與賠償成本會下降。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G1')">法遵與監理</a><span class="src">聯合報・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-new-R6"
+ data-c="R6" data-seen="R6" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">數</span>
+<span class="fname">個人數位通路與開放銀行<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1223-prelim-R6">
+<div class="chead"><a href="https://finovate.com/prelim-integrates-with-wolters-kluwer-for-automated-deposit-disclosures/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-prelim" onclick="mark(&#39;n-1223-prelim&#39;)" title="開啟原文（Finovate）">Prelim 開戶平台串接威科，自動產生每位客戶專屬的存款揭露文件</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>開戶系統商 Prelim 宣布與荷蘭資訊服務公司威科（Wolters Kluwer）整合，把後者的法遵文件產生工具 Expere 接進開戶平台。銀行與信用合作社在線上或分行替客戶開立存款帳戶時，系統會依申請資料產生專屬的條款、利率與費用<a href="#" class="term" data-t="揭露文件" data-g="金融機構在開戶或銷售時，依規定須交給客戶的條款、利率與費用說明。" onclick="return pop(this,event)">揭露文件</a>，並可透過 <a href="#" class="term org" data-t="Docusign" data-g="全球主要電子簽章與智慧合約管理平台業者。" data-u="https://www.docusign.com" onclick="return pop(this,event)">Docusign</a> 或分行簽名設備完成簽署。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去銀行要自行維護「哪種帳戶配哪份文件」的對照表，規定一改就得重做，也容易給錯版本。新做法是由申請資料直接帶出該給的內容，文件範本則由威科負責更新，法規變動後自動反映到流程。線上與分行共用同一套，客戶不論從哪裡開戶，看到的內容一致。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人數位通路與開放銀行」的長期影響</div>
+<p>開戶最常被客戶略過的就是那疊條款，而給錯版本的責任卻在銀行。數位通路單位可盤點：本行目前有幾種帳戶、幾份約定書，改一次費率要動到多少地方、花幾天。若答案是靠人工比對，就值得評估類似工具。採購時要留意台灣法規內容由誰維護，國外範本無法直接套用，這一塊的成本往往比系統本身更高。</p></div>
+<div class="foot"><span class="src">Finovate・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-new-G1"
+ data-c="G1" data-seen="G1" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">遵</span>
+<span class="fname">法遵與監理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1223-fsc-G1">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://udn.com/news/story/7239/9956596" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-fsc" onclick="mark(&#39;n-1223-fsc&#39;)" title="開啟原文（聯合報）">金管會將以負面清單禁止銀行四類不當銷售，力拚明年上半年上路</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>銀行局副局長王允中 12 月 22 日在例行記者會說明，銀行公會本月初已提出「銀行濫用行為態樣參考清單」草案，目前仍在討論。草案涵蓋理財、授信、存匯、外匯、信用卡與衍生性商品，禁止行為分為資訊揭露、推介或招攬、商品適合度與數位干擾四類，目標<b>明年上半年</b>上路。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">與過去理專十誡、21 誡不同，這次管的不只是理專舞弊，而是各業務線的銷售方式，並採負面清單寫明不能做什麼。做法參考美國消費者金融保護局 2023 年的聲明：不得妨礙客戶理解，也不得利用客戶的資訊落差。數位干擾單獨列為一類，例如拿平板告訴客戶「今天不買，明天就沒了」。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「法遵與監理」的長期影響</div>
+<p>法遵單位可先拿四類態樣逐條對照現行內規，找出只約束理專、沒有約束授信與信用卡人員的條文，趕在定案前補齊。董事會也要有心理準備：考核制度會被一併檢視，若業績權重不調整，內規寫得再細也難自圓其說。接著盯公會何時送出定稿，以及違反清單是否會連結到裁罰。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R5')">財富管理與保險</a><span class="src">聯合報・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-new-G3"
+ data-c="G3" data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1223-knf-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181572" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-knf" onclick="mark(&#39;n-1223-knf&#39;)" title="開啟原文（iThome）">波蘭金管會要求銀行至少留 10% 淨利作資安準備，並與股利發放掛鉤</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>波蘭金融監督委員會（KNF）<b>12 月 16 日</b>公布 2027 年股利政策指引。商業銀行符合資本等條件者，最高可發放 2026 年獲利的 90%；同時建議保留至少相當於稅後淨利 10% 的資金作為資安支出準備，合作銀行也適用相同比率。保險、基金與券商同樣要留足資金，但沒有訂出最低比率。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">計算基礎不是年度資訊預算，而是稅後獲利：賺得越多，要留的底線越高。KNF 的理由是先進 AI 模型讓攻擊規模更大、速度更快。主席補充，已投入足夠的銀行不必把錢全數用完，累積較多技術債的銀行則可能要花更多，而且這項要求預期會長期納入盈餘分配的考量。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>把風險變成一筆要先扣下的錢，會直接影響資本規劃與股東溝通。風險與財務單位需要一套能說服監理機關的估算方法：最壞情況下停擺幾天、賠多少、復原要多久，再回推該留多少。沒有這套方法，比率就只是拍腦袋。可觀察波蘭各行明年公布的說明內容，看市場接受哪一種算法。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><span class="src">iThome・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-new-G4"
+ data-c="G4" data-seen="G4" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">安</span>
+<span class="fname">資通安全與韌性<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">4 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1223-bom-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181565" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-bom" onclick="mark(&#39;n-1223-bom&#39;)" title="開啟原文（iThome）">印度馬哈拉施特拉銀行企業支付平台遭駭，雙人核准失守，9.25 億盧比被轉走</a><span class="pos">第 1／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>印度國營的馬哈拉施特拉銀行 <b>12 月 19 日</b>揭露資安事故。警方初步調查，攻擊者疑似入侵企業支付平台 MahaPay，在 12 月 14 日至 17 日間以 1,113 筆轉帳，把約 9.25 億盧比移到 57 家銀行的帳戶。受害者包括印度板球管理委員會與地方政府帳戶，銀行已把款項全數返還，印度央行要求說明事故與後續防護。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">企業付款通常由一人建檔、另一人放行。警方說，攻擊者疑似改動系統裡的經辦與覆核角色，再操弄一次性密碼，等於一個人就能完成整批轉帳。換句話說，被攻破的可能是管理權限的那一層，而不是某個客戶的密碼。錢隨後再分散到逾萬個帳戶，增加追查難度；是否有內部人員參與，警方表示還不能下結論。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>資安單位要檢查的是後台：誰能修改角色、修改後有沒有第二人確認、紀錄能不能被刪。建議把權限變更與大量出款放進同一條監控規則，兩者在短時間內接連發生就自動暫停。也可排一次演練，假設管理者帳號已被拿走，看多久才會被發現。之後留意印度央行的調查是否公布入侵途徑。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><span class="src">iThome・2026-12-22</span></div>
+</article><article class="card" id="tnew-n-1223-knf-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181572" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-knf" onclick="mark(&#39;n-1223-knf&#39;)" title="開啟原文（iThome）">波蘭金管會要求銀行至少留 10% 淨利作資安準備，並與股利發放掛鉤</a><span class="pos">第 2／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>波蘭金融監督委員會（KNF）<b>12 月 16 日</b>公布 2027 年股利政策指引。商業銀行符合資本等條件者，最高可發放 2026 年獲利的 90%；同時建議保留至少相當於稅後淨利 10% 的資金作為資安支出準備，合作銀行也適用相同比率。保險、基金與券商同樣要留足資金，但沒有訂出最低比率。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">計算基礎不是年度資訊預算，而是稅後獲利：賺得越多，要留的底線越高。KNF 的理由是先進 AI 模型讓攻擊規模更大、速度更快。主席補充，已投入足夠的銀行不必把錢全數用完，累積較多技術債的銀行則可能要花更多，而且這項要求預期會長期納入盈餘分配的考量。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>資安主管爭取經費時，多了一個可對董事會說明的外部標準。本行可先試算：若套用淨利的一成，和現行年度資安支出差多少，差額能補上哪些缺口，例如老舊系統汰換或夜間監控人力。<a href="#" class="term org" data-t="金管會" data-g="台灣金融業的主管機關，負責金融監理與政策。" data-u="https://www.fsc.gov.tw" onclick="return pop(this,event)">金管會</a>本月初已要求資安投入不得因成本而延宕，若日後跟進訂出量化要求，先算過的銀行談起來會從容得多。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><span class="src">iThome・2026-12-22</span></div>
+</article><article class="card" id="tnew-n-1223-nacha-G4">
+<div class="chead"><a href="https://www.pymnts.com/cybersecurity/2026/nacha-intros-resources-for-quantum-related-cyberthreats/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-nacha" onclick="mark(&#39;n-1223-nacha&#39;)" title="開啟原文（PYMNTS）">Nacha 發布後量子支付問答，列五步驟催付款業者加快換密碼</a><span class="pos">第 3／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>管理美國 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 支付系統的 Nacha，旗下支付創新聯盟 <b>12 月 22 日</b>發布《量子支付：常見問題》，說明新興資安威脅對支付業的意義，並列出加快<a href="#" class="term" data-t="後量子" data-g="指能抵抗量子電腦破解的加密與簽章技術，用來取代現行的 RSA 與橢圓曲線。" onclick="return pop(this,event)">後量子</a>密碼準備的五個步驟。文件提到，美國國家安全局本月稍早已要求國安系統立即加速轉換，原因是 AI 研究揭露了密碼弱點。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這份文件的價值在於對象：先前的警告多半針對國安系統，這次由支付規則的制定者向銀行、處理商與科技公司說話。參與撰寫的 IBM 專家強調，沒有任何一家機構能單獨完成轉換。資安公司 RSA 主管則提醒，時程提前之後，企業原先編列的經費已經不夠，尚無破解案例不代表可以等。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>最難的一步是找出加密藏在哪裡：憑證、硬體模組、備份檔、外包廠商的程式都有。資安單位可先從對外連線與長期保存的客戶資料著手，列出清單與負責人，再向供應商要書面時程。明年度預算若還沒列這一項，應趁現在提出追加，否則等到廠商排隊時，價格與工期都會更不利。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><span class="src">PYMNTS・2026-12-22</span></div>
+</article><article class="card" id="tnew-n-1223-boc-G4">
+<div class="chead"><a href="https://www.crowdfundinsider.com/2026/12/331236-bank-of-canada-governor-advises-keeping-emergency-cash-on-hand-amid-ai-cyberattack-and-outage-concerns/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-boc" onclick="mark(&#39;n-1223-boc&#39;)" title="開啟原文（Crowdfund Insider）">加拿大央行總裁籲民眾留些現金，防範網攻讓刷卡與轉帳停擺</a><span class="pos">第 4／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>加拿大央行總裁 Tiff Macklem 近日在溫哥華表示，系統中斷與資安事件很可能再次發生，AI 還會放大衝擊，建議民眾適度保留鈔票。加拿大網路安全中心同時公布數位中斷檢查清單，建議備有一種以上的付款方式，並準備小面額現金；專家認為家庭留 50 至 100 加元、以 5 元與 10 元鈔為主即可。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">過去談營運不中斷，重點是機構如何復原；這次把準備工作延伸到用戶端，假設網路真的會斷，並教民眾怎麼撐過 72 小時。清單的細節很實務：先印出帳號與客服電話；付款看似失敗時不要重複送出，記下內容再透過官方管道確認；家人之間約定暗語，防範假冒親友急需用錢。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>大規模中斷時，提款機與分行會瞬間湧入人潮，現鈔調度就成了韌性的一環。營運單位可拿一次全市停擺的情境，估算各區提款機多久會被領空、運鈔車補不補得上、小面額夠不夠。若分行系統也同時離線，還要決定能否憑身分證件先給付小額現金，以及事後怎麼入帳。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R4')">個人支付與電子錢包</a><span class="src">Crowdfund Insider・2026-12-22</span></div>
+</article></div></details></div></div><div class="view" id="v-tech-ai"><div class="phead"><span class="ptitle" style="color:#7A3F55">AI 應用與治理</span><span class="plead">今天 3 則新聞，涉及 4 個子業務</span></div><div class="folds"><details class="fold" id="ft-ai-R4"
+ data-c="R4" data-seen="R4" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">付</span>
+<span class="fname">個人支付與電子錢包<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1223-amazon-R4">
+<div class="chead"><a href="https://www.pymnts.com/news/artificial-intelligence/2026/amazon-gives-instinct-the-access-it-denied-metas-muse/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-amazon" onclick="mark(&#39;n-1223-amazon&#39;)" title="開啟原文（PYMNTS）">Amazon 首度向外部 AI 購物代理開門，但結帳仍留在自家平台</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>Amazon <b>12 月 21 日</b>宣布，美國的 Instinct 用戶可在簡訊對話中取得 Amazon 商品推薦，內容由其購物助理 Alexa for Shopping 提供。用戶不必綁定 Amazon 帳號，但不能在對話裡付款，要點連結回到 Amazon 完成購買。三個月前，Amazon 才封鎖 <a href="#" class="term org" data-t="Meta" data-g="Facebook與Instagram母公司，推出Muse AI助手。" data-u="https://about.meta.com" onclick="return pop(this,event)">Meta</a> 的購物代理 Muse。雙方未公布財務條件。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">差別在於誰碰得到結帳。Muse 會自行瀏覽並嘗試替用戶下單，Amazon 指它沒有表明身分，還疑似儲存客戶憑證；Instinct 只負責把客人帶來，付款與資料仍由 Amazon 掌握。Instinct 執行長曾表示，合作商家每筆交易可付 20% 至 30%；Amazon 一般聯盟行銷的佣金則為 1% 至 10%。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人支付與電子錢包」的長期影響</div>
+<p>短期內，AI 代理多半只能推薦、不能付錢，發卡行還有時間準備。支付單位要爭取的是「預設付款卡」的位置：客人被帶到平台結帳時，系統先跳出哪張卡，回饋就流向哪家銀行。另外應先訂好代理下單的爭議處理原則，例如買錯商品算誰的責任。可觀察其他代理何時獲准直接結帳，那才是風險真正移轉的時點。</p></div>
+<div class="foot"><span class="src">PYMNTS・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-ai-R6"
+ data-c="R6" data-seen="R6" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">數</span>
+<span class="fname">個人數位通路與開放銀行<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1223-afc-R6">
+<div class="chead"><a href="https://www.americanbanker.com/news/afc-pushes-back-on-nyc-s-proposed-chatbot-rule" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-afc" onclick="mark(&#39;n-1223-afc&#39;)" title="開啟原文（American Banker）">美國金融科技協會要求紐約市修改 AI 客服新規，草案規定須能轉接真人</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>American Banker 報導，美國金融科技協會（AFC）<b>12 月 21 日</b>去函紐約市消費者與勞工保護局，要求修改 10 月提出的自動化客服規則草案。草案不分企業規模，在市內營業者使用 AI 客服時必須告知，並提供轉接真人的選項。本則因來源頁面無法取得全文，僅依公開摘要撰寫，協會要求修改哪些條文未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，這份草案管的不是模型準不準，而是客人能不能脫身：重點放在揭露與真人出口，因此老式的選單機器人也可能落入範圍，不限於生成式 AI。它由市政府提出，而非金融監理機關，銀行即使已符合聯邦規定，仍可能要為單一城市調整客服流程。規則尚未定案。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人數位通路與開放銀行」的長期影響</div>
+<p>數位通路可以先自我檢查：客人在智能客服裡，最少要按幾次才找得到真人？若超過兩步，或根本沒有出口，就算台灣沒有類似規定，也容易變成客訴。建議在對話一開始就標明是機器人，並在帳務、掛失與盜刷等情境直接提供專人選項。人力吃緊時，至少給出回電時間，而不是讓客人反覆重問。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><span class="src">American Banker・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-ai-G3"
+ data-c="G3" data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1223-afc-G3">
+<div class="chead"><a href="https://www.americanbanker.com/news/afc-pushes-back-on-nyc-s-proposed-chatbot-rule" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-afc" onclick="mark(&#39;n-1223-afc&#39;)" title="開啟原文（American Banker）">美國金融科技協會要求紐約市修改 AI 客服新規，草案規定須能轉接真人</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>American Banker 報導，美國金融科技協會（AFC）<b>12 月 21 日</b>去函紐約市消費者與勞工保護局，要求修改 10 月提出的自動化客服規則草案。草案不分企業規模，在市內營業者使用 AI 客服時必須告知，並提供轉接真人的選項。本則因來源頁面無法取得全文，僅依公開摘要撰寫，協會要求修改哪些條文未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，這份草案管的不是模型準不準，而是客人能不能脫身：重點放在揭露與真人出口，因此老式的選單機器人也可能落入範圍，不限於生成式 AI。它由市政府提出，而非金融監理機關，銀行即使已符合聯邦規定，仍可能要為單一城市調整客服流程。規則尚未定案。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>治理單位要能回答「機器人答錯了誰負責」。實務上可要求保存對話紀錄、統計轉接率與未解決率，並定期抽查高風險問答。這些數字也能反過來證明系統運作正常。引進外部廠商的客服模型時，應在合約寫明紀錄歸屬與調閱期限，否則主管機關來查時，銀行手上會沒有證據。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R6')">個人數位通路與開放銀行</a><span class="src">American Banker・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-ai-G5"
+ data-c="G5" data-seen="G5" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">科</span>
+<span class="fname">資訊科技與基礎設施<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1223-bofa-G5">
+<div class="chead"><a href="https://tearsheet.co/banking/bank-of-americas-craig-froelich-on-what-separates-startups-that-become-vendors/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-bofa" onclick="mark(&#39;n-1223-bofa&#39;)" title="開啟原文（Tearsheet）">美國銀行談 AI 新創如何成為供應商：逾五百家提案，兩成以上入選</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國銀行" data-g="美國大型銀行與金融控股公司，提供零售、企業與投資銀行業務。" data-u="https://www.bankofamerica.com" onclick="return pop(this,event)">美國銀行</a>技術長 Craig Froelich 接受 Tearsheet 專訪，談該行第 15 屆技術創新高峰會。今年有 700 人參加，創歷年新高，31 家公司上台提案，至少 7 家進入後續洽談。歷年來共 545 家公司向該行簡報，超過三成進入評估或<a href="#" class="term" data-t="概念驗證" data-g="正式導入前先做的小規模測試，用來確認技術可行並能解決問題，簡稱 PoC。" onclick="return pop(this,event)">概念驗證</a>，兩成以上最後成為供應商。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">他觀察到，討論已從「AI 能做什麼」轉為「如何安全部署、怎麼衡量成效」。一個案例試做成功只是起點，要推到全行，還得有基礎設施、資料、治理與人才一起到位。該行偏好先講清楚要解決什麼業務問題、並從一開始就考慮資安與擴充性的創辦人，而不是先有技術再找用途。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資訊科技與基礎設施」的長期影響</div>
+<p>本行可以拿這組比例對照自己的新創合作：從接觸、試做到簽約，各階段留下幾家、卡在哪裡。若多數停在試做，問題通常不在技術，而在資安審查與系統介接太晚才開始。資訊單位可把資安問卷、資料使用規則與上線條件整理成一份公開文件，在第一次見面就交給對方，雙方都少走冤枉路。</p></div>
+<div class="foot"><span class="src">Tearsheet・2026-12-22</span></div>
+</article></div></details></div></div><div class="view" id="v-tech-chain"><div class="phead"><span class="ptitle" style="color:#3F5E4E">穩定幣與區塊鏈</span><span class="plead">今天 3 則新聞，涉及 4 個子業務</span></div><div class="folds"><details class="fold" id="ft-chain-C1"
+ data-c="C1" data-seen="C1" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">授</span>
+<span class="fname">企業授信與中小企融資<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1223-hazel-C1">
+<div class="chead"><a href="https://www.prnewswire.com/news-releases/hazel-network-is-now-open-pilot-banks-proved-it-now-any-domestic-bank-can-use-tokenized-deposits-302972373.html" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-hazel" onclick="mark(&#39;n-1223-hazel&#39;)" title="開啟原文（Hazel Network 官方新聞稿（PR Newswire））">Hazel 代幣化存款網路開放全美銀行申請，不必更換核心系統</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>Vantage Bank 與 Custodia <b>12 月 21 日</b>宣布，Hazel Network 結束試行，美國境內銀行都可申請加入，通過會員審核後即可互相收發代幣化的美元存款。11 月 19 日，Rio Bank 等三家銀行完成首次多行實際移轉，Extraco Banks 其後加入。平台另可使用 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 與電匯，FedNow 即將支援；穩定幣功能留待後續階段。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這套網路與既有核心系統並行，銀行不用汰換系統就能參加，主要對象是社區銀行與信用合作社。代幣仍是發行銀行的存款，不是新的貨幣。10 月的聯合貸款付款測試中，本金與利息在三分鐘內送達參貸行，帳務紀錄同時更新，省去先收款、再人工對帳的兩段作業。Custodia 也把它定位成付款系統廠商中斷時的備援。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「企業授信與中小企融資」的長期影響</div>
+<p>聯貸最耗人力的是每期本息分配：主辦行算好、匯出，各行再自行核對。若錢和帳一起到，後台人力與爭議都能減少。企金作業單位可先統計本行每月處理多少筆參貸分配、平均花幾天結清，再判斷值不值得找幾家常合作的同業做小規模測試。真正的門檻在於各行願不願意共用同一份紀錄。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C4')">跨境清算與通匯</a><span class="src">Hazel Network 官方新聞稿（PR Newswire）・2026-12-21</span></div>
+</article></div></details><details class="fold" id="ft-chain-C3"
+ data-c="C3" data-seen="C3" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">現</span>
+<span class="fname">現金管理與法人支付<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1223-vaneck-C3">
+<div class="chead"><a href="https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-vaneck" onclick="mark(&#39;n-1223-vaneck&#39;)" title="開啟原文（CoinDesk）">VanEck 推代幣化貨幣市場基金，搶在美國穩定幣新法上路前卡位準備金</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資產管理公司 VanEck 12 月 22 日推出代幣化的政府<a href="#" class="term" data-t="貨幣市場基金" data-g="投資短期公債等高流動性資產的基金，目標是維持淨值穩定，但不是存款、也不保本。" onclick="return pop(this,event)">貨幣市場基金</a> VLTXX，由 Superstate 負責發行與登記股份，先在以太坊上線。基金只持有現金、93 天內到期的美國公債與隔夜<a href="#" class="term" data-t="附買回" data-g="賣出債券並約定日後以特定價格買回的短期資金交易，實質上是以債券作擔保的借款。" onclick="return pop(this,event)">附買回</a>，年費 0.20%，最低申購 1,000 美元。本則因來源頁面無法取得全文，僅依公開摘要撰寫，已承諾投入的穩定幣業者未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，新意在於把基金的持有範圍直接對準美國《GENIUS 法案》的合格準備資產，該法將於 2027 年 1 月 18 日生效。發行穩定幣的公司可用美元或 USDC 申購，不過持有內容是否合規，仍要由發行公司自行確認。同類產品已有多家大型業者推出，VanEck 屬於後進者。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「現金管理與法人支付」的長期影響</div>
+<p>企業財務人員多了一種停泊短期現金的選擇，低門檻也讓中小型公司用得起。對銀行而言，流失的會是活期存款。現金管理單位可檢視哪些客戶帳上長期留有高額美元活存，主動提供收益較好的替代方案。同時提醒客戶：這類份額不是存款，沒有存款保險，也不保證淨值不變。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C5')">資本市場與投銀</a><span class="src">CoinDesk・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-chain-C4"
+ data-c="C4" data-seen="C4" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">跨</span>
+<span class="fname">跨境清算與通匯<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1223-hazel-C4">
+<div class="chead"><a href="https://www.prnewswire.com/news-releases/hazel-network-is-now-open-pilot-banks-proved-it-now-any-domestic-bank-can-use-tokenized-deposits-302972373.html" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-hazel" onclick="mark(&#39;n-1223-hazel&#39;)" title="開啟原文（Hazel Network 官方新聞稿（PR Newswire））">Hazel 代幣化存款網路開放全美銀行申請，不必更換核心系統</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>Vantage Bank 與 Custodia <b>12 月 21 日</b>宣布，Hazel Network 結束試行，美國境內銀行都可申請加入，通過會員審核後即可互相收發代幣化的美元存款。11 月 19 日，Rio Bank 等三家銀行完成首次多行實際移轉，Extraco Banks 其後加入。平台另可使用 <a href="#" class="term" data-t="ACH" data-g="美國銀行間的批次自動轉帳系統，常用於薪資入帳、帳單扣款與企業付款。" onclick="return pop(this,event)">ACH</a> 與電匯，FedNow 即將支援；穩定幣功能留待後續階段。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這套網路與既有核心系統並行，銀行不用汰換系統就能參加，主要對象是社區銀行與信用合作社。代幣仍是發行銀行的存款，不是新的貨幣。10 月的聯合貸款付款測試中，本金與利息在三分鐘內送達參貸行，帳務紀錄同時更新，省去先收款、再人工對帳的兩段作業。Custodia 也把它定位成付款系統廠商中斷時的備援。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「跨境清算與通匯」的長期影響</div>
+<p>中小型銀行不必等大行開放網路，也能合組自己的清算圈，這對台灣較有參考價值。本行可評估的切入點不是取代財金系統，而是當成主要管道中斷時的第二條路。要先問清楚的是：結算款停放在哪一家銀行、那家銀行出事時誰承擔損失。可追蹤明年試行名單以外有幾家真正上線。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C1')">企業授信與中小企融資</a><span class="src">Hazel Network 官方新聞稿（PR Newswire）・2026-12-21</span></div>
+</article></div></details><details class="fold" id="ft-chain-C5"
+ data-c="C5" data-seen="C5" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">投</span>
+<span class="fname">資本市場與投銀<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1223-vaneck-C5">
+<div class="chead"><a href="https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-vaneck" onclick="mark(&#39;n-1223-vaneck&#39;)" title="開啟原文（CoinDesk）">VanEck 推代幣化貨幣市場基金，搶在美國穩定幣新法上路前卡位準備金</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>資產管理公司 VanEck 12 月 22 日推出代幣化的政府<a href="#" class="term" data-t="貨幣市場基金" data-g="投資短期公債等高流動性資產的基金，目標是維持淨值穩定，但不是存款、也不保本。" onclick="return pop(this,event)">貨幣市場基金</a> VLTXX，由 Superstate 負責發行與登記股份，先在以太坊上線。基金只持有現金、93 天內到期的美國公債與隔夜<a href="#" class="term" data-t="附買回" data-g="賣出債券並約定日後以特定價格買回的短期資金交易，實質上是以債券作擔保的借款。" onclick="return pop(this,event)">附買回</a>，年費 0.20%，最低申購 1,000 美元。本則因來源頁面無法取得全文，僅依公開摘要撰寫，已承諾投入的穩定幣業者未揭露。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">依公開資訊推論，新意在於把基金的持有範圍直接對準美國《GENIUS 法案》的合格準備資產，該法將於 2027 年 1 月 18 日生效。發行穩定幣的公司可用美元或 USDC 申購，不過持有內容是否合規，仍要由發行公司自行確認。同類產品已有多家大型業者推出，VanEck 屬於後進者。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>穩定幣越多，背後要買的短期公債就越多，管理這筆錢會成為資產管理與保管銀行的新生意。本行若有投信或保管業務，可先研究國內專法草案對準備資產的規定，看能否設計相應的保管或基金服務。費率已經壓得很低，靠的是規模，應先評估目標客戶有幾家，再決定要不要投入。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C3')">現金管理與法人支付</a><span class="src">CoinDesk・2026-12-22</span></div>
+</article><article class="card" id="tchain-n-1223-circle-C5">
+<div class="chead"><a href="https://www.theblock.co/news/business/2026-12-22-circle-backs-variational-with-300-million-as-omni-moves-to-arc-456579" target="_blank" rel="noopener" class="ctitle" data-nid="n-1223-circle" onclick="mark(&#39;n-1223-circle&#39;)" title="開啟原文（The Block）">Circle 承諾投入 3 億美元，把鏈上衍生品平台 Omni 搬上自家區塊鏈</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>USDC 發行商 <a href="#" class="term org" data-t="Circle" data-g="美元穩定幣USDC的發行商，主要業務為儲備管理與穩定幣基礎設施。" data-u="https://www.circle.com" onclick="return pop(this,event)">Circle</a> <b>12 月 22 日</b>宣布，承諾投入 3 億美元與<a href="#" class="term" data-t="衍生品" data-g="價值取決於股票、匯率或商品等標的的合約，例如期貨與永續合約，常帶有槓桿。" onclick="return pop(this,event)">衍生品</a>平台 Variational 合作，其中 1 億美元用於參與 B 輪投資。Variational 的交易平台 Omni 將移到 Circle 的區塊鏈 Arc，預計帶入逾 2 億美元的 USDC 存款與流動性，新帳戶未來幾週開始在上面結算。雙方也將共同開發機構交易平台，細節 2027 年公布。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">Omni 逾半交易量來自股票、商品與外匯，而不是加密貨幣，而且所有交易原本就以 USDC 結算。搬到 Arc 之後，保證金、撮合後的結算與底層帳本都在同一家公司的體系內。Circle 過去主要靠準備金利息賺錢，這次改為直接投資交易場景，讓 USDC 有固定的使用需求，不再只等別人採用。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>全天候、用穩定幣當保證金的股票與外匯交易，正在傳統交易所之外長大，受影響的先是外匯保證金與海外期貨業務。金融交易單位可觀察兩件事：機構版平台明年會不會找銀行當保管或造市夥伴，以及各國監理機關是否把它視為未註冊的交易所。在規則明朗前，本行較適合先研究保證金保管，而非直接參與交易。</p></div>
+<div class="foot"><span class="src">The Block・2026-12-22</span></div>
+</article></div></details></div></div><div class="disc">
+<div>本內容由 AI 彙整近 48 小時公開新聞，僅供研究參考，不代表本行立場。決策前請以原始報導覆核。</div><div class="demo">本封為改版測試版，版面與分類仍在調整，正式日報請以原有管道為準。</div></div></div>
+<div id="pop"><div class="ph"><span class="pt"></span>
+<button onclick="hide()" aria-label="關閉">×</button></div><div class="pb"></div>
+<div class="pf">AI 生成僅供參考 · 在知識庫查看 ›</div></div>
+<button id="top" onclick="window.scrollTo(0,0)">↑ 頁首</button>
+<script>var DATE="2026-12-23";
+
+function show(v,cb){document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('.tab').forEach(function(x){x.style.borderBottomColor=x.dataset.v===v?x.dataset.c:'transparent';
+ x.style.color=x.dataset.v===v?x.dataset.c:'#3D4652'});
+ var dd=document.getElementById('dd'),b=document.getElementById('ddbtn');
+ if(dd)dd.classList.remove('open');
+ if(b){var isT=v.indexOf('tech-')===0,k=isT?v.slice(5):'';
+  var lab=b.querySelector('.ddlabel'),tone=isT?(b.dataset['tone'+k]||'#3D4652'):'';
+  lab.textContent=isT?(b.dataset['name'+k]||'依科技創新'):'依科技創新';
+  b.style.borderBottomColor=isT?tone:'transparent';b.style.color=isT?tone:'#3D4652';}
+ hide();
+ requestAnimationFrame(function(){requestAnimationFrame(function(){cb?cb():window.scrollTo(0,0)})});}
+function gotech(k){show('tech-'+k);return false;}
+function ddtoggle(){document.getElementById('dd').classList.toggle('open');return false;}
+function openFold(code){var f=document.querySelector('#v-'+code[0]+' details[data-c="'+code+'"]');
+ if(f){document.querySelectorAll('#v-'+code[0]+' details').forEach(function(x){if(x!==f)x.open=false});f.open=true;}return f;}
+function jump(el){if(!el)return;var y=el.getBoundingClientRect().top+window.pageYOffset
+ -(document.querySelector('.nav').offsetHeight+10);window.scrollTo(0,y);}
+function go(dom,code){show(dom,function(){if(code){openFold(code);jump(document.getElementById('f-'+code));}
+ else{window.scrollTo(0,0);}});return false;}
+function goc(dom,code,cid){show(dom,function(){openFold(code);jump(document.getElementById(cid));});return false;}
+function pop(a,ev){ev.preventDefault();ev.stopPropagation();var p=document.getElementById('pop');
+ if(p.dataset.t===a.dataset.t&&p.style.display==='block'){hide();return false;}
+ p.dataset.t=a.dataset.t;p.querySelector('.pt').textContent=a.dataset.t;
+ var isOrg=a.classList.contains('org'),u=a.dataset.u||'';
+ p.querySelector('.pb').textContent=a.dataset.g||(isOrg?'（白名單尚無這家的簡介）':'（知識庫尚無此詞條）');
+ var f=p.querySelector('.pf');
+ if(isOrg){f.textContent='';if(u){var L=document.createElement('a');L.href=u;L.target='_blank';
+   L.rel='noopener noreferrer';L.textContent='官方網站 ›';L.style.color='#A9B6C6';f.appendChild(L);}
+  else{f.textContent='白名單未登錄官網';}}
+ else{f.textContent='AI 生成僅供參考 · 在知識庫查看 ›';}
+ p.style.display='block';
+ var r=a.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+ var L=Math.max(16,Math.min(r.left+window.pageXOffset,document.body.clientWidth-w-16));
+ var T=r.bottom+window.pageYOffset+8;
+ if(r.bottom+h+30>window.innerHeight)T=r.top+window.pageYOffset-h-8;
+ p.style.left=L+'px';p.style.top=T+'px';return false;}
+function hide(){var p=document.getElementById('pop');p.style.display='none';p.dataset.t='';}
+document.addEventListener('click',function(ev){if(!ev.target.closest('#pop')&&!ev.target.closest('.term'))hide();
+ if(!ev.target.closest('#dd')){var d=document.getElementById('dd');if(d)d.classList.remove('open');}});
+window.addEventListener('scroll',function(){document.getElementById('top').style.display=
+ (window.pageYOffset>360&&!document.getElementById('v-home').classList.contains('on'))?'block':'none';});
+/* 已讀／看過狀態：存在瀏覽器本機，以當日日期為 key，換日自動重來。
+   包 try/catch——無痕視窗或封鎖網站資料時 localStorage 會丟例外，
+   不能讓它把整頁的其他功能一起弄壞。 */
+var RK='dr-read-'+DATE, SK='dr-seen-'+DATE;
+function ld(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+function sv(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function paint(){var r=ld(RK),s=ld(SK);
+ document.querySelectorAll('[data-nid]').forEach(function(x){x.classList.toggle('read',!!r[x.dataset.nid])});
+ document.querySelectorAll('[data-seen]').forEach(function(x){x.classList.toggle('seen',!!s[x.dataset.seen])});}
+function mark(id){var r=ld(RK);r[id]=1;sv(RK,r);paint();return true;}
+document.addEventListener('toggle',function(ev){
+ var d=ev.target;if(!d||d.tagName!=='DETAILS'||!d.open||!d.dataset.seen)return;
+ var s=ld(SK);s[d.dataset.seen]=1;sv(SK,s);paint();},true);
+paint();
+/* 從 EDM 點進來的深層連結。領域頁預設 display:none，瀏覽器不會捲到看不見的錨點，
+   所以純 #錨點 一定只停在首頁——必須自己切頁、展開折疊，再捲過去。
+   認三種：#c-<新聞 id>-<子業務碼>（某一則）、#f-<子業務碼>（某子業務）、
+   #v-<領域碼>（整個領域）。子業務碼的第一個字母就是領域碼，不必另外帶。 */
+function fromhash(){var h=(location.hash||'').replace(/^#/,''),m;if(!h)return;
+ if(m=h.match(/^v-(.+)$/)){show(m[1]);return;}
+ if(m=h.match(/^f-([A-Z]\d+)$/)){go(m[1].charAt(0),m[1]);return;}
+ if(m=h.match(/-([A-Z]\d+)$/)){goc(m[1].charAt(0),m[1],h);return;}}
+window.addEventListener('hashchange',fromhash);
+fromhash();
+</script></body></html>
