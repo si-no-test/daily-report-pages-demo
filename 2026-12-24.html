@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金融趨勢洞察日報 2026-12-24</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;color:#1A1F26;background:#fff}
+a{color:#1F4F8A}
+.nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #E3E7EC;
+ display:flex;align-items:stretch;gap:40px;padding:0 40px}
+/* 頁首左側（使用者 2026-12-05 回饋「真的很擠」後重排）：
+   擠的原因是第二行塞了日期和副標兩個東西，而副標「每日金融科技與 AI 趨勢深度分析」
+   是一句泛用標語，讀者看第二天就不需要了。拿掉它，第二行只剩日期，
+   行距與上下留白才有空間放大。副標保留在 EDM 頁首——那裡是整封信的封面、
+   有整個版面的寬度，不會擠。 */
+.brand{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:13px 0;
+ flex-shrink:0}
+.brand b{font-size:21px;color:#2B3A4A;letter-spacing:1.5px;line-height:1.15}
+.brand span{font-size:13px;color:#5A6472;font-weight:700;letter-spacing:.3px;line-height:1}
+.tabs{display:flex;align-items:stretch;flex:1;min-width:0}
+.tab{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
+ margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
+ display:flex;align-items:center;white-space:nowrap}
+.tab:hover{border-bottom-color:#C9D0D8}
+.sep{width:1px;background:#E3E7EC;margin:18px 8px;flex-shrink:0}
+.dd{position:relative;flex-shrink:0;display:flex}
+.ddbtn{font-family:inherit;cursor:pointer;border:0;background:transparent;height:60px;padding:0 16px;
+ margin-bottom:-1px;border-bottom:3px solid transparent;color:#3D4652;font-size:15px;font-weight:700;
+ display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ddbtn:hover{border-bottom-color:#C9D0D8}
+.ddbtn .cv{font-size:11px;display:inline-block;transition:transform .15s}
+.dd.open .ddbtn .cv{transform:rotate(180deg)}
+.ddmenu{display:none;position:absolute;top:100%;left:0;width:300px;background:#fff;
+ border:1px solid #D5DAE0;border-top:0;box-shadow:0 14px 32px rgba(26,31,38,.14);z-index:40}
+.dd.open .ddmenu{display:flex;flex-direction:column}
+.ddmenu a{display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;
+ padding:0 18px;border-top:1px solid #EEF1F4;border-bottom:3px solid transparent;
+ color:#3D4652;text-decoration:none;font-size:15px;font-weight:700}
+.ddmenu a:hover{border-bottom-color:#C9D0D8;background:#FAFBFC}
+.ddmenu a i{font-size:13px;font-weight:400;color:#5A6472;font-style:normal}
+.fdom{font-size:13px;font-weight:400;opacity:.85}
+.kb{display:flex;align-items:center}
+.kb a{flex-shrink:0;border:1px solid #2B3A4A;background:#fff;color:#2B3A4A;padding:8px 14px;
+ font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.kb a:hover{background:#2B3A4A;color:#fff}
+.pane{max-width:1040px;margin:0 auto;padding:28px 48px 160px}
+.view{display:none}.view.on{display:block}
+.ohead{display:flex;align-items:baseline;gap:12px;padding-bottom:12px}
+.oh1{font-size:20px;font-weight:700}.oh2{font-size:13px;color:#5A6472}
+.blist{list-style:none;margin:0 0 26px;padding:0;background:#fff;border:1px solid #E3E7EC}
+.brow{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;font-size:16px;font-weight:700;
+ line-height:1.6;border-top:1px solid #EEF1F4}
+.blist .brow:first-child{border-top:0}
+.brow.bs{background:#E7EBEF;border-left:4px solid #434C59;padding-left:12px}
+.bbadge{width:22px;height:22px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:13px;font-weight:700;margin-top:1px;cursor:default}
+.btext{flex:1;min-width:0}
+/* 今日重點的延續敘述。EDM 那側是 16px / 1.6 / #3C4654 / 上方 6px，這裡照抄；
+   block 是為了讓它自己換行，不要接在粗體概要的尾巴後面。 */
+.btake{display:block;font-size:16px;font-weight:400;line-height:1.6;color:#3C4654;padding-top:6px}
+.blink{color:#1A1F26;text-decoration:underline;text-decoration-color:#9DB4D3;text-underline-offset:4px}
+.blink:hover{color:#1F4F8A;text-decoration-color:currentColor}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#5A6472;
+ padding:2px 0 12px}
+.legend b{font-size:14px;color:#1A1F26;font-weight:700}
+.lnote{color:#1A1F26;background:#F2F5F8;border:1px solid #E3E7EC;padding:2px 8px;margin-right:2px}
+.legend i{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:5px;font-style:normal}
+.mblock{margin-bottom:16px;border:1px solid #E3E7EC;background:#fff}
+.mbar{color:#fff;padding:8px 14px 8px 16px;display:flex;justify-content:space-between;align-items:center}
+.mbar span{font-size:17px;font-weight:700}
+.mbar a{color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.mgrid{display:grid;grid-template-columns:minmax(160px,230px) repeat(3,minmax(0,1fr));column-gap:2px}
+.mcorner{border-bottom:2px solid}
+.mhead{border-top:3px solid;border-bottom:2px solid;font-size:14px;font-weight:700;text-align:center;
+ padding:6px 4px}
+.mrow{min-height:34px;display:flex;align-items:center;gap:8px;padding:0 8px 0 12px;
+ border-top:1px solid #E3E7EC;font-size:14px;font-weight:700}
+.mrow.moff{color:#5A6472;font-weight:400}
+.mbadge{width:20px;height:20px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:12px;font-weight:700}
+.cell{min-height:34px;border-top:2px solid #fff;display:flex;align-items:center;justify-content:center;
+ text-decoration:none}
+.cell.off{border-top:1px solid #E3E7EC;background:#fff}
+.pill{background:#fff;border:1px solid;border-bottom-width:2px;border-radius:12px;padding:1px 14px;
+ font-size:13px;font-weight:700;white-space:nowrap}
+.note{font-size:12px;color:#5A6472;line-height:1.7}
+.phead{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding-bottom:10px}
+.ptitle{font-size:30px;font-weight:700;line-height:1.3}
+.plead{font-size:15px;color:#5A6472}
+.folds{display:flex;flex-direction:column;gap:8px}
+.fold{border:1px solid #D5DAE0;background:#fff}
+.fold.empty{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#F7F8FA;
+ color:#5A6472;border-color:#EEF1F4}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold[open]>summary{background:var(--dm);color:#fff}
+.fold[open]>summary .fbadge{background:#fff!important;color:var(--dm)}
+.fold[open]>summary .fchev{transform:rotate(180deg)}
+.fbadge{width:32px;height:32px;flex-shrink:0;color:#fff;display:inline-flex;align-items:center;
+ justify-content:center;font-size:16px;font-weight:700}
+.fname{flex:1;min-width:0;font-size:17px;font-weight:700}
+.fnone{font-size:13px}
+.fbs{display:flex;gap:4px}
+.fb{background:#F1F3F6;font-size:11px;font-weight:700;padding:1px 6px}
+.fold[open] .fb{background:rgba(255,255,255,.18);color:#fff!important}
+.fcnt{font-size:14px;font-weight:700;white-space:nowrap}
+/* 展開過的子業務：底色換成該領域的淡色＋一個「看過」小標。
+   刻意不用灰色——灰色已經是「今日無新消息」的語言，兩者混用會讀不出差別。
+   仍保留深色文字與彩色徽章，所以一眼仍看得出這一格「有新聞」。 */
+.fold.seen:not([open])>summary{background:var(--dt)}
+.fold.seen:not([open])>summary .fname{color:var(--dm)}
+.fseen{font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;white-space:nowrap;
+ background:#fff;border:1px solid var(--dm);color:var(--dm);display:none}
+.fold.seen:not([open])>summary .fseen{display:inline-block}
+.fchev{font-size:10px;display:inline-block}
+.fbody{background:#F3F5F8;border-top:1px solid #D5DAE0;padding:16px;display:flex;
+ flex-direction:column;gap:14px}
+.card{background:#fff;border:1px solid #DCE1E7;box-shadow:0 1px 2px rgba(26,31,38,.05);
+ padding:24px 28px;display:flex;flex-direction:column;gap:18px;overflow-wrap:anywhere}
+.chead{display:flex;justify-content:flex-start;align-items:flex-start;gap:10px}
+.star{color:#B8860B;font-size:16px;flex-shrink:0;line-height:1.6}
+.ctitle{font-size:21px;font-weight:700;line-height:1.5;flex:1;color:#1A1F26;text-decoration:none}
+.ctitle:hover{color:#1F4F8A;text-decoration:underline;text-decoration-color:#9DB4D3;
+ text-underline-offset:5px}
+/* 已讀：標題與概要同步反灰。灰度刻意比「今日無新消息」的灰深一階，
+   避免「看過的新聞」和「沒有新聞」在視覺上被誤認為同一件事。 */
+.ctitle.read{color:#7A838E}
+.blink.read{color:#8A929C;text-decoration-color:#C8CED6}
+.blink.read:hover{color:#1F4F8A}
+.pos{flex-shrink:0;font-size:12px;color:#5A6472;padding-top:6px;white-space:nowrap}
+.sec{display:flex;flex-direction:column;gap:6px}
+.slab{font-size:16px;font-weight:700}
+.card p{margin:0;font-size:16px;line-height:1.85}
+.card p.dim,.dim{color:#3D4652}
+.imp{border:1px solid;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.implab{font-size:16px;font-weight:700}
+.imp p{line-height:1.9}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.tag{border:1px solid;padding:3px 10px;font-weight:700;text-decoration:none}
+.src{color:#5A6472;margin-left:auto}
+.tline{margin:10px 0 2px;padding:9px 12px 8px;background:#F4F6F8;border-left:3px solid #8A94A3;
+ border-radius:0 4px 4px 0}
+.thead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:5px}
+.tname{font-size:13px;font-weight:700;color:#3C4654;letter-spacing:.04em}
+.tnum{font-size:12px;color:#7A8595}
+.tprev{margin:0;padding:0;list-style:none}
+.tprev li{font-size:13px;line-height:1.7;color:#5A6472}
+.tdate{display:inline-block;min-width:44px;color:#8A94A3;font-variant-numeric:tabular-nums}
+.term{color:inherit;text-decoration:underline;text-decoration-style:dotted;
+ text-decoration-color:#8A939E;text-underline-offset:4px;cursor:help}
+.term:hover{text-decoration-style:solid;text-decoration-color:#1A1F26}
+#pop{position:absolute;display:none;width:min(460px,calc(100% - 32px));background:#1E3550;color:#fff;
+ border-radius:12px;box-shadow:0 16px 40px rgba(26,31,38,.35);padding:18px 20px 14px;z-index:50}
+#pop .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ font-size:17px;font-weight:700}
+#pop .pb{font-size:16px;line-height:1.85;padding:10px 0 14px}
+#pop .pf{border-top:1px solid rgba(255,255,255,.18);padding-top:10px;font-size:13px;color:#A9B6C6}
+#pop button{cursor:pointer;border:0;background:transparent;color:#C9D3DF;font-size:18px}
+#top{position:fixed;right:32px;bottom:28px;cursor:pointer;border:1px solid #D5DAE0;background:#fff;
+ color:#1A1F26;padding:10px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(26,31,38,.12);
+ display:none;z-index:40}
+.disc{margin-top:40px;border-top:1px solid #ddd;padding-top:14px;font-size:12px;color:#5A6472;
+ line-height:1.7;text-align:center}
+.disc .c1{font-size:11.5px;color:#5d6d7e}
+.disc .c2{font-size:12px;font-weight:700;color:#34495e;margin:3px 0 10px}
+.disc .demo{margin-top:6px;color:#8A7A52}
+/* 手機版（2026-12-05 修）：原本整列 nav 橫向捲動，但 .tabs 的內容會溢出自己的
+   格子，結果「日報知識庫」按鈕直接疊在分頁標籤上面。改成上下兩段——
+   標題與日期一段、分頁標籤自己一段（可橫捲），知識庫鈕絕對定位到右上角。 */
+@media(max-width:720px){
+ .nav{padding:0 16px;gap:0;flex-direction:column;align-items:stretch;overflow:visible}
+ .brand{padding:12px 0 8px}.brand b{font-size:19px;letter-spacing:1px}.brand span{font-size:12px}
+ .tabs{flex:none;overflow-x:auto;border-top:1px solid #E3E7EC}
+ .tab,.ddbtn{height:46px;padding:0 12px;font-size:14px}
+ .sep{margin:12px 6px}
+ .kb{position:absolute;top:12px;right:16px}
+ .kb a{padding:6px 10px;font-size:12px}
+ .pane{padding:20px 16px 140px}
+ .mgrid{grid-template-columns:minmax(110px,1fr) repeat(3,minmax(0,1fr))}.mhead{font-size:11px}
+ .mrow{font-size:12px;padding-left:8px}.ptitle{font-size:24px}.card{padding:18px}}
+</style></head><body>
+<div class="nav"><div class="brand"><b>金融趨勢洞察日報</b>
+<span>2026 年 12 月 24 日（四）</span></div>
+<div class="tabs"><button class="tab" data-v="home" data-c="#2F6FB0" onclick="show(&#39;home&#39;)" style="border-bottom-color:#2F6FB0;color:#2F6FB0">總覽</button><button class="tab" data-v="C" data-c="#127A72" onclick="show(&#39;C&#39;)">法人金融</button><button class="tab" data-v="R" data-c="#172B4D" onclick="show(&#39;R&#39;)">個人金融</button><button class="tab" data-v="G" data-c="#6E4300" onclick="show(&#39;G&#39;)">法遵、資訊與風險</button><div class="sep"></div><div class="dd" id="dd"><button class="ddbtn" id="ddbtn" data-namenew="金融創新與新科技" data-tonenew="#4E4A7A" data-nameai="AI 應用與治理" data-toneai="#7A3F55" data-namechain="穩定幣與區塊鏈" data-tonechain="#3F5E4E" onclick="return ddtoggle()" aria-haspopup="true"><span class="ddlabel">依科技創新</span><span class="cv">▼</span></button><div class="ddmenu"><a href="#" onclick="return gotech(&#39;new&#39;)">金融創新與新科技<i>5 則</i></a><a href="#" onclick="return gotech(&#39;ai&#39;)">AI 應用與治理<i>2 則</i></a><a href="#" onclick="return gotech(&#39;chain&#39;)">穩定幣與區塊鏈<i>5 則</i></a></div></div></div>
+<div class="kb"><a href="./glossary.html">日報知識庫 ›</a></div></div>
+<div class="pane"><div class="view on" id="v-home"><div class="ohead"><span class="oh1">今日趨勢概要</span><span class="oh2">今天 12 則新聞，前 3 則為今日重點</span></div><ul class="blist"><li class="brow bs"><span class="bbadge" style="background:#172B4D" title="財富管理與保險">財</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-insur" onclick="mark('n-1224-insur');return goc('R','R5','c-n-1224-insur-R5')">國泰人壽召集 30 多家保險業者共同訓練保險大語言模型，納入商品條款與評議決定書，預計 2027 年第四季交付初版</a><span class="btake">金融業的 AI 底座正走向同業分攤、共用一套，日後比的不是誰有模型，而是誰能把自家資料和流程接得又快又穩。</span></span></li><li class="brow bs"><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-mg" onclick="mark('n-1224-mg');return goc('G','G4','c-n-1224-mg-G4')">MoneyGram 因客服台重設多因子驗證時把關不嚴，2024 年遭駭客假冒員工入侵、個資外流，紐約州金融服務署罰 500 萬美元</a><span class="btake">駭客改從客服台下手，再強的登入機制也擋不住一通假冒電話，銀行要把密碼重設與委外客服當成大門來守。</span></span></li><li class="brow bs"><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-house" onclick="mark('n-1224-house');return goc('G','G4','c-n-1224-house-G4')">美國眾議院跨黨派領袖致函 48 個銀行與加密產業組織，要求立即改用後量子密碼，稱這是經濟與國安上「不容失敗的任務」</a><span class="btake">換加密技術已從資安部門的長期計畫變成政治壓力，銀行很快會被往來機構與監理單位追問時程，得先有答案。</span></span></li><li class="brow"><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-paris" onclick="mark('n-1224-paris');return goc('C','C5','c-n-1224-paris-C5')">法國工作小組提出 17 項建議，要讓巴黎在 2030 年前成為代幣化股票重鎮</a></span></li><li class="brow"><span class="bbadge" style="background:#127A72" title="資本市場與投銀">投</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-nomura" onclick="mark('n-1224-nomura');return goc('C','C5','c-n-1224-nomura-C5')">野村旗下加密資產公司 Laser Digital 虧損後交易近停擺，考慮出售</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="存款帳戶">存</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-ecb" onclick="mark('n-1224-ecb');return goc('R','R1','c-n-1224-ecb-R1')">ECB 幕僚報告主張代幣化存款就是存款，部分歐盟監理機關卻視為穩定幣</a></span></li><li class="brow"><span class="bbadge" style="background:#172B4D" title="個人數位通路與開放銀行">數</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-cgd" onclick="mark('n-1224-cgd');return goc('R','R6','c-n-1224-cgd-R6')">葡萄牙儲蓄總行遭網攻，主動關閉網路銀行與 App，260 萬人連日無法用</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="法遵與監理">遵</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-occ" onclick="mark('n-1224-occ');return goc('G','G1','c-n-1224-occ-G1')">OCC 考慮放寬穩定幣發行商的備援金門檻，申請人可先請求個案調整</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="防詐與洗錢防制">詐</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-fincen" onclick="mark('n-1224-fincen');return goc('G','G2','c-n-1224-fincen-G2')">FinCEN 敲定吹哨獎金規則，銀行法遵人員通報洗錢，最高可分罰款三成</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="防詐與洗錢防制">詐</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-trm" onclick="mark('n-1224-trm');return goc('G','G2','c-n-1224-trm-G2')">TRM Labs 統計，受制裁對象今年收 599 億美元加密資產，近九成是穩定幣</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="資通安全與韌性">安</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-hkma" onclick="mark('n-1224-hkma');return goc('G','G4','c-n-1224-hkma-G4')">香港金管局成立量子金融專家組，遷移工具包也開放保險與券商免費使用</a></span></li><li class="brow"><span class="bbadge" style="background:#6E4300" title="資訊科技與基礎設施">科</span><span class="btext"><a href="#" class="blink" data-nid="n-1224-preql" onclick="mark('n-1224-preql');return goc('G','G5','c-n-1224-preql-G5')">Cross River 銀行與 Preql 合作，讓員工和 AI 代理用同一套數據定義</a></span></li></ul><div class="ohead"><span class="oh1">今日趨勢主題落點</span><span class="oh2">查看您關心主題今日相關消息</span></div><div class="legend"><span class="lnote">同一則可能跨多類，則數會重複</span><span><i style="border:1px solid #E3E7EC"></i>無</span><span><i style="background:#BCCDEA"></i>1 則</span><span><i style="background:#6F8DC4"></i>2 則</span><span><i style="background:#172B4D"></i>3 則以上</span></div><section class="mblock">
+<div class="mbar" style="background:#127A72"><span>法人金融</span>
+<a href="#" onclick="return go('C','')">看全部 3 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#E9F5F3;border-bottom-color:#127A72"></div>
+<div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#4E4A7A;border-bottom-color:#127A72">金融創新與新科技</div><div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#7A3F55;border-bottom-color:#127A72">AI 應用與治理</div><div class="mhead" style="background:#E9F5F3;color:#127A72;border-top-color:#3F5E4E;border-bottom-color:#127A72">穩定幣與區塊鏈</div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">授</span>企業授信與中小企融資</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">貿</span>貿易暨供應鏈金融</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">現</span>現金管理與法人支付</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#127A72">跨</span>跨境清算與通匯</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#B5DDD7" onclick="return go('C','C4')"><span class="pill" style="color:#127A72;border-color:#127A72">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#127A72">投</span>資本市場與投銀</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#5BAEA4" onclick="return go('C','C5')"><span class="pill" style="color:#127A72;border-color:#127A72">2 則 ›</span></a><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">通</span>法人數位通路與 API</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section><section class="mblock">
+<div class="mbar" style="background:#172B4D"><span>個人金融</span>
+<a href="#" onclick="return go('R','')">看全部 3 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#EEF2F9;border-bottom-color:#172B4D"></div>
+<div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#4E4A7A;border-bottom-color:#172B4D">金融創新與新科技</div><div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#7A3F55;border-bottom-color:#172B4D">AI 應用與治理</div><div class="mhead" style="background:#EEF2F9;color:#172B4D;border-top-color:#3F5E4E;border-bottom-color:#172B4D">穩定幣與區塊鏈</div><div class="mrow"><span class="mbadge" style="background:#172B4D">存</span>存款帳戶</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R1')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">貸</span>個人貸款與消費金融</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">卡</span>信用卡與簽帳</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">付</span>個人支付與電子錢包</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">財</span>財富管理與保險</div><div class="cell off"></div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R5')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#172B4D">數</span>個人數位通路與開放銀行</div><a href="#" class="cell" style="background:#BCCDEA" onclick="return go('R','R6')"><span class="pill" style="color:#172B4D;border-color:#172B4D">1 則 ›</span></a><div class="cell off"></div><div class="cell off"></div></div></section><section class="mblock">
+<div class="mbar" style="background:#6E4300"><span>法遵、資訊與風險</span>
+<a href="#" onclick="return go('G','')">看全部 9 則 ›</a></div>
+<div class="mgrid">
+<div class="mcorner" style="background:#F8F1E7;border-bottom-color:#6E4300"></div>
+<div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#4E4A7A;border-bottom-color:#6E4300">金融創新與新科技</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#7A3F55;border-bottom-color:#6E4300">AI 應用與治理</div><div class="mhead" style="background:#F8F1E7;color:#6E4300;border-top-color:#3F5E4E;border-bottom-color:#6E4300">穩定幣與區塊鏈</div><div class="mrow"><span class="mbadge" style="background:#6E4300">遵</span>法遵與監理</div><div class="cell off"></div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G1')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">詐</span>防詐與洗錢防制</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G2')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G2')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="mrow"><span class="mbadge" style="background:#6E4300">治</span>風險與模型治理</div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><a href="#" class="cell" style="background:#C48C47" onclick="return go('G','G3')"><span class="pill" style="color:#6E4300;border-color:#6E4300">2 則 ›</span></a><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">安</span>資通安全與韌性</div><a href="#" class="cell" style="background:#6E4300" onclick="return go('G','G4')"><span class="pill" style="color:#6E4300;border-color:#FFFFFF">4 則 ›</span></a><div class="cell off"></div><div class="cell off"></div><div class="mrow"><span class="mbadge" style="background:#6E4300">科</span>資訊科技與基礎設施</div><div class="cell off"></div><a href="#" class="cell" style="background:#E8CDA8" onclick="return go('G','G5')"><span class="pill" style="color:#6E4300;border-color:#6E4300">1 則 ›</span></a><div class="cell off"></div><div class="mrow moff"><span class="mbadge" style="background:#C9D0D8">同</span>同業與科技業動向</div><div class="cell off"></div><div class="cell off"></div><div class="cell off"></div></div></section></div><div class="view" id="v-C"><div class="phead"><span class="ptitle" style="color:#127A72">法人金融</span><span class="plead">今天 3 則新聞，分布在 2 個子業務</span></div><div class="folds"><div class="fold empty" id="f-C1"><span class="fbadge" style="background:#D5DAE0">授</span><span class="fname">企業授信與中小企融資</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-C2"><span class="fbadge" style="background:#D5DAE0">貿</span><span class="fname">貿易暨供應鏈金融</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-C3"><span class="fbadge" style="background:#D5DAE0">現</span><span class="fname">現金管理與法人支付</span><span class="fnone">今日無新消息</span></div><details class="fold" id="f-C4" data-c="C4"
+ data-seen="C4" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">跨</span>
+<span class="fname">跨境清算與通匯</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-ecb-C4">
+<div class="chead"><a href="https://www.ledgerinsights.com/ecb-paper-argues-tokenized-deposits-are-deposits-but-some-eu-supervisors-are-not-so-sure/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-ecb" onclick="mark(&#39;n-1224-ecb&#39;)" title="開啟原文（Ledger Insights）">ECB 幕僚報告主張代幣化存款仍是存款，部分歐盟監理機關有異議</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="歐洲央行（ECB）" data-g="歐元區的中央銀行，負責歐元區貨幣政策並推動數位歐元計畫。" data-u="https://www.ecb.europa.eu" onclick="return pop(this,event)">歐洲央行（ECB）</a>一份幕僚報告指出，部分歐盟監理機關傾向把<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以代幣形式記在區塊鏈上，仍是該銀行的負債，可在核准的成員間移轉。" onclick="return pop(this,event)">代幣化存款</a>歸為穩定幣，也就是<a href="#" class="term" data-t="電子貨幣代幣" data-g="歐盟加密資產法規中，價值錨定單一法定貨幣的代幣，即一般所稱的穩定幣，簡稱 EMT。" onclick="return pop(this,event)">電子貨幣代幣</a>，尤其是付款對象不限於自家客戶的時候。作者反對這種看法，認為差別在於法律契約，不在於用什麼技術記帳，存款不論是傳統或代幣形式都是存款。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">分類不同，待遇就不同：存款有存款保險、可以付利息，電子貨幣代幣兩者都沒有。歐盟的界線特別模糊，因為它容許銀行發行穩定幣而不必把準備資產分開存放，美國與英國則要求隔離。實務上法國興業銀行與多家銀行合組的 Qivalis 選擇另設公司發行，Banking Circle 與 Oddo 的歐元穩定幣則沒有隔離準備。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「跨境清算與通匯」的長期影響</div>
+<p>真正卡住的是跨行使用。只在本行內轉帳沒有爭議，一旦能付到別家銀行，性質就會被質疑。清算單位可考慮的設計是：客戶端各自保有存款，銀行之間另用央行貨幣或既有通道結清，避免代幣直接流到他行客戶手上。評估加入國外網路前，先請對方提供當地主管機關的書面認定。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R1')">存款帳戶</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">Ledger Insights・2026-12-23</span></div>
+</article></div></details><details class="fold" id="f-C5" data-c="C5"
+ data-seen="C5" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">投</span>
+<span class="fname">資本市場與投銀</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-paris-C5">
+<div class="chead"><a href="https://cointelegraph.com/news/paris-tokenized-stock-hub-2030-working-group" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-paris" onclick="mark(&#39;n-1224-paris&#39;)" title="開啟原文（Cointelegraph）">法國官方發起的工作小組提 17 項建議，盼巴黎 2030 年成代幣化股票重鎮</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>法國<a href="#" class="term org" data-t="財政部" data-g="台灣財政主管機關。" data-u="https://www.mof.gov.tw" onclick="return pop(this,event)">財政部</a>、央行與金融市場管理局今年 3 月發起的創新與代幣化策略小組，<b>12 月 22 日</b>公布 17 項建議，希望巴黎在 2030 年前成為<a href="#" class="term" data-t="代幣化股票" data-g="以區塊鏈上的代幣代表公司股份，可能是直接在鏈上發行，也可能由既有股份轉換而來。" onclick="return pop(this,event)">代幣化股票</a>中心，讓企業能直接在鏈上發行股份，或把既有股份代幣化。報告估計，在高度採用的情境下，2035 年美國市場達 21.9 兆美元，歐洲只有 2.3 兆美元。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">小組不是只談股票，而是把整條交易流程一起補齊：要求歐盟把試行制度改為永久並提高上限，各國統一承認代幣化證券，股東可在鏈上行使權利；付款端則建議歐洲銀行建立代幣化存款的跨行清算，用數位央行貨幣結清。附買回交易被列為巴黎與歐洲夥伴的共同專案。這些建議不代表三個官方機構的立場。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>對保管與承銷業務，值得借鏡的是推動順序：先選金額大、參與者少的短期資金交易，再談散戶買賣的股票。金融市場單位可盤點本行哪些擔保品調度最花人工，評估是否適合先做小型測試。另外要留意歐盟是否真的放寬上限，若成案，持有歐洲證券的客戶會開始詢問能不能代管這類資產。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">Cointelegraph・2026-12-23</span></div>
+</article><article class="card" id="c-n-1224-nomura-C5">
+<div class="chead"><a href="https://www.crowdfundinsider.com/2026/12/331957-nomura-holdings-curbs-laser-digital-crypto-trading-activity-after-losses-weighs-sale-as-dubai-staff-hit-padel-courts/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-nomura" onclick="mark(&#39;n-1224-nomura&#39;)" title="開啟原文（Crowdfund Insider）">野村旗下加密資產公司交易大致停擺，虧損後考慮出售 Laser Digital</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>據 <a href="#" class="term org" data-t="Bloomberg" data-g="全球金融資訊與數據服務商，提供終端機、新聞與資料服務。" data-u="https://www.bloomberg.com" onclick="return pop(this,event)">Bloomberg</a> 引述知情人士，野村控股讓旗下加密資產子公司 Laser Digital 的多數交易維持暫停，並檢討去留。該公司 2025 年第四季出現大額交易虧損，野村歐洲業務當季稅前虧損 106 億日圓，並從此連虧四季。11 月傳出野村接觸買家，Marex 為評估者之一，尚無定案。野村不評論日常營運。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">矛盾之處在於，執照拿到了，生意卻停了：Laser Digital 今年 5 月取得美國國家信託銀行的初步有條件核准，8 月又拿到日本 2022 年以來第一張新的交易所登記。也就是說，合規門檻不是問題，問題是自營交易的虧損波動超出母公司能接受的範圍。基金管理、創投與研究仍在運作，執照反而成為出售時的籌碼。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>銀行評估加密業務時，應把「賺手續費」和「自己押注行情」分開決定。保管、代理買賣的收入較小，但波動可控；自營部位則可能一季就吃掉其他部門的獲利。金融市場單位可先設好損失上限與退場條件，再談申請執照。若這筆出售成交，價格會是一個參考：市場願意為合規執照付多少錢。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">Crowdfund Insider・2026-12-23</span></div>
+</article></div></details><div class="fold empty" id="f-C6"><span class="fbadge" style="background:#D5DAE0">通</span><span class="fname">法人數位通路與 API</span><span class="fnone">今日無新消息</span></div></div></div><div class="view" id="v-R"><div class="phead"><span class="ptitle" style="color:#172B4D">個人金融</span><span class="plead">今天 3 則新聞，分布在 3 個子業務</span></div><div class="folds"><details class="fold" id="f-R1" data-c="R1"
+ data-seen="R1" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">存</span>
+<span class="fname">存款帳戶</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-ecb-R1">
+<div class="chead"><a href="https://www.ledgerinsights.com/ecb-paper-argues-tokenized-deposits-are-deposits-but-some-eu-supervisors-are-not-so-sure/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-ecb" onclick="mark(&#39;n-1224-ecb&#39;)" title="開啟原文（Ledger Insights）">ECB 幕僚報告主張代幣化存款仍是存款，部分歐盟監理機關有異議</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="歐洲央行（ECB）" data-g="歐元區的中央銀行，負責歐元區貨幣政策並推動數位歐元計畫。" data-u="https://www.ecb.europa.eu" onclick="return pop(this,event)">歐洲央行（ECB）</a>一份幕僚報告指出，部分歐盟監理機關傾向把<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以代幣形式記在區塊鏈上，仍是該銀行的負債，可在核准的成員間移轉。" onclick="return pop(this,event)">代幣化存款</a>歸為穩定幣，也就是<a href="#" class="term" data-t="電子貨幣代幣" data-g="歐盟加密資產法規中，價值錨定單一法定貨幣的代幣，即一般所稱的穩定幣，簡稱 EMT。" onclick="return pop(this,event)">電子貨幣代幣</a>，尤其是付款對象不限於自家客戶的時候。作者反對這種看法，認為差別在於法律契約，不在於用什麼技術記帳，存款不論是傳統或代幣形式都是存款。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">分類不同，待遇就不同：存款有存款保險、可以付利息，電子貨幣代幣兩者都沒有。歐盟的界線特別模糊，因為它容許銀行發行穩定幣而不必把準備資產分開存放，美國與英國則要求隔離。實務上法國興業銀行與多家銀行合組的 Qivalis 選擇另設公司發行，Banking Circle 與 Oddo 的歐元穩定幣則沒有隔離準備。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「存款帳戶」的長期影響</div>
+<p>若被認定不是存款，客戶拿到的就是一張沒有利息、也沒有保障的憑證，產品很難推。存款單位規劃新台幣試辦時，應先在契約裡寫清楚客戶的權利與一般帳戶相同，並向主管機關確認三件事：是否列入存保、能否計息、破產時的受償順序。這些答案會決定它是帳戶的升級版，還是另一種商品。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C4')">跨境清算與通匯</a><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">Ledger Insights・2026-12-23</span></div>
+</article></div></details><div class="fold empty" id="f-R2"><span class="fbadge" style="background:#D5DAE0">貸</span><span class="fname">個人貸款與消費金融</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-R3"><span class="fbadge" style="background:#D5DAE0">卡</span><span class="fname">信用卡與簽帳</span><span class="fnone">今日無新消息</span></div><div class="fold empty" id="f-R4"><span class="fbadge" style="background:#D5DAE0">付</span><span class="fname">個人支付與電子錢包</span><span class="fnone">今日無新消息</span></div><details class="fold" id="f-R5" data-c="R5"
+ data-seen="R5" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">財</span>
+<span class="fname">財富管理與保險</span><span class="fbs"><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-insur-R5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181629" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-insur" onclick="mark(&#39;n-1224-insur&#39;)" title="開啟原文（iThome）">國泰人壽召集逾 30 家業者共訓保險大語言模型，明年第四季交付初版</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>金融科技產業聯盟 <b>12 月 23 日</b>啟動保險大語言模型專案，由國泰人壽召集，壽險與產險公會、保發中心、評議中心及政大參與蒐集公開資料。專案為期一年，明年上半年盤點資料授權並訂出<a href="#" class="term" data-t="評測基準" data-g="一組固定的考題與評分方式，用來比較不同 AI 模型在特定領域的表現。" onclick="return pop(this,event)">評測基準</a>，第三季訓練與驗收，第四季交付初版。銀行版 4 月由中信金控召集 20 家機構啟動，預計明年第一季交成果。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">美國與日本多由大型業者自行訓練或找科技公司合作，台灣採同業共訓：先合力做出懂共通知識與法規的底層模型，各家再接上自己的資料。訓練材料含金融消費評議中心的評議決定書，目標是讓 AI 讀懂條款、減少爭議。數發部則規劃讓模型部署在境內資料中心，按用量計費，幫參與者回收投資。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「財富管理與保險」的長期影響</div>
+<p>銀行代銷保險的現場最先受影響：理專若能即時查到條款差異與過往爭議案例，說明會更完整，客戶事後喊「當初沒講清楚」的機會也會降低。通路單位可先整理目前最常被客訴的保單類型，等初版出來就拿這批題目測試，再決定要不要接進銷售輔助工具。在那之前，不宜讓 AI 直接回答客戶理賠問題。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">iThome・2026-12-23</span></div>
+</article></div></details><details class="fold" id="f-R6" data-c="R6"
+ data-seen="R6" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">數</span>
+<span class="fname">個人數位通路與開放銀行</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-cgd-R6">
+<div class="chead"><a href="https://www.ithome.com.tw/news/181626" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-cgd" onclick="mark(&#39;n-1224-cgd&#39;)" title="開啟原文（iThome）">葡萄牙儲蓄總行遭網攻，網路銀行與 App 停擺，260 萬名客戶受影響</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>葡萄牙國營的儲蓄總行（CGD）<b>12 月 20 日</b>偵測到網路攻擊，暫停官網、網路銀行與 App，分行臨櫃作業一度受限。官網在 21 日晚間恢復，22 日多數業務可在分行辦理，但數位通路仍未復原。銀行說客戶資產沒有受影響，也沒有資料外洩跡象；攻擊者身分與手法都未公布。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">停機是銀行自己的決定：先切斷線上服務，確認安全再逐項開回來。這家銀行 99% 的交易走數位通路，關掉後仍可用 ATM、卡片與 MB WAY 行動支付，日常付款沒有全斷。政府也把 21 日到期的稅款延後 3 天。民間資安團體則批評銀行太晚說明，認為客戶應得到的不只是一則聲明。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人數位通路與開放銀行」的長期影響</div>
+<p>客戶在意的是錢還拿不拿得到。數位通路單位應準備一份停機劇本：App 打不開時，哪些功能可以改去 ATM、超商或分行辦，第一則公告幾分鐘內要發、由誰核定。平常就把這張對照表放在官網以外的地方，例如社群與簡訊範本，否則官網一起掛掉時，連告知都做不到。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">iThome・2026-12-23</span></div>
+</article></div></details></div></div><div class="view" id="v-G"><div class="phead"><span class="ptitle" style="color:#6E4300">法遵、資訊與風險</span><span class="plead">今天 9 則新聞，分布在 5 個子業務</span></div><div class="folds"><details class="fold" id="f-G1" data-c="G1"
+ data-seen="G1" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">遵</span>
+<span class="fname">法遵與監理</span><span class="fbs"><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-occ-G1">
+<div class="chead"><a href="https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-67.html" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-occ" onclick="mark(&#39;n-1224-occ&#39;)" title="開啟原文（OCC Bulletin 2026-67）">OCC 考慮放寬穩定幣發行商須備足 12 個月費用的規定</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國貨幣監理署（OCC）" data-g="美國聯邦銀行監理機關，負責核准與監督全國性銀行與信託公司。" data-u="https://www.occ.gov" onclick="return pop(this,event)">美國貨幣監理署（OCC）</a><b>12 月 22 日</b>發布公告，表示正考慮修改穩定幣發行商的<a href="#" class="term" data-t="營運備援金" data-g="監理機關要求業者另外持有的高流動性資金，讓公司在業務突然中斷時仍能維持運作。" onclick="return pop(this,event)">營運備援金</a>規定。10 月定案的規則要求業者持有相當於 12 個月總費用的資金。業者反映計算方式不當，會讓部分商業模式無法生存。修法前，申請人可在申請文件中說明影響，請求個別調整。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">營運備援金和支撐幣值的準備金是兩筆錢，前者用來讓公司在業務突然中斷時還能運作。爭議在於用總費用計算：交易量大、支出高但風險不一定高的公司，要鎖住的錢也跟著變多。OCC 認為這不是改申報表格就能解決，應該回頭改規則本身。目前只是考慮階段，原規定仍然有效。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「法遵與監理」的長期影響</div>
+<p>國內穩定幣子法還在研擬，這是現成的教材：資本要求若只看費用規模，會讓規模大、作業重的業者負擔過高，太鬆又擋不住倒閉。法遵單位可用本行假想的發行計畫試算兩種算法各要壓多少資金，再透過公會提出具體數字的意見。與美國發行商往來的部門，也要重新確認對方的財務緩衝有沒有變薄。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">OCC Bulletin 2026-67・2026-12-22</span></div>
+</article></div></details><details class="fold" id="f-G2" data-c="G2"
+ data-seen="G2" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">詐</span>
+<span class="fname">防詐與洗錢防制</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#3F5E4E">區塊鏈</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-fincen-G2">
+<div class="chead"><a href="https://www.pymnts.com/legal/2026/fincen-opens-whistleblower-awards-to-compliance-staff/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-fincen" onclick="mark(&#39;n-1224-fincen&#39;)" title="開啟原文（PYMNTS）">FinCEN 吹哨獎金定案，銀行法遵與稽核人員等滿 120 天也可領</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國財政部" data-g="美國聯邦政府財政主管機關，負責金融監理政策、公債發行與經濟制裁執行。" data-u="https://home.treasury.gov" onclick="return pop(this,event)">美國財政部</a>金融犯罪執法網（FinCEN）<b>12 月 21 日</b>發布最終規則，建立洗錢與違反制裁案件的<a href="#" class="term" data-t="吹哨獎金" data-g="內部人士向主管機關舉報違法，案件成功執法後依罰款比例發給的獎金。" onclick="return pop(this,event)">吹哨獎金</a>程序。提供線索而使執法成功者，可分得政府收取罰款的 10% 至 30%，案件罰款原則上須超過 100 萬美元。負責稽核或法遵的員工，取得資訊後要等最多 120 天再通報才符合資格。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">發現問題本來就是法遵與稽核人員的職責，這次規則明確讓他們也能領獎，但加上等待期，給公司一段處理時間：先讓內部調查、改正並決定要不要主動申報，期限過了員工仍可對外通報。外聘的法遵與稽核顧問也適用。FinCEN 強調，這段期間只影響領獎資格，不是銀行完成調查的期限。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「防詐與洗錢防制」的長期影響</div>
+<p>在美有分行的銀行，內部通報若石沉大海，員工現在有很強的誘因往外送。洗錢防制主管應檢查：每件內部警示有沒有人回覆、多久結案、拖延時誰會收到提醒。建議把四個月當成內部處理的警戒線，在那之前留下完整的調查與改善紀錄。同時提醒主管，任何看起來像報復的調動都可能另生風險。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">PYMNTS・2026-12-24</span></div>
+</article><article class="card" id="c-n-1224-trm-G2">
+<div class="chead"><a href="https://www.theblock.co/news/regulation/2026-12-23-crypto-inflows-to-sanctioned-entities-fell-32-to-nearly-60-billion-in-2026-trm-labs-456655" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-trm" onclick="mark(&#39;n-1224-trm&#39;)" title="開啟原文（The Block）">TRM Labs：受制裁者今年收到近 600 億美元加密資產，九成是穩定幣</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>區塊鏈分析公司 TRM Labs <b>12 月 23 日</b>發布報告，受制裁對象今年收到 599 億美元加密資產，年減 32%，主因是俄羅斯盧布穩定幣 <a href="#" class="term" data-t="A7A5" data-g="與俄羅斯盧布掛鉤的穩定幣，因被用於規避制裁而遭多國列管。" onclick="return pop(this,event)">A7A5</a> 的交易下滑；排除後反而增加 3%，為 427 億美元。美、英、歐盟今年共對加密相關對象發出 73 項制裁，較去年 43 項增加七成。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">執法對象從單一交易所擴大到整個資金網路，但對方也變快了：HTX 遭英國制裁後，數小時內就開始更換錢包。報告還發現不同網路彼此重疊，俄羅斯 A7 與伊朗相關對象之間有逾 1.76 億美元往來。穩定幣雖然最常用，卻可被 Tether、Circle 等發行商凍結，因此流入比特幣與以太幣的金額增加。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「防詐與洗錢防制」的長期影響</div>
+<p>只比對名單上的錢包地址已經不夠，因為地址幾小時就換。洗錢防制單位若服務虛擬資產業者，應改問對方：多久更新一次風險地址、能不能追到前幾手的資金來源、發現問題後能否請發行商凍結。對一般匯款客戶，則可把突然與境外加密平台頻繁往來列為加強審查的條件，並定期抽查結果。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#3F5E4E;border-color:#D5DAE0" onclick="return gotech('chain')">穩定幣與區塊鏈</a><span class="src">The Block・2026-12-24</span></div>
+</article></div></details><details class="fold" id="f-G3" data-c="G3"
+ data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">3 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-insur-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181629" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-insur" onclick="mark(&#39;n-1224-insur&#39;)" title="開啟原文（iThome）">國泰人壽召集逾 30 家業者共訓保險大語言模型，明年第四季交付初版</a><span class="pos">第 1／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>金融科技產業聯盟 <b>12 月 23 日</b>啟動保險大語言模型專案，由國泰人壽召集，壽險與產險公會、保發中心、評議中心及政大參與蒐集公開資料。專案為期一年，明年上半年盤點資料授權並訂出<a href="#" class="term" data-t="評測基準" data-g="一組固定的考題與評分方式，用來比較不同 AI 模型在特定領域的表現。" onclick="return pop(this,event)">評測基準</a>，第三季訓練與驗收，第四季交付初版。銀行版 4 月由中信金控召集 20 家機構啟動，預計明年第一季交成果。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">美國與日本多由大型業者自行訓練或找科技公司合作，台灣採同業共訓：先合力做出懂共通知識與法規的底層模型，各家再接上自己的資料。訓練材料含金融消費評議中心的評議決定書，目標是讓 AI 讀懂條款、減少爭議。數發部則規劃讓模型部署在境內資料中心，按用量計費，幫參與者回收投資。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>多家共用一個底層模型，出錯時也會一起出錯。模型風險單位要先談好三件事：誰負責更新、答錯造成客訴由誰承擔、本行能不能拿到完整的測試結果。銀行版成果會更早出爐，建議現在就把內部驗收題庫準備好，並規定正式上線前須經人工抽查，不要只看聯盟公布的平均分數。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R5')">財富管理與保險</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">iThome・2026-12-23</span></div>
+</article><article class="card" id="c-n-1224-mg-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261223" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-mg" onclick="mark(&#39;n-1224-mg&#39;)" title="開啟原文（紐約州金融服務署（DFS）新聞稿）">MoneyGram 客服台遭冒名騙過多因子驗證，紐約州開罰 500 萬美元</a><span class="pos">第 2／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="紐約州金融服務署" data-g="紐約州的金融監理機關，監管州內銀行、保險與虛擬貨幣業者。" data-u="https://www.dfs.ny.gov" onclick="return pop(this,event)">紐約州金融服務署</a>（DFS）<b>12 月 23 日</b>公布與匯款業者 MoneyGram 的<a href="#" class="term" data-t="和解令" data-g="主管機關與業者達成的正式協議，載明缺失、罰款與改善事項，具有法律效力。" onclick="return pop(this,event)">和解令</a>，罰款 500 萬美元。2024 年 9 月，駭客假冒員工，說服 IT 客服台重設多個帳號的密碼與驗證設定，再取得管理權限，偷走社會安全號碼、證件影本與銀行帳號等資料。該公司稱已完成改善。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這次被攻破的不是驗證技術，而是「忘記密碼怎麼辦」的人工流程：客服台沒有照規定查核多項身分要素，就把員工的多因子驗證重設了。客服台由外部廠商代管，主管機關認定 MoneyGram 沒有落實自己訂的委外評估政策。罰的是事發前就存在的控管缺口，不只是外洩這個結果。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>委外合約常寫了資安條款，卻沒有人去驗。風險單位可挑出能碰到員工帳號的廠商，包括服務台、人資系統與維運商，逐家確認最近一次實地查核是什麼時候。查核紀錄要能拿給主管機關看，因為制度寫得漂亮但沒有執行，在檢查時反而會變成對自己不利的證據。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">紐約州金融服務署（DFS）新聞稿・2026-12-23</span></div>
+</article><article class="card" id="c-n-1224-preql-G3">
+<div class="chead"><a href="https://www.pymnts.com/news/banking/2026/cross-river-bank-teams-with-preql-to-advance-ai-initiatives/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-preql" onclick="mark(&#39;n-1224-preql&#39;)" title="開啟原文（PYMNTS）">Cross River 導入 Preql，統一員工與 AI 代理的指標算法</a><span class="pos">第 3／3 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國 Cross River 銀行 <b>12 月 23 日</b>宣布與 <a href="#" class="term" data-t="AI 代理" data-g="能依目標自行規劃步驟、呼叫工具並完成任務的 AI 程式，不只是回答問題。" onclick="return pop(this,event)">AI 代理</a>公司 Preql 合作，強化內部資訊平台 CRBi。員工可用 AI 查詢財務、風險、法遵與營運資料。Preql 會記錄各項指標怎麼定義、怎麼計算、資料如何跨系統連結，並隨業務變動提出更新建議，由業務人員審核後才生效。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">銀行導入 AI 常卡在同一個詞各部門算法不同，AI 給的答案就對不起來。這項合作先統一語意層，也就是一份機器讀得懂的指標說明書，每個數字都能連回原始資料，修改也留下稽核紀錄。該行內部助理 Claudia 的採用率已達 85% 至 90%，接著才讓代理處理交易監控、文件驗證等整段工作。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>當 AI 會主動建議修改指標時，要防的是定義被悄悄改掉，報表看起來變好，其實只是算法不同。風險單位可要求：對外申報與董事會報告用到的指標列為管制項目，變更須經第二個部門同意，並重算前期數字供比較。查核時也要能還原某一天使用的是哪一版定義。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G5')">資訊科技與基礎設施</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">PYMNTS・2026-12-24</span></div>
+</article></div></details><details class="fold" id="f-G4" data-c="G4"
+ data-seen="G4" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">安</span>
+<span class="fname">資通安全與韌性</span><span class="fbs"><span class="fb" style="color:#4E4A7A">創新</span></span>
+<span class="fseen">看過</span><span class="fcnt">4 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-mg-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261223" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-mg" onclick="mark(&#39;n-1224-mg&#39;)" title="開啟原文（紐約州金融服務署（DFS）新聞稿）">MoneyGram 客服台遭冒名騙過多因子驗證，紐約州開罰 500 萬美元</a><span class="pos">第 1／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="紐約州金融服務署" data-g="紐約州的金融監理機關，監管州內銀行、保險與虛擬貨幣業者。" data-u="https://www.dfs.ny.gov" onclick="return pop(this,event)">紐約州金融服務署</a>（DFS）<b>12 月 23 日</b>公布與匯款業者 MoneyGram 的<a href="#" class="term" data-t="和解令" data-g="主管機關與業者達成的正式協議，載明缺失、罰款與改善事項，具有法律效力。" onclick="return pop(this,event)">和解令</a>，罰款 500 萬美元。2024 年 9 月，駭客假冒員工，說服 IT 客服台重設多個帳號的密碼與驗證設定，再取得管理權限，偷走社會安全號碼、證件影本與銀行帳號等資料。該公司稱已完成改善。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這次被攻破的不是驗證技術，而是「忘記密碼怎麼辦」的人工流程：客服台沒有照規定查核多項身分要素，就把員工的多因子驗證重設了。客服台由外部廠商代管，主管機關認定 MoneyGram 沒有落實自己訂的委外評估政策。罰的是事發前就存在的控管缺口，不只是外洩這個結果。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>本行可以立刻做一件事：找人假扮員工打給內部服務台，看要問幾個問題才肯重設密碼。高權限帳號應改成主管回撥確認，或要求本人到場，不能只靠電話報員編與生日。重設之後的二十四小時內，也應限制該帳號登入敏感系統，並自動通知本人與直屬主管。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">紐約州金融服務署（DFS）新聞稿・2026-12-23</span></div>
+</article><article class="card" id="c-n-1224-house-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-house" onclick="mark(&#39;n-1224-house&#39;)" title="開啟原文（The Block）">美國眾議院兩委員會去函 48 個金融組織，要求立即展開後量子遷移</a><span class="pos">第 2／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國眾議院金融服務與情報兩個委員會的主席及少數黨首席議員，<b>12 月 22 日</b>聯名致函<a href="#" class="term org" data-t="美國銀行" data-g="美國大型銀行與金融控股公司，提供零售、企業與投資銀行業務。" data-u="https://www.bankofamerica.com" onclick="return pop(this,event)">美國銀行</a>家協會、銀行政策研究所等 48 個產業組織，呼籲金融機構馬上開始轉換加密技術。信中說，金融業面臨的網攻風險可能高於其他任何產業，並表示政府會提供協助。報導未提到強制期限。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">催促的理由從量子電腦何時問世，轉為 AI 進展太快：信中指前沿 AI 在資安與數學的能力，一年內就到了難以想像的程度，犯罪集團也能取用開放權重模型。這封信接在國安局本月警告之後，兩黨一起署名，對象也從政府系統擴大到銀行與加密業者。Binance 已把後量子基礎設施升級訂在 1 月底前完成。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>與美國往來的同業、清算行和軟體商，明年會陸續改連線規格，本行若沒跟上，可能先遇到系統對接不起來，而不是被破解。資安與國際業務單位可先列出對美連線清單，逐一詢問對方的切換時程。董事會報告也該更新說法：這已不是十年後的題目。後續看美國監理機關會不會把這封信轉成檢查項目。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">The Block・2026-12-23</span></div>
+</article><article class="card" id="c-n-1224-cgd-G4">
+<div class="chead"><a href="https://www.ithome.com.tw/news/181626" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-cgd" onclick="mark(&#39;n-1224-cgd&#39;)" title="開啟原文（iThome）">葡萄牙儲蓄總行遭網攻，網路銀行與 App 停擺，260 萬名客戶受影響</a><span class="pos">第 3／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>葡萄牙國營的儲蓄總行（CGD）<b>12 月 20 日</b>偵測到網路攻擊，暫停官網、網路銀行與 App，分行臨櫃作業一度受限。官網在 21 日晚間恢復，22 日多數業務可在分行辦理，但數位通路仍未復原。銀行說客戶資產沒有受影響，也沒有資料外洩跡象；攻擊者身分與手法都未公布。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">停機是銀行自己的決定：先切斷線上服務，確認安全再逐項開回來。這家銀行 99% 的交易走數位通路，關掉後仍可用 ATM、卡片與 MB WAY 行動支付，日常付款沒有全斷。政府也把 21 日到期的稅款延後 3 天。民間資安團體則批評銀行太晚說明，認為客戶應得到的不只是一則聲明。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>要不要主動斷線，是資安長在壓力下最難做的決定。建議事先訂好條件：看到哪些跡象就關、誰有權下令、關了之後按什麼順序重開。演練也要納入分行櫃檯系統，確認它不會跟著一起倒。年底連假人手較少，可趁這幾天確認值班名單與廠商緊急聯絡窗口是否有效。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R6')">個人數位通路與開放銀行</a><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">iThome・2026-12-23</span></div>
+</article><article class="card" id="c-n-1224-hkma-G4">
+<div class="chead"><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261221-4/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-hkma" onclick="mark(&#39;n-1224-hkma&#39;)" title="開啟原文（香港金融管理局新聞稿）">香港金管局成立量子金融專家組，並讓非銀行業免費使用遷移工具包</a><span class="pos">第 4／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="香港金融管理局" data-g="香港的中央銀行機構，負責貨幣穩定、銀行監理與穩定幣發行人發牌。" data-u="https://www.hkma.gov.hk" onclick="return pop(this,event)">香港金融管理局</a> <b>12 月 21 日</b>宣布成立量子金融專家組，成員來自金融機構、學界、科技業與公共機構。初期分三個方向：分階段導入抗量子加密、試行<a href="#" class="term" data-t="量子金鑰分發" data-g="利用量子特性傳送加密金鑰的技術，過程中若遭竊聽可被察覺，但需要專用設備與線路，簡稱 QKD。" onclick="return pop(this,event)">量子金鑰分發</a>，以及測試量子運算在風險建模與投資組合上的用途。同時，原本供銀行使用的遷移工具包改採開放授權。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">和單純催促銀行升級不同，這個小組要連成本一起算：量子金鑰分發要評估多出來的保護是否值得改動現有網路，量子運算則要和傳統方法比速度、費用與結果品質。工具包由金管局與香港科技大學開發，保險、券商及其服務廠商現在都可以自由使用、修改和散布，不必各自從頭寫起。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>香港分行或子行可能會先被當地要求填報進度，總行資安單位應提早取得這套免費教材，和國內指引逐項對照，把兩地都要做的合成一份清單，省得重複盤點。至於昂貴的專線型加密設備，不必急著採購，等香港公布試行的費用與效益再評估。可留意明年是否公開測試報告。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F4F5F8;color:#4E4A7A;border-color:#D5DAE0" onclick="return gotech('new')">金融創新與新科技</a><span class="src">香港金融管理局新聞稿・2026-12-21</span></div>
+</article></div></details><details class="fold" id="f-G5" data-c="G5"
+ data-seen="G5" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">科</span>
+<span class="fname">資訊科技與基礎設施</span><span class="fbs"><span class="fb" style="color:#7A3F55">AI</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="c-n-1224-preql-G5">
+<div class="chead"><a href="https://www.pymnts.com/news/banking/2026/cross-river-bank-teams-with-preql-to-advance-ai-initiatives/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-preql" onclick="mark(&#39;n-1224-preql&#39;)" title="開啟原文（PYMNTS）">Cross River 導入 Preql，統一員工與 AI 代理的指標算法</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國 Cross River 銀行 <b>12 月 23 日</b>宣布與 <a href="#" class="term" data-t="AI 代理" data-g="能依目標自行規劃步驟、呼叫工具並完成任務的 AI 程式，不只是回答問題。" onclick="return pop(this,event)">AI 代理</a>公司 Preql 合作，強化內部資訊平台 CRBi。員工可用 AI 查詢財務、風險、法遵與營運資料。Preql 會記錄各項指標怎麼定義、怎麼計算、資料如何跨系統連結，並隨業務變動提出更新建議，由業務人員審核後才生效。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">銀行導入 AI 常卡在同一個詞各部門算法不同，AI 給的答案就對不起來。這項合作先統一語意層，也就是一份機器讀得懂的指標說明書，每個數字都能連回原始資料，修改也留下稽核紀錄。該行內部助理 Claudia 的採用率已達 85% 至 90%，接著才讓代理處理交易監控、文件驗證等整段工作。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資訊科技與基礎設施」的長期影響</div>
+<p>值得學的是先後順序。資訊單位在採購更多 AI 工具之前，可先挑二十個最常用的管理指標，例如活躍客戶、逾期放款、手續費收入，請各部門寫下自己的算法，看看有幾種版本。先把這些談定，往後不論換哪一家模型，成果都能沿用。這項工作不貴，但需要一位有權拍板的主管。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><a href="#" class="tag" style="background:#F4F5F8;color:#7A3F55;border-color:#D5DAE0" onclick="return gotech('ai')">AI 應用與治理</a><span class="src">PYMNTS・2026-12-24</span></div>
+</article></div></details><div class="fold empty" id="f-G6"><span class="fbadge" style="background:#D5DAE0">同</span><span class="fname">同業與科技業動向</span><span class="fnone">今日無新消息</span></div></div></div><div class="view" id="v-tech-new"><div class="phead"><span class="ptitle" style="color:#4E4A7A">金融創新與新科技</span><span class="plead">今天 5 則新聞，涉及 4 個子業務</span></div><div class="folds"><details class="fold" id="ft-new-R6"
+ data-c="R6" data-seen="R6" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">數</span>
+<span class="fname">個人數位通路與開放銀行<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1224-cgd-R6">
+<div class="chead"><a href="https://www.ithome.com.tw/news/181626" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-cgd" onclick="mark(&#39;n-1224-cgd&#39;)" title="開啟原文（iThome）">葡萄牙儲蓄總行遭網攻，網路銀行與 App 停擺，260 萬名客戶受影響</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>葡萄牙國營的儲蓄總行（CGD）<b>12 月 20 日</b>偵測到網路攻擊，暫停官網、網路銀行與 App，分行臨櫃作業一度受限。官網在 21 日晚間恢復，22 日多數業務可在分行辦理，但數位通路仍未復原。銀行說客戶資產沒有受影響，也沒有資料外洩跡象；攻擊者身分與手法都未公布。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">停機是銀行自己的決定：先切斷線上服務，確認安全再逐項開回來。這家銀行 99% 的交易走數位通路，關掉後仍可用 ATM、卡片與 MB WAY 行動支付，日常付款沒有全斷。政府也把 21 日到期的稅款延後 3 天。民間資安團體則批評銀行太晚說明，認為客戶應得到的不只是一則聲明。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「個人數位通路與開放銀行」的長期影響</div>
+<p>客戶在意的是錢還拿不拿得到。數位通路單位應準備一份停機劇本：App 打不開時，哪些功能可以改去 ATM、超商或分行辦，第一則公告幾分鐘內要發、由誰核定。平常就把這張對照表放在官網以外的地方，例如社群與簡訊範本，否則官網一起掛掉時，連告知都做不到。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><span class="src">iThome・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-new-G2"
+ data-c="G2" data-seen="G2" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">詐</span>
+<span class="fname">防詐與洗錢防制<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1224-fincen-G2">
+<div class="chead"><a href="https://www.pymnts.com/legal/2026/fincen-opens-whistleblower-awards-to-compliance-staff/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-fincen" onclick="mark(&#39;n-1224-fincen&#39;)" title="開啟原文（PYMNTS）">FinCEN 吹哨獎金定案，銀行法遵與稽核人員等滿 120 天也可領</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國財政部" data-g="美國聯邦政府財政主管機關，負責金融監理政策、公債發行與經濟制裁執行。" data-u="https://home.treasury.gov" onclick="return pop(this,event)">美國財政部</a>金融犯罪執法網（FinCEN）<b>12 月 21 日</b>發布最終規則，建立洗錢與違反制裁案件的<a href="#" class="term" data-t="吹哨獎金" data-g="內部人士向主管機關舉報違法，案件成功執法後依罰款比例發給的獎金。" onclick="return pop(this,event)">吹哨獎金</a>程序。提供線索而使執法成功者，可分得政府收取罰款的 10% 至 30%，案件罰款原則上須超過 100 萬美元。負責稽核或法遵的員工，取得資訊後要等最多 120 天再通報才符合資格。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">發現問題本來就是法遵與稽核人員的職責，這次規則明確讓他們也能領獎，但加上等待期，給公司一段處理時間：先讓內部調查、改正並決定要不要主動申報，期限過了員工仍可對外通報。外聘的法遵與稽核顧問也適用。FinCEN 強調，這段期間只影響領獎資格，不是銀行完成調查的期限。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「防詐與洗錢防制」的長期影響</div>
+<p>在美有分行的銀行，內部通報若石沉大海，員工現在有很強的誘因往外送。洗錢防制主管應檢查：每件內部警示有沒有人回覆、多久結案、拖延時誰會收到提醒。建議把四個月當成內部處理的警戒線，在那之前留下完整的調查與改善紀錄。同時提醒主管，任何看起來像報復的調動都可能另生風險。</p></div>
+<div class="foot"><span class="src">PYMNTS・2026-12-24</span></div>
+</article></div></details><details class="fold" id="ft-new-G3"
+ data-c="G3" data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1224-mg-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261223" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-mg" onclick="mark(&#39;n-1224-mg&#39;)" title="開啟原文（紐約州金融服務署（DFS）新聞稿）">MoneyGram 客服台遭冒名騙過多因子驗證，紐約州開罰 500 萬美元</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="紐約州金融服務署" data-g="紐約州的金融監理機關，監管州內銀行、保險與虛擬貨幣業者。" data-u="https://www.dfs.ny.gov" onclick="return pop(this,event)">紐約州金融服務署</a>（DFS）<b>12 月 23 日</b>公布與匯款業者 MoneyGram 的<a href="#" class="term" data-t="和解令" data-g="主管機關與業者達成的正式協議，載明缺失、罰款與改善事項，具有法律效力。" onclick="return pop(this,event)">和解令</a>，罰款 500 萬美元。2024 年 9 月，駭客假冒員工，說服 IT 客服台重設多個帳號的密碼與驗證設定，再取得管理權限，偷走社會安全號碼、證件影本與銀行帳號等資料。該公司稱已完成改善。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這次被攻破的不是驗證技術，而是「忘記密碼怎麼辦」的人工流程：客服台沒有照規定查核多項身分要素，就把員工的多因子驗證重設了。客服台由外部廠商代管，主管機關認定 MoneyGram 沒有落實自己訂的委外評估政策。罰的是事發前就存在的控管缺口，不只是外洩這個結果。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>委外合約常寫了資安條款，卻沒有人去驗。風險單位可挑出能碰到員工帳號的廠商，包括服務台、人資系統與維運商，逐家確認最近一次實地查核是什麼時候。查核紀錄要能拿給主管機關看，因為制度寫得漂亮但沒有執行，在檢查時反而會變成對自己不利的證據。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G4')">資通安全與韌性</a><span class="src">紐約州金融服務署（DFS）新聞稿・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-new-G4"
+ data-c="G4" data-seen="G4" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">安</span>
+<span class="fname">資通安全與韌性<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">4 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tnew-n-1224-mg-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261223" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-mg" onclick="mark(&#39;n-1224-mg&#39;)" title="開啟原文（紐約州金融服務署（DFS）新聞稿）">MoneyGram 客服台遭冒名騙過多因子驗證，紐約州開罰 500 萬美元</a><span class="pos">第 1／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="紐約州金融服務署" data-g="紐約州的金融監理機關，監管州內銀行、保險與虛擬貨幣業者。" data-u="https://www.dfs.ny.gov" onclick="return pop(this,event)">紐約州金融服務署</a>（DFS）<b>12 月 23 日</b>公布與匯款業者 MoneyGram 的<a href="#" class="term" data-t="和解令" data-g="主管機關與業者達成的正式協議，載明缺失、罰款與改善事項，具有法律效力。" onclick="return pop(this,event)">和解令</a>，罰款 500 萬美元。2024 年 9 月，駭客假冒員工，說服 IT 客服台重設多個帳號的密碼與驗證設定，再取得管理權限，偷走社會安全號碼、證件影本與銀行帳號等資料。該公司稱已完成改善。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">這次被攻破的不是驗證技術，而是「忘記密碼怎麼辦」的人工流程：客服台沒有照規定查核多項身分要素，就把員工的多因子驗證重設了。客服台由外部廠商代管，主管機關認定 MoneyGram 沒有落實自己訂的委外評估政策。罰的是事發前就存在的控管缺口，不只是外洩這個結果。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>本行可以立刻做一件事：找人假扮員工打給內部服務台，看要問幾個問題才肯重設密碼。高權限帳號應改成主管回撥確認，或要求本人到場，不能只靠電話報員編與生日。重設之後的二十四小時內，也應限制該帳號登入敏感系統，並自動通知本人與直屬主管。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><span class="src">紐約州金融服務署（DFS）新聞稿・2026-12-23</span></div>
+</article><article class="card" id="tnew-n-1224-house-G4">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-house" onclick="mark(&#39;n-1224-house&#39;)" title="開啟原文（The Block）">美國眾議院兩委員會去函 48 個金融組織，要求立即展開後量子遷移</a><span class="pos">第 2／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國眾議院金融服務與情報兩個委員會的主席及少數黨首席議員，<b>12 月 22 日</b>聯名致函<a href="#" class="term org" data-t="美國銀行" data-g="美國大型銀行與金融控股公司，提供零售、企業與投資銀行業務。" data-u="https://www.bankofamerica.com" onclick="return pop(this,event)">美國銀行</a>家協會、銀行政策研究所等 48 個產業組織，呼籲金融機構馬上開始轉換加密技術。信中說，金融業面臨的網攻風險可能高於其他任何產業，並表示政府會提供協助。報導未提到強制期限。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">催促的理由從量子電腦何時問世，轉為 AI 進展太快：信中指前沿 AI 在資安與數學的能力，一年內就到了難以想像的程度，犯罪集團也能取用開放權重模型。這封信接在國安局本月警告之後，兩黨一起署名，對象也從政府系統擴大到銀行與加密業者。Binance 已把後量子基礎設施升級訂在 1 月底前完成。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>與美國往來的同業、清算行和軟體商，明年會陸續改連線規格，本行若沒跟上，可能先遇到系統對接不起來，而不是被破解。資安與國際業務單位可先列出對美連線清單，逐一詢問對方的切換時程。董事會報告也該更新說法：這已不是十年後的題目。後續看美國監理機關會不會把這封信轉成檢查項目。</p></div>
+<div class="foot"><span class="src">The Block・2026-12-23</span></div>
+</article><article class="card" id="tnew-n-1224-cgd-G4">
+<div class="chead"><a href="https://www.ithome.com.tw/news/181626" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-cgd" onclick="mark(&#39;n-1224-cgd&#39;)" title="開啟原文（iThome）">葡萄牙儲蓄總行遭網攻，網路銀行與 App 停擺，260 萬名客戶受影響</a><span class="pos">第 3／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>葡萄牙國營的儲蓄總行（CGD）<b>12 月 20 日</b>偵測到網路攻擊，暫停官網、網路銀行與 App，分行臨櫃作業一度受限。官網在 21 日晚間恢復，22 日多數業務可在分行辦理，但數位通路仍未復原。銀行說客戶資產沒有受影響，也沒有資料外洩跡象；攻擊者身分與手法都未公布。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">停機是銀行自己的決定：先切斷線上服務，確認安全再逐項開回來。這家銀行 99% 的交易走數位通路，關掉後仍可用 ATM、卡片與 MB WAY 行動支付，日常付款沒有全斷。政府也把 21 日到期的稅款延後 3 天。民間資安團體則批評銀行太晚說明，認為客戶應得到的不只是一則聲明。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>要不要主動斷線，是資安長在壓力下最難做的決定。建議事先訂好條件：看到哪些跡象就關、誰有權下令、關了之後按什麼順序重開。演練也要納入分行櫃檯系統，確認它不會跟著一起倒。年底連假人手較少，可趁這幾天確認值班名單與廠商緊急聯絡窗口是否有效。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R6')">個人數位通路與開放銀行</a><span class="src">iThome・2026-12-23</span></div>
+</article><article class="card" id="tnew-n-1224-hkma-G4">
+<div class="chead"><a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261221-4/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-hkma" onclick="mark(&#39;n-1224-hkma&#39;)" title="開啟原文（香港金融管理局新聞稿）">香港金管局成立量子金融專家組，並讓非銀行業免費使用遷移工具包</a><span class="pos">第 4／4 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="香港金融管理局" data-g="香港的中央銀行機構，負責貨幣穩定、銀行監理與穩定幣發行人發牌。" data-u="https://www.hkma.gov.hk" onclick="return pop(this,event)">香港金融管理局</a> <b>12 月 21 日</b>宣布成立量子金融專家組，成員來自金融機構、學界、科技業與公共機構。初期分三個方向：分階段導入抗量子加密、試行<a href="#" class="term" data-t="量子金鑰分發" data-g="利用量子特性傳送加密金鑰的技術，過程中若遭竊聽可被察覺，但需要專用設備與線路，簡稱 QKD。" onclick="return pop(this,event)">量子金鑰分發</a>，以及測試量子運算在風險建模與投資組合上的用途。同時，原本供銀行使用的遷移工具包改採開放授權。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">和單純催促銀行升級不同，這個小組要連成本一起算：量子金鑰分發要評估多出來的保護是否值得改動現有網路，量子運算則要和傳統方法比速度、費用與結果品質。工具包由金管局與香港科技大學開發，保險、券商及其服務廠商現在都可以自由使用、修改和散布，不必各自從頭寫起。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資通安全與韌性」的長期影響</div>
+<p>香港分行或子行可能會先被當地要求填報進度，總行資安單位應提早取得這套免費教材，和國內指引逐項對照，把兩地都要做的合成一份清單，省得重複盤點。至於昂貴的專線型加密設備，不必急著採購，等香港公布試行的費用與效益再評估。可留意明年是否公開測試報告。</p></div>
+<div class="foot"><span class="src">香港金融管理局新聞稿・2026-12-21</span></div>
+</article></div></details></div></div><div class="view" id="v-tech-ai"><div class="phead"><span class="ptitle" style="color:#7A3F55">AI 應用與治理</span><span class="plead">今天 2 則新聞，涉及 3 個子業務</span></div><div class="folds"><details class="fold" id="ft-ai-R5"
+ data-c="R5" data-seen="R5" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">財</span>
+<span class="fname">財富管理與保險<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1224-insur-R5">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181629" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-insur" onclick="mark(&#39;n-1224-insur&#39;)" title="開啟原文（iThome）">國泰人壽召集逾 30 家業者共訓保險大語言模型，明年第四季交付初版</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>金融科技產業聯盟 <b>12 月 23 日</b>啟動保險大語言模型專案，由國泰人壽召集，壽險與產險公會、保發中心、評議中心及政大參與蒐集公開資料。專案為期一年，明年上半年盤點資料授權並訂出<a href="#" class="term" data-t="評測基準" data-g="一組固定的考題與評分方式，用來比較不同 AI 模型在特定領域的表現。" onclick="return pop(this,event)">評測基準</a>，第三季訓練與驗收，第四季交付初版。銀行版 4 月由中信金控召集 20 家機構啟動，預計明年第一季交成果。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">美國與日本多由大型業者自行訓練或找科技公司合作，台灣採同業共訓：先合力做出懂共通知識與法規的底層模型，各家再接上自己的資料。訓練材料含金融消費評議中心的評議決定書，目標是讓 AI 讀懂條款、減少爭議。數發部則規劃讓模型部署在境內資料中心，按用量計費，幫參與者回收投資。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「財富管理與保險」的長期影響</div>
+<p>銀行代銷保險的現場最先受影響：理專若能即時查到條款差異與過往爭議案例，說明會更完整，客戶事後喊「當初沒講清楚」的機會也會降低。通路單位可先整理目前最常被客訴的保單類型，等初版出來就拿這批題目測試，再決定要不要接進銷售輔助工具。在那之前，不宜讓 AI 直接回答客戶理賠問題。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><span class="src">iThome・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-ai-G3"
+ data-c="G3" data-seen="G3" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">治</span>
+<span class="fname">風險與模型治理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1224-insur-G3">
+<div class="chead"><span class="star" title="今日重點">★</span><a href="https://www.ithome.com.tw/news/181629" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-insur" onclick="mark(&#39;n-1224-insur&#39;)" title="開啟原文（iThome）">國泰人壽召集逾 30 家業者共訓保險大語言模型，明年第四季交付初版</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>金融科技產業聯盟 <b>12 月 23 日</b>啟動保險大語言模型專案，由國泰人壽召集，壽險與產險公會、保發中心、評議中心及政大參與蒐集公開資料。專案為期一年，明年上半年盤點資料授權並訂出<a href="#" class="term" data-t="評測基準" data-g="一組固定的考題與評分方式，用來比較不同 AI 模型在特定領域的表現。" onclick="return pop(this,event)">評測基準</a>，第三季訓練與驗收，第四季交付初版。銀行版 4 月由中信金控召集 20 家機構啟動，預計明年第一季交成果。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">美國與日本多由大型業者自行訓練或找科技公司合作，台灣採同業共訓：先合力做出懂共通知識與法規的底層模型，各家再接上自己的資料。訓練材料含金融消費評議中心的評議決定書，目標是讓 AI 讀懂條款、減少爭議。數發部則規劃讓模型部署在境內資料中心，按用量計費，幫參與者回收投資。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>多家共用一個底層模型，出錯時也會一起出錯。模型風險單位要先談好三件事：誰負責更新、答錯造成客訴由誰承擔、本行能不能拿到完整的測試結果。銀行版成果會更早出爐，建議現在就把內部驗收題庫準備好，並規定正式上線前須經人工抽查，不要只看聯盟公布的平均分數。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R5')">財富管理與保險</a><span class="src">iThome・2026-12-23</span></div>
+</article><article class="card" id="tai-n-1224-preql-G3">
+<div class="chead"><a href="https://www.pymnts.com/news/banking/2026/cross-river-bank-teams-with-preql-to-advance-ai-initiatives/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-preql" onclick="mark(&#39;n-1224-preql&#39;)" title="開啟原文（PYMNTS）">Cross River 導入 Preql，統一員工與 AI 代理的指標算法</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國 Cross River 銀行 <b>12 月 23 日</b>宣布與 <a href="#" class="term" data-t="AI 代理" data-g="能依目標自行規劃步驟、呼叫工具並完成任務的 AI 程式，不只是回答問題。" onclick="return pop(this,event)">AI 代理</a>公司 Preql 合作，強化內部資訊平台 CRBi。員工可用 AI 查詢財務、風險、法遵與營運資料。Preql 會記錄各項指標怎麼定義、怎麼計算、資料如何跨系統連結，並隨業務變動提出更新建議，由業務人員審核後才生效。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">銀行導入 AI 常卡在同一個詞各部門算法不同，AI 給的答案就對不起來。這項合作先統一語意層，也就是一份機器讀得懂的指標說明書，每個數字都能連回原始資料，修改也留下稽核紀錄。該行內部助理 Claudia 的採用率已達 85% 至 90%，接著才讓代理處理交易監控、文件驗證等整段工作。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「風險與模型治理」的長期影響</div>
+<p>當 AI 會主動建議修改指標時，要防的是定義被悄悄改掉，報表看起來變好，其實只是算法不同。風險單位可要求：對外申報與董事會報告用到的指標列為管制項目，變更須經第二個部門同意，並重算前期數字供比較。查核時也要能還原某一天使用的是哪一版定義。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G5')">資訊科技與基礎設施</a><span class="src">PYMNTS・2026-12-24</span></div>
+</article></div></details><details class="fold" id="ft-ai-G5"
+ data-c="G5" data-seen="G5" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">科</span>
+<span class="fname">資訊科技與基礎設施<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tai-n-1224-preql-G5">
+<div class="chead"><a href="https://www.pymnts.com/news/banking/2026/cross-river-bank-teams-with-preql-to-advance-ai-initiatives/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-preql" onclick="mark(&#39;n-1224-preql&#39;)" title="開啟原文（PYMNTS）">Cross River 導入 Preql，統一員工與 AI 代理的指標算法</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>美國 Cross River 銀行 <b>12 月 23 日</b>宣布與 <a href="#" class="term" data-t="AI 代理" data-g="能依目標自行規劃步驟、呼叫工具並完成任務的 AI 程式，不只是回答問題。" onclick="return pop(this,event)">AI 代理</a>公司 Preql 合作，強化內部資訊平台 CRBi。員工可用 AI 查詢財務、風險、法遵與營運資料。Preql 會記錄各項指標怎麼定義、怎麼計算、資料如何跨系統連結，並隨業務變動提出更新建議，由業務人員審核後才生效。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">銀行導入 AI 常卡在同一個詞各部門算法不同，AI 給的答案就對不起來。這項合作先統一語意層，也就是一份機器讀得懂的指標說明書，每個數字都能連回原始資料，修改也留下稽核紀錄。該行內部助理 Claudia 的採用率已達 85% 至 90%，接著才讓代理處理交易監控、文件驗證等整段工作。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「資訊科技與基礎設施」的長期影響</div>
+<p>值得學的是先後順序。資訊單位在採購更多 AI 工具之前，可先挑二十個最常用的管理指標，例如活躍客戶、逾期放款、手續費收入，請各部門寫下自己的算法，看看有幾種版本。先把這些談定，往後不論換哪一家模型，成果都能沿用。這項工作不貴，但需要一位有權拍板的主管。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#F8F1E7;color:#6E4300;border-color:#E8CDA8" onclick="return go('G','G3')">風險與模型治理</a><span class="src">PYMNTS・2026-12-24</span></div>
+</article></div></details></div></div><div class="view" id="v-tech-chain"><div class="phead"><span class="ptitle" style="color:#3F5E4E">穩定幣與區塊鏈</span><span class="plead">今天 5 則新聞，涉及 5 個子業務</span></div><div class="folds"><details class="fold" id="ft-chain-C4"
+ data-c="C4" data-seen="C4" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">跨</span>
+<span class="fname">跨境清算與通匯<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1224-ecb-C4">
+<div class="chead"><a href="https://www.ledgerinsights.com/ecb-paper-argues-tokenized-deposits-are-deposits-but-some-eu-supervisors-are-not-so-sure/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-ecb" onclick="mark(&#39;n-1224-ecb&#39;)" title="開啟原文（Ledger Insights）">ECB 幕僚報告主張代幣化存款仍是存款，部分歐盟監理機關有異議</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="歐洲央行（ECB）" data-g="歐元區的中央銀行，負責歐元區貨幣政策並推動數位歐元計畫。" data-u="https://www.ecb.europa.eu" onclick="return pop(this,event)">歐洲央行（ECB）</a>一份幕僚報告指出，部分歐盟監理機關傾向把<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以代幣形式記在區塊鏈上，仍是該銀行的負債，可在核准的成員間移轉。" onclick="return pop(this,event)">代幣化存款</a>歸為穩定幣，也就是<a href="#" class="term" data-t="電子貨幣代幣" data-g="歐盟加密資產法規中，價值錨定單一法定貨幣的代幣，即一般所稱的穩定幣，簡稱 EMT。" onclick="return pop(this,event)">電子貨幣代幣</a>，尤其是付款對象不限於自家客戶的時候。作者反對這種看法，認為差別在於法律契約，不在於用什麼技術記帳，存款不論是傳統或代幣形式都是存款。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">分類不同，待遇就不同：存款有存款保險、可以付利息，電子貨幣代幣兩者都沒有。歐盟的界線特別模糊，因為它容許銀行發行穩定幣而不必把準備資產分開存放，美國與英國則要求隔離。實務上法國興業銀行與多家銀行合組的 Qivalis 選擇另設公司發行，Banking Circle 與 Oddo 的歐元穩定幣則沒有隔離準備。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「跨境清算與通匯」的長期影響</div>
+<p>真正卡住的是跨行使用。只在本行內轉帳沒有爭議，一旦能付到別家銀行，性質就會被質疑。清算單位可考慮的設計是：客戶端各自保有存款，銀行之間另用央行貨幣或既有通道結清，避免代幣直接流到他行客戶手上。評估加入國外網路前，先請對方提供當地主管機關的書面認定。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#EEF2F9;color:#172B4D;border-color:#BCCDEA" onclick="return go('R','R1')">存款帳戶</a><span class="src">Ledger Insights・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-chain-C5"
+ data-c="C5" data-seen="C5" style="--dm:#127A72;--dt:#E9F5F3"><summary>
+<span class="fbadge" style="background:#127A72">投</span>
+<span class="fname">資本市場與投銀<span class="fdom">　法人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">2 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1224-paris-C5">
+<div class="chead"><a href="https://cointelegraph.com/news/paris-tokenized-stock-hub-2030-working-group" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-paris" onclick="mark(&#39;n-1224-paris&#39;)" title="開啟原文（Cointelegraph）">法國官方發起的工作小組提 17 項建議，盼巴黎 2030 年成代幣化股票重鎮</a><span class="pos">第 1／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>法國<a href="#" class="term org" data-t="財政部" data-g="台灣財政主管機關。" data-u="https://www.mof.gov.tw" onclick="return pop(this,event)">財政部</a>、央行與金融市場管理局今年 3 月發起的創新與代幣化策略小組，<b>12 月 22 日</b>公布 17 項建議，希望巴黎在 2030 年前成為<a href="#" class="term" data-t="代幣化股票" data-g="以區塊鏈上的代幣代表公司股份，可能是直接在鏈上發行，也可能由既有股份轉換而來。" onclick="return pop(this,event)">代幣化股票</a>中心，讓企業能直接在鏈上發行股份，或把既有股份代幣化。報告估計，在高度採用的情境下，2035 年美國市場達 21.9 兆美元，歐洲只有 2.3 兆美元。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">小組不是只談股票，而是把整條交易流程一起補齊：要求歐盟把試行制度改為永久並提高上限，各國統一承認代幣化證券，股東可在鏈上行使權利；付款端則建議歐洲銀行建立代幣化存款的跨行清算，用數位央行貨幣結清。附買回交易被列為巴黎與歐洲夥伴的共同專案。這些建議不代表三個官方機構的立場。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>對保管與承銷業務，值得借鏡的是推動順序：先選金額大、參與者少的短期資金交易，再談散戶買賣的股票。金融市場單位可盤點本行哪些擔保品調度最花人工，評估是否適合先做小型測試。另外要留意歐盟是否真的放寬上限，若成案，持有歐洲證券的客戶會開始詢問能不能代管這類資產。</p></div>
+<div class="foot"><span class="src">Cointelegraph・2026-12-23</span></div>
+</article><article class="card" id="tchain-n-1224-nomura-C5">
+<div class="chead"><a href="https://www.crowdfundinsider.com/2026/12/331957-nomura-holdings-curbs-laser-digital-crypto-trading-activity-after-losses-weighs-sale-as-dubai-staff-hit-padel-courts/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-nomura" onclick="mark(&#39;n-1224-nomura&#39;)" title="開啟原文（Crowdfund Insider）">野村旗下加密資產公司交易大致停擺，虧損後考慮出售 Laser Digital</a><span class="pos">第 2／2 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>據 <a href="#" class="term org" data-t="Bloomberg" data-g="全球金融資訊與數據服務商，提供終端機、新聞與資料服務。" data-u="https://www.bloomberg.com" onclick="return pop(this,event)">Bloomberg</a> 引述知情人士，野村控股讓旗下加密資產子公司 Laser Digital 的多數交易維持暫停，並檢討去留。該公司 2025 年第四季出現大額交易虧損，野村歐洲業務當季稅前虧損 106 億日圓，並從此連虧四季。11 月傳出野村接觸買家，Marex 為評估者之一，尚無定案。野村不評論日常營運。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">矛盾之處在於，執照拿到了，生意卻停了：Laser Digital 今年 5 月取得美國國家信託銀行的初步有條件核准，8 月又拿到日本 2022 年以來第一張新的交易所登記。也就是說，合規門檻不是問題，問題是自營交易的虧損波動超出母公司能接受的範圍。基金管理、創投與研究仍在運作，執照反而成為出售時的籌碼。</p></div>
+<div class="imp" style="background:#E9F5F3;border-color:#B5DDD7">
+<div class="implab" style="color:#127A72">對「資本市場與投銀」的長期影響</div>
+<p>銀行評估加密業務時，應把「賺手續費」和「自己押注行情」分開決定。保管、代理買賣的收入較小，但波動可控；自營部位則可能一季就吃掉其他部門的獲利。金融市場單位可先設好損失上限與退場條件，再談申請執照。若這筆出售成交，價格會是一個參考：市場願意為合規執照付多少錢。</p></div>
+<div class="foot"><span class="src">Crowdfund Insider・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-chain-R1"
+ data-c="R1" data-seen="R1" style="--dm:#172B4D;--dt:#EEF2F9"><summary>
+<span class="fbadge" style="background:#172B4D">存</span>
+<span class="fname">存款帳戶<span class="fdom">　個人金融</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1224-ecb-R1">
+<div class="chead"><a href="https://www.ledgerinsights.com/ecb-paper-argues-tokenized-deposits-are-deposits-but-some-eu-supervisors-are-not-so-sure/" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-ecb" onclick="mark(&#39;n-1224-ecb&#39;)" title="開啟原文（Ledger Insights）">ECB 幕僚報告主張代幣化存款仍是存款，部分歐盟監理機關有異議</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="歐洲央行（ECB）" data-g="歐元區的中央銀行，負責歐元區貨幣政策並推動數位歐元計畫。" data-u="https://www.ecb.europa.eu" onclick="return pop(this,event)">歐洲央行（ECB）</a>一份幕僚報告指出，部分歐盟監理機關傾向把<a href="#" class="term" data-t="代幣化存款" data-g="銀行把客戶存款以代幣形式記在區塊鏈上，仍是該銀行的負債，可在核准的成員間移轉。" onclick="return pop(this,event)">代幣化存款</a>歸為穩定幣，也就是<a href="#" class="term" data-t="電子貨幣代幣" data-g="歐盟加密資產法規中，價值錨定單一法定貨幣的代幣，即一般所稱的穩定幣，簡稱 EMT。" onclick="return pop(this,event)">電子貨幣代幣</a>，尤其是付款對象不限於自家客戶的時候。作者反對這種看法，認為差別在於法律契約，不在於用什麼技術記帳，存款不論是傳統或代幣形式都是存款。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">分類不同，待遇就不同：存款有存款保險、可以付利息，電子貨幣代幣兩者都沒有。歐盟的界線特別模糊，因為它容許銀行發行穩定幣而不必把準備資產分開存放，美國與英國則要求隔離。實務上法國興業銀行與多家銀行合組的 Qivalis 選擇另設公司發行，Banking Circle 與 Oddo 的歐元穩定幣則沒有隔離準備。</p></div>
+<div class="imp" style="background:#EEF2F9;border-color:#BCCDEA">
+<div class="implab" style="color:#172B4D">對「存款帳戶」的長期影響</div>
+<p>若被認定不是存款，客戶拿到的就是一張沒有利息、也沒有保障的憑證，產品很難推。存款單位規劃新台幣試辦時，應先在契約裡寫清楚客戶的權利與一般帳戶相同，並向主管機關確認三件事：是否列入存保、能否計息、破產時的受償順序。這些答案會決定它是帳戶的升級版，還是另一種商品。</p></div>
+<div class="foot"><a href="#" class="tag" style="background:#E9F5F3;color:#127A72;border-color:#B5DDD7" onclick="return go('C','C4')">跨境清算與通匯</a><span class="src">Ledger Insights・2026-12-23</span></div>
+</article></div></details><details class="fold" id="ft-chain-G1"
+ data-c="G1" data-seen="G1" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">遵</span>
+<span class="fname">法遵與監理<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1224-occ-G1">
+<div class="chead"><a href="https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-67.html" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-occ" onclick="mark(&#39;n-1224-occ&#39;)" title="開啟原文（OCC Bulletin 2026-67）">OCC 考慮放寬穩定幣發行商須備足 12 個月費用的規定</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p><a href="#" class="term org" data-t="美國貨幣監理署（OCC）" data-g="美國聯邦銀行監理機關，負責核准與監督全國性銀行與信託公司。" data-u="https://www.occ.gov" onclick="return pop(this,event)">美國貨幣監理署（OCC）</a><b>12 月 22 日</b>發布公告，表示正考慮修改穩定幣發行商的<a href="#" class="term" data-t="營運備援金" data-g="監理機關要求業者另外持有的高流動性資金，讓公司在業務突然中斷時仍能維持運作。" onclick="return pop(this,event)">營運備援金</a>規定。10 月定案的規則要求業者持有相當於 12 個月總費用的資金。業者反映計算方式不當，會讓部分商業模式無法生存。修法前，申請人可在申請文件中說明影響，請求個別調整。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">營運備援金和支撐幣值的準備金是兩筆錢，前者用來讓公司在業務突然中斷時還能運作。爭議在於用總費用計算：交易量大、支出高但風險不一定高的公司，要鎖住的錢也跟著變多。OCC 認為這不是改申報表格就能解決，應該回頭改規則本身。目前只是考慮階段，原規定仍然有效。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「法遵與監理」的長期影響</div>
+<p>國內穩定幣子法還在研擬，這是現成的教材：資本要求若只看費用規模，會讓規模大、作業重的業者負擔過高，太鬆又擋不住倒閉。法遵單位可用本行假想的發行計畫試算兩種算法各要壓多少資金，再透過公會提出具體數字的意見。與美國發行商往來的部門，也要重新確認對方的財務緩衝有沒有變薄。</p></div>
+<div class="foot"><span class="src">OCC Bulletin 2026-67・2026-12-22</span></div>
+</article></div></details><details class="fold" id="ft-chain-G2"
+ data-c="G2" data-seen="G2" style="--dm:#6E4300;--dt:#F8F1E7"><summary>
+<span class="fbadge" style="background:#6E4300">詐</span>
+<span class="fname">防詐與洗錢防制<span class="fdom">　法遵、資訊與風險</span></span>
+<span class="fseen">看過</span><span class="fcnt">1 則</span>
+<span class="fchev">▾</span></summary>
+<div class="fbody"><article class="card" id="tchain-n-1224-trm-G2">
+<div class="chead"><a href="https://www.theblock.co/news/regulation/2026-12-23-crypto-inflows-to-sanctioned-entities-fell-32-to-nearly-60-billion-in-2026-trm-labs-456655" target="_blank" rel="noopener" class="ctitle" data-nid="n-1224-trm" onclick="mark(&#39;n-1224-trm&#39;)" title="開啟原文（The Block）">TRM Labs：受制裁者今年收到近 600 億美元加密資產，九成是穩定幣</a><span class="pos">第 1／1 則</span></div>
+<div class="sec"><div class="slab">事件說明</div><p>區塊鏈分析公司 TRM Labs <b>12 月 23 日</b>發布報告，受制裁對象今年收到 599 億美元加密資產，年減 32%，主因是俄羅斯盧布穩定幣 <a href="#" class="term" data-t="A7A5" data-g="與俄羅斯盧布掛鉤的穩定幣，因被用於規避制裁而遭多國列管。" onclick="return pop(this,event)">A7A5</a> 的交易下滑；排除後反而增加 3%，為 427 億美元。美、英、歐盟今年共對加密相關對象發出 73 項制裁，較去年 43 項增加七成。</p></div>
+<div class="sec"><div class="slab">技術／商業模式創新</div><p class="dim">執法對象從單一交易所擴大到整個資金網路，但對方也變快了：HTX 遭英國制裁後，數小時內就開始更換錢包。報告還發現不同網路彼此重疊，俄羅斯 A7 與伊朗相關對象之間有逾 1.76 億美元往來。穩定幣雖然最常用，卻可被 Tether、Circle 等發行商凍結，因此流入比特幣與以太幣的金額增加。</p></div>
+<div class="imp" style="background:#F8F1E7;border-color:#E8CDA8">
+<div class="implab" style="color:#6E4300">對「防詐與洗錢防制」的長期影響</div>
+<p>只比對名單上的錢包地址已經不夠，因為地址幾小時就換。洗錢防制單位若服務虛擬資產業者，應改問對方：多久更新一次風險地址、能不能追到前幾手的資金來源、發現問題後能否請發行商凍結。對一般匯款客戶，則可把突然與境外加密平台頻繁往來列為加強審查的條件，並定期抽查結果。</p></div>
+<div class="foot"><span class="src">The Block・2026-12-24</span></div>
+</article></div></details></div></div><div class="disc">
+<div>本內容由 AI 彙整近 48 小時公開新聞，僅供研究參考，不代表本行立場。決策前請以原始報導覆核。</div><div class="demo">本封為改版測試版，版面與分類仍在調整，正式日報請以原有管道為準。</div></div></div>
+<div id="pop"><div class="ph"><span class="pt"></span>
+<button onclick="hide()" aria-label="關閉">×</button></div><div class="pb"></div>
+<div class="pf">AI 生成僅供參考 · 在知識庫查看 ›</div></div>
+<button id="top" onclick="window.scrollTo(0,0)">↑ 頁首</button>
+<script>var DATE="2026-12-24";
+
+function show(v,cb){document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('.tab').forEach(function(x){x.style.borderBottomColor=x.dataset.v===v?x.dataset.c:'transparent';
+ x.style.color=x.dataset.v===v?x.dataset.c:'#3D4652'});
+ var dd=document.getElementById('dd'),b=document.getElementById('ddbtn');
+ if(dd)dd.classList.remove('open');
+ if(b){var isT=v.indexOf('tech-')===0,k=isT?v.slice(5):'';
+  var lab=b.querySelector('.ddlabel'),tone=isT?(b.dataset['tone'+k]||'#3D4652'):'';
+  lab.textContent=isT?(b.dataset['name'+k]||'依科技創新'):'依科技創新';
+  b.style.borderBottomColor=isT?tone:'transparent';b.style.color=isT?tone:'#3D4652';}
+ hide();
+ requestAnimationFrame(function(){requestAnimationFrame(function(){cb?cb():window.scrollTo(0,0)})});}
+function gotech(k){show('tech-'+k);return false;}
+function ddtoggle(){document.getElementById('dd').classList.toggle('open');return false;}
+function openFold(code){var f=document.querySelector('#v-'+code[0]+' details[data-c="'+code+'"]');
+ if(f){document.querySelectorAll('#v-'+code[0]+' details').forEach(function(x){if(x!==f)x.open=false});f.open=true;}return f;}
+function jump(el){if(!el)return;var y=el.getBoundingClientRect().top+window.pageYOffset
+ -(document.querySelector('.nav').offsetHeight+10);window.scrollTo(0,y);}
+function go(dom,code){show(dom,function(){if(code){openFold(code);jump(document.getElementById('f-'+code));}
+ else{window.scrollTo(0,0);}});return false;}
+function goc(dom,code,cid){show(dom,function(){openFold(code);jump(document.getElementById(cid));});return false;}
+function pop(a,ev){ev.preventDefault();ev.stopPropagation();var p=document.getElementById('pop');
+ if(p.dataset.t===a.dataset.t&&p.style.display==='block'){hide();return false;}
+ p.dataset.t=a.dataset.t;p.querySelector('.pt').textContent=a.dataset.t;
+ var isOrg=a.classList.contains('org'),u=a.dataset.u||'';
+ p.querySelector('.pb').textContent=a.dataset.g||(isOrg?'（白名單尚無這家的簡介）':'（知識庫尚無此詞條）');
+ var f=p.querySelector('.pf');
+ if(isOrg){f.textContent='';if(u){var L=document.createElement('a');L.href=u;L.target='_blank';
+   L.rel='noopener noreferrer';L.textContent='官方網站 ›';L.style.color='#A9B6C6';f.appendChild(L);}
+  else{f.textContent='白名單未登錄官網';}}
+ else{f.textContent='AI 生成僅供參考 · 在知識庫查看 ›';}
+ p.style.display='block';
+ var r=a.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;
+ var L=Math.max(16,Math.min(r.left+window.pageXOffset,document.body.clientWidth-w-16));
+ var T=r.bottom+window.pageYOffset+8;
+ if(r.bottom+h+30>window.innerHeight)T=r.top+window.pageYOffset-h-8;
+ p.style.left=L+'px';p.style.top=T+'px';return false;}
+function hide(){var p=document.getElementById('pop');p.style.display='none';p.dataset.t='';}
+document.addEventListener('click',function(ev){if(!ev.target.closest('#pop')&&!ev.target.closest('.term'))hide();
+ if(!ev.target.closest('#dd')){var d=document.getElementById('dd');if(d)d.classList.remove('open');}});
+window.addEventListener('scroll',function(){document.getElementById('top').style.display=
+ (window.pageYOffset>360&&!document.getElementById('v-home').classList.contains('on'))?'block':'none';});
+/* 已讀／看過狀態：存在瀏覽器本機，以當日日期為 key，換日自動重來。
+   包 try/catch——無痕視窗或封鎖網站資料時 localStorage 會丟例外，
+   不能讓它把整頁的其他功能一起弄壞。 */
+var RK='dr-read-'+DATE, SK='dr-seen-'+DATE;
+function ld(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+function sv(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}}
+function paint(){var r=ld(RK),s=ld(SK);
+ document.querySelectorAll('[data-nid]').forEach(function(x){x.classList.toggle('read',!!r[x.dataset.nid])});
+ document.querySelectorAll('[data-seen]').forEach(function(x){x.classList.toggle('seen',!!s[x.dataset.seen])});}
+function mark(id){var r=ld(RK);r[id]=1;sv(RK,r);paint();return true;}
+document.addEventListener('toggle',function(ev){
+ var d=ev.target;if(!d||d.tagName!=='DETAILS'||!d.open||!d.dataset.seen)return;
+ var s=ld(SK);s[d.dataset.seen]=1;sv(SK,s);paint();},true);
+paint();
+/* 從 EDM 點進來的深層連結。領域頁預設 display:none，瀏覽器不會捲到看不見的錨點，
+   所以純 #錨點 一定只停在首頁——必須自己切頁、展開折疊，再捲過去。
+   認三種：#c-<新聞 id>-<子業務碼>（某一則）、#f-<子業務碼>（某子業務）、
+   #v-<領域碼>（整個領域）。子業務碼的第一個字母就是領域碼，不必另外帶。 */
+function fromhash(){var h=(location.hash||'').replace(/^#/,''),m;if(!h)return;
+ if(m=h.match(/^v-(.+)$/)){show(m[1]);return;}
+ if(m=h.match(/^f-([A-Z]\d+)$/)){go(m[1].charAt(0),m[1]);return;}
+ if(m=h.match(/-([A-Z]\d+)$/)){goc(m[1].charAt(0),m[1],h);return;}}
+window.addEventListener('hashchange',fromhash);
+fromhash();
+</script></body></html>
